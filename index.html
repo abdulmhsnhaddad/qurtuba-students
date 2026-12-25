@@ -75,7 +75,7 @@ dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflo
 @media(max-width:600px){.fg,.fg.three{grid-template-columns:minmax(0,1fr)}.secs:not(:has(.ops)){grid-template-columns:repeat(2,minmax(0,1fr))}.pub{padding:10px 12px;gap:6px}.pub b{flex-basis:100%;font-size:15px}.pub button{flex:1 1 40%}}
 .app{display:grid;grid-template:auto 1fr/minmax(0,1fr) 280px}.side{width:auto}
 .logo{background:#fff;padding:4px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block}.topb .ava.logo{width:54px;height:54px}.gcard .ava.logo{width:112px;height:112px;padding:8px;transform:none}@media(max-width:600px){.topb .ava.logo{width:44px;height:44px}}.news{display:grid;gap:10px;justify-items:start}.nw{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:15px;background:color-mix(in srgb,var(--accent) 13%,#0a1224);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}.nw>svg{color:var(--accent);width:26px;height:26px}.nw>div{flex:1}.nw p{font-weight:700;overflow-wrap:anywhere}.nw a{color:var(--accent);font-weight:700}.nw small{display:block;color:var(--mute);font-size:14px}.nw.hot{background:linear-gradient(100deg,rgba(251,191,36,.24),rgba(251,191,36,.08)),#0a1224;border-color:rgba(251,191,36,.6)}.nw.hot>svg,.nw.hot a{color:#fbbf24}.nx{flex:none;width:44px;padding:0;font-size:22px;background:none;border-color:transparent;color:var(--ink)}.nw:has(.ops){flex-wrap:wrap}
-.rp{color:var(--mute);background:none;border-color:var(--line)}.msgs .ops{align-items:center}.adm summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}.adm summary::before{content:"+";margin-inline-end:9px;font-size:20px;color:var(--accent)}.adm details[open]>summary::before{content:"−"}
+.fd{color:#cbd5e1;font-size:15px;line-height:1.65;margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}.rp{color:var(--mute);background:none;border-color:var(--line)}.msgs .ops{align-items:center}.adm summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}.adm summary::before{content:"+";margin-inline-end:9px;font-size:20px;color:var(--accent)}.adm details[open]>summary::before{content:"−"}
 .lgr{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.lgr>div{flex:1 1 240px}.lgr .ava{width:96px;height:96px;font-size:42px}
 .topb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;background:rgba(7,12,24,.78);border-bottom:1px solid var(--edge)}.topb .who{border:0;margin:0;padding:0}
 .by{flex:none;display:flex;align-items:center;gap:10px;padding:5px 6px 5px 16px;border-radius:99px;border:1px solid transparent;background:linear-gradient(#0a1224,#0a1224) padding-box,linear-gradient(100deg,var(--accent),var(--accent2)) border-box;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 22%,transparent)}
@@ -193,7 +193,7 @@ const files=(s,id)=>s.files.filter(f=>href(f)&&secOf(s,f.sec)&&(!id||f.sec===id)
 // أزرار التعديل على كل عنصر: k نوعه وid رقمه
 const ops=(k,id,n,i,len)=>ed()?`<span class="ops">${len>1?`<button data-a="up" data-k="${k}" data-id="${esc(id)}" ${i?'':'disabled'} aria-label="تقديم ${esc(n)}">↑</button><button data-a="down" data-k="${k}" data-id="${esc(id)}" ${i<len-1?'':'disabled'} aria-label="تأخير ${esc(n)}">↓</button>`:''}<button data-a="edit" data-k="${k}" data-id="${esc(id)}" aria-label="تعديل ${esc(n)}">تعديل</button><button class="del" data-a="del" data-k="${k}" data-id="${esc(id)}" aria-label="حذف ${esc(n)}">حذف</button></span>`:'';
 const addBtn=(k,t)=>ed()?`<button class="main" data-a="add" data-k="${k}">${t}</button>`:'';
-const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</strong><small>${esc([extra,f.term,size(f.size)].filter(Boolean).join('، '))}</small></div><a class="btn" href="${esc(href(f))}" target="_blank" rel="noopener" aria-label="فتح ${esc(f.title)}">فتح</a>${o}</li>`;
+const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</strong><small>${esc([extra,f.term,size(f.size)].filter(Boolean).join('، '))}</small>${f.desc?`<p class="fd">${esc(f.desc)}</p>`:''}</div><a class="btn" href="${esc(href(f))}" target="_blank" rel="noopener" aria-label="فتح ${esc(f.title)}">فتح</a>${o}</li>`;
 const pubBar=()=>!admin()?'':`<div class="pub"><b id="st"></b><button data-a="mode">${edit?'معاينة كطالب':'رجوع للتعديل'}</button>${edit?'<button id="undo" data-a="undo">تراجع</button><button id="drop" data-a="drop">إلغاء الكل</button>':''}<button id="pub" class="main" data-a="pub">نشر التعديلات</button><button data-a="out">خروج</button><p id="msg" class="msg${bad?' bad':''}" role="status">${esc(note)}</p>${stale?'<p class="msg">توجد مسودة قديمة على هذا الجهاز، ونُشرت بعدها نسخة أحدث.</p><button data-a="useold">استخدام المسودة القديمة</button><button class="del" data-a="noold">حذفها</button>':''}</div>`;
 function shell(page,h,p,body,x={}){
   const s=D.site,g=HG();theme();
@@ -266,7 +266,7 @@ function home(){
   const lay=()=>{$('subs').classList.toggle('one',one);$('lay').textContent=one?'عرض عمودين':'عرض عمود واحد'};
   $('lay').onclick=()=>{one=!one;try{localStorage.setItem('school-one',one?'1':'0')}catch{}lay()};lay();
   const list=()=>{const w=norm(q).split(/\s+/).filter(Boolean),nm=x=>secOf(x.s,x.f.sec).name;
-    const a=w.length?all.filter(x=>{const t=norm([x.f.title,x.s.name,nm(x),x.f.term].join(' '));return w.every(k=>t.includes(k))}):all.slice(0,6);
+    const a=w.length?all.filter(x=>{const t=norm([x.f.title,x.f.desc||'',x.s.name,nm(x),x.f.term].join(' '));return w.every(k=>t.includes(k))}):all.slice(0,6);
     let hit=0;root.querySelectorAll('#subs>.card').forEach((c,i)=>{const ok=w.every(k=>norm(subs[i].name).includes(k));c.hidden=!ok;hit+=ok});
     $('subp').hidden=w.length>0&&!hit;if($('examp'))$('examp').hidden=w.length>0;$('filep').hidden=!w.length&&!s.showLatest;$('lh').textContent=w.length?'نتائج البحث في الملفات':s.latest;
     $('res').innerHTML=a.length?`<ul class="files">${a.map(x=>fileLi(x.f,x.s.name+'، '+nm(x))).join('')}</ul>`:`<p class="none">${w.length?'لا يوجد ملف بهذا الاسم.':'لم تُضف ملفات بعد. ستظهر هنا أول ما تُنشر.'}</p>`};
@@ -300,7 +300,7 @@ const iconOpts=()=>[['','تلقائي حسب الاسم'],...ICONS.map(i=>[i[0],
 // نافذة تعديل عامة: كل حقل {k,label,type,value,opts}
 function form(title,fields,save,btn='حفظ'){
   $('dlg')?.remove();const d=document.createElement('dialog');d.id='dlg';
-  d.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(f=>f.type==='text0'?`<p>${esc(f.label)}</p>`:f.type==='check'?`<label class="ck"><input type="checkbox" id="d-${f.k}"${f.value?' checked':''}>${esc(f.label)}</label>`:`<label>${esc(f.label)}${f.type==='select'?`<select id="d-${f.k}">${f.opts.map(([v,t])=>`<option value="${esc(v)}"${v===(f.value??'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input id="d-${f.k}" type="${f.type||'text'}"${f.type==='email'?' autocomplete="username" dir="ltr"':f.type==='password'?' autocomplete="current-password" dir="ltr"':''} value="${f.type==='file'?'':esc(f.value??'')}"${f.type==='file'?` accept="${ACCEPT}"`:' maxlength="'+(f.max||300)+'"'}${f.type==='url'?' dir="ltr" placeholder="https://"':''}>`}</label>`).join('')}<p class="msg bad" id="derr" role="alert"></p><div class="tabs"><button class="${['حذف','منع','إبلاغ'].includes(btn)?'del':'main'}">${btn}</button><button type="button" id="dno">إلغاء</button></div></form>`;
+  d.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(f=>f.type==='text0'?`<p>${esc(f.label)}</p>`:f.type==='check'?`<label class="ck"><input type="checkbox" id="d-${f.k}"${f.value?' checked':''}>${esc(f.label)}</label>`:`<label>${esc(f.label)}${f.type==='select'?`<select id="d-${f.k}">${f.opts.map(([v,t])=>`<option value="${esc(v)}"${v===(f.value??'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:f.type==='area'?`<textarea id="d-${f.k}" rows="3" maxlength="${f.max||500}" placeholder="مثال: تلخيص الباب الثاني مع حلول التمارين">${esc(f.value)}</textarea>`:`<input id="d-${f.k}" type="${f.type||'text'}"${f.type==='email'?' autocomplete="username" dir="ltr"':f.type==='password'?' autocomplete="current-password" dir="ltr"':''} value="${f.type==='file'?'':esc(f.value??'')}"${f.type==='file'?` accept="${ACCEPT}"`:' maxlength="'+(f.max||300)+'"'}${f.type==='url'?' dir="ltr" placeholder="https://"':''}>`}</label>`).join('')}<p class="msg bad" id="derr" role="alert"></p><div class="tabs"><button class="${['حذف','منع','إبلاغ'].includes(btn)?'del':'main'}">${btn}</button><button type="button" id="dno">إلغاء</button></div></form>`;
   document.body.append(d);d.onclose=()=>d.remove();$('dno').onclick=()=>d.close();
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const v={};for(const f of fields)if(f.k){const x=$('d-'+f.k);v[f.k]=f.type==='check'?x.checked:f.type==='file'?x.files[0]:f.type==='password'?x.value:x.value.trim()}
     const b=d.querySelector('form .tabs button');b.disabled=true;let er;try{er=await save(v)}catch(x){er=x?.message||'تعذر الحفظ'}if(er){$('derr').textContent=er;b.disabled=false}else d.close()};
@@ -330,22 +330,26 @@ function act(a,k,id){
     change(()=>x?Object.assign(x,v):l.push({id:uid(),...v}))});
   // ملف أو رابط
   const s=cur.s,c=cur.c,g=cur.g;
-  return form(x?'تعديل الملف':'إضافة رابط',[{k:'title',label:'العنوان',value:x?.title},{k:'term',label:'الفصل الدراسي',type:'select',opts:[...new Set([...(x?[x.term]:[]),...D.site.terms])].map(t=>[t,t]),value:x?.term??upTerm},...(x?[{k:'place',label:'المكان',type:'select',opts:g.subjects.flatMap(m=>m.secs.map(z=>[m.id+' '+z.id,m.name+' / '+z.name])),value:s.id+' '+x.sec}]:[]),...(x?.asset?[{k:'file',label:'استبدال الملف (اختياري)',type:'file'}]:[{k:'url',label:'الرابط، مثل Google Drive',type:'url',value:x?.url,max:2000}])],async v=>{
+  return form(x?'تعديل الملف':'إضافة رابط',[{k:'title',label:'العنوان',value:x?.title},{k:'desc',label:'الوصف',type:'area',value:x?.desc},{k:'term',label:'الفصل الدراسي',type:'select',opts:[...new Set([...(x?[x.term]:[]),...D.site.terms])].map(t=>[t,t]),value:x?.term??upTerm},...(x?[{k:'place',label:'المكان',type:'select',opts:g.subjects.flatMap(m=>m.secs.map(z=>[m.id+' '+z.id,m.name+' / '+z.name])),value:s.id+' '+x.sec}]:[]),...(x?.asset?[{k:'file',label:'استبدال الملف (اختياري)',type:'file'}]:[{k:'url',label:'الرابط، مثل Google Drive',type:'url',value:x?.url,max:2000}])],async v=>{
     if(!v.title)return 'اكتب العنوان أولًا';if('url' in v&&!/^https:\/\/\S+\.\S+/.test(v.url))return 'اكتب رابطًا يبدأ بـ https://';
     let r=null;if(v.file){const er=checkFile(v.file);if(er)return er;$('derr').textContent='جارٍ رفع الملف…';r=await assets.upload(v.file,{type:typeOf(v.file)})}
-    change(()=>{const f=x||{id:uid(),sec:c.id,at:Date.now()};f.title=v.title;f.term=v.term;if('url' in v)f.url=v.url;if(r){f.asset=r.id;f.size=r.sizeBytes;f.at=Date.now()}
+    change(()=>{const f=x||{id:uid(),sec:c.id,at:Date.now()};f.title=v.title;f.desc=v.desc;f.term=v.term;if('url' in v)f.url=v.url;if(r){f.asset=r.id;f.size=r.sizeBytes;f.at=Date.now()}
       if(!x)s.files.push(f);else{const [m,z]=v.place.split(' ');f.sec=z;if(m!==s.id){s.files.splice(s.files.indexOf(f),1);g.subjects.find(y=>y.id===m).files.push(f)}}})});
 }
 const typeOf=f=>TYPES[f.name.split('.').pop().toLowerCase()],checkFile=f=>!typeOf(f)?'النوع غير مدعوم، احفظه PDF أولًا':f.size>50*1048576?'أكبر من 50 ميجابايت، أضفه كرابط':'';
 async function upload(list){
-  if(busy||!list.length)return;const s=cur.s,sid=s.id,c=cur.c.id,t=upTerm,fails=[],got=[];busy=true;bar();
-  for(const f of list){const er=checkFile(f);if(er){fails.push(f.name+': '+er);continue}
-    say('جارٍ رفع '+f.name+' ('+(got.length+fails.length+1)+' من '+list.length+')');
-    try{const r=await assets.upload(f,{type:typeOf(f)});got.push({id:uid(),sec:c,term:t,title:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' '),asset:r.id,size:r.sizeBytes,at:Date.now()})}
-    catch(e){fails.push(f.name+': '+(e?.code==='quota_or_state'?'مساحة التخزين ممتلئة':e?.message||'تعذر الرفع'))}}
-  busy=false;const to=D.grades.flatMap(g=>g.subjects).find(x=>x.id===sid);
-  const m=(got.length?'رُفع '+got.length+' من '+list.length+'. اضغط «نشر التعديلات» لتظهر للطلاب. ':'')+fails.join(' | ');
-  if(got.length&&to)change(()=>to.files.push(...got));else render();say(m,fails.length);
+  if(busy||!list.length)return;const s=cur.s,sid=s.id,c=cur.c.id,t=upTerm,fails=[],ok=[];if($('uf'))$('uf').value='';
+  for(const f of list){const er=checkFile(f);er?fails.push(f.name+': '+er):ok.push(f)}
+  if(!ok.length)return say(fails.join(' | '),1);
+  // نافذة قبل الرفع: عنوان ووصف لكل ملف
+  form(ok.length>1?'عناوين الملفات وأوصافها':'عنوان الملف ووصفه',ok.flatMap((f,i)=>[...(ok.length>1?[{type:'text0',label:'الملف '+(i+1)+' من '+ok.length+': '+f.name}]:[]),{k:'t'+i,label:'العنوان',value:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ')},{k:'d'+i,label:'الوصف',type:'area',max:500}]),async v=>{
+    if(ok.some((f,i)=>!v['t'+i]))return 'اكتب عنوانًا لكل ملف';const got=[];busy=true;bar();
+    for(const [i,f] of ok.entries()){const p='جارٍ رفع '+f.name+' ('+(i+1)+' من '+ok.length+')';say(p);if($('derr'))$('derr').textContent=p;
+      try{const r=await assets.upload(f,{type:typeOf(f)});got.push({id:uid(),sec:c,term:t,title:v['t'+i],desc:v['d'+i],asset:r.id,size:r.sizeBytes,at:Date.now()})}
+      catch(e){fails.push(f.name+': '+(e?.code==='quota_or_state'?'مساحة التخزين ممتلئة':e?.message||'تعذر الرفع'))}}
+    busy=false;const to=D.grades.flatMap(g=>g.subjects).find(x=>x.id===sid);
+    if(got.length&&to)change(()=>to.files.push(...got));else render();
+    say((got.length?'رُفع '+got.length+' من '+list.length+'. اضغط «نشر التعديلات» لتظهر للطلاب. ':'')+fails.join(' | '),fails.length)},'رفع');
 }
 
 // ---------- الشات ----------
