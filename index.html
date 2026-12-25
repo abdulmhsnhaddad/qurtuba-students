@@ -74,7 +74,9 @@ dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflo
 @media(max-width:880px){.side:not(:has(nav a:not(.wide))) .who{border:0;margin:0;padding:0}}
 @media(max-width:600px){.fg,.fg.three{grid-template-columns:minmax(0,1fr)}.secs:not(:has(.ops)){grid-template-columns:repeat(2,minmax(0,1fr))}.pub{padding:10px 12px;gap:6px}.pub b{flex-basis:100%;font-size:15px}.pub button{flex:1 1 40%}}
 .app{display:grid;grid-template:auto 1fr/minmax(0,1fr) 280px}.side{width:auto}
-.logo{background:#fff;padding:4px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block}.topb .ava.logo{width:54px;height:54px}.gcard .ava.logo{width:112px;height:112px;padding:8px;transform:none}@media(max-width:600px){.topb .ava.logo{width:44px;height:44px}}.lgr{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.lgr>div{flex:1 1 240px}.lgr .ava{width:96px;height:96px;font-size:42px}
+.logo{background:#fff;padding:4px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block}.topb .ava.logo{width:54px;height:54px}.gcard .ava.logo{width:112px;height:112px;padding:8px;transform:none}@media(max-width:600px){.topb .ava.logo{width:44px;height:44px}}.news{display:grid;gap:10px;justify-items:start}.nw{width:100%;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:15px;background:color-mix(in srgb,var(--accent) 13%,#0a1224);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}.nw>svg{color:var(--accent);width:26px;height:26px}.nw>div{flex:1}.nw p{font-weight:700;overflow-wrap:anywhere}.nw a{color:var(--accent);font-weight:700}.nw small{display:block;color:var(--mute);font-size:14px}.nw.hot{background:linear-gradient(100deg,rgba(251,191,36,.24),rgba(251,191,36,.08)),#0a1224;border-color:rgba(251,191,36,.6)}.nw.hot>svg,.nw.hot a{color:#fbbf24}.nx{flex:none;width:44px;padding:0;font-size:22px;background:none;border-color:transparent;color:var(--ink)}.nw:has(.ops){flex-wrap:wrap}
+.rp{color:var(--mute);background:none;border-color:var(--line)}.msgs .ops{align-items:center}.adm summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}.adm summary::before{content:"+";margin-inline-end:9px;font-size:20px;color:var(--accent)}.adm details[open]>summary::before{content:"−"}
+.lgr{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.lgr>div{flex:1 1 240px}.lgr .ava{width:96px;height:96px;font-size:42px}
 .topb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;background:rgba(7,12,24,.78);border-bottom:1px solid var(--edge)}.topb .who{border:0;margin:0;padding:0}
 .by{flex:none;display:flex;align-items:center;gap:10px;padding:5px 6px 5px 16px;border-radius:99px;border:1px solid transparent;background:linear-gradient(#0a1224,#0a1224) padding-box,linear-gradient(100deg,var(--accent),var(--accent2)) border-box;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 22%,transparent)}
 .by span{font:800 13px/1 Cairo,Tahoma,sans-serif;letter-spacing:.04em;padding:8px 11px;border-radius:99px;color:#030712;background:linear-gradient(100deg,var(--accent2),var(--accent))}.by b{font:800 17px/1.5 Tajawal,Cairo,Tahoma,sans-serif;white-space:nowrap;background:linear-gradient(to left,#fff,color-mix(in srgb,var(--accent) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -124,7 +126,7 @@ const COLORS=['#d7263d','#1f5fd0','#0b7a55','#7a2fb0','#b8480a','#0a7285','#b01e
 const DEFSECS=[['sheets','أوراق العمل'],['exams','الاختبارات النهائية'],['bank','بنك الأسئلة'],['notes','الملازم']].map(([id,name])=>({id,name}));
 const SITE={letter:'ق',logo:'',by:'عبدالمحسن حداد',title:'أهلًا بك في طالب مدارس قرطبة',sub:'أوراق عمل، اختبارات نهائية، بنك أسئلة وملازم',wel:true,wtitle:'مرحبًا بك في موقع طلاب مدارس قرطبة',wsub:'اكتب اسمك للدخول إلى الموقع',wbtn:'دخول',home:'الصفحة الرئيسية',subjects:'المواد',latest:'أحدث الملفات',exams:'جدول الاختبارات النهائية',search:'ابحث باسم الملف أو المادة',terms:['الفصل الأول','الفصل الثاني','كامل السنة'],accent:'#38bdf8',accent2:'#818cf8',base:'#040916',stats:true,showLatest:true,clock:true,dots:true,chat:true,chatOk:false};
 // يكمل الحقول الناقصة في البيانات القديمة
-const fill=d=>{d.site={...SITE,...(d.site||{})};for(const g of d.grades){g.exams??=[];for(const s of g.subjects)s.secs??=clone(DEFSECS)}return d};
+const fill=d=>{d.site={...SITE,...(d.site||{})};d.news??=[];for(const g of d.grades){g.exams??=[];for(const s of g.subjects)s.secs??=clone(DEFSECS)}return d};
 const SEED=JSON.parse($('data').textContent);
 const CFG=window.SCHOOL||{},ok=/^https:\/\/\S+/.test(CFG.url||'')&&(CFG.key||'').length>20&&!!window.supabase;
 const sb=ok?window.supabase.createClient(CFG.url.replace(/\/+$/,''),CFG.key,{auth:{detectSessionInUrl:false}}):null;
@@ -195,11 +197,19 @@ const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</stro
 const pubBar=()=>!admin()?'':`<div class="pub"><b id="st"></b><button data-a="mode">${edit?'معاينة كطالب':'رجوع للتعديل'}</button>${edit?'<button id="undo" data-a="undo">تراجع</button><button id="drop" data-a="drop">إلغاء الكل</button>':''}<button id="pub" class="main" data-a="pub">نشر التعديلات</button><button data-a="out">خروج</button><p id="msg" class="msg${bad?' bad':''}" role="status">${esc(note)}</p>${stale?'<p class="msg">توجد مسودة قديمة على هذا الجهاز، ونُشرت بعدها نسخة أحدث.</p><button data-a="useold">استخدام المسودة القديمة</button><button class="del" data-a="noold">حذفها</button>':''}</div>`;
 function shell(page,h,p,body,x={}){
   const s=D.site,g=HG();theme();
-  root.innerHTML=`<div class="app"><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
+  root.innerHTML=`<div class="app"><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}${newsBar(page)}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
   <aside class="side">
   <nav aria-label="القائمة"><a class="wide" href="#home"${page==='home'?' aria-current="page"':''}>${svg(HOME)}${esc(s.home)}</a>${admin()?`<a href="#admin"${page==='admin'?' aria-current="page"':''}>${svg(SET)}إعدادات الموقع</a>`:''}${(g?.subjects||[]).map(z=>`<a class="wide" href="#subject-${esc(z.id)}"${page===z.id?' aria-current="page"':''}>${svg(icon(z))}${esc(z.name)}</a>`).join('')}</nav></aside></div>`;
   bar();
 }
+// الإعلانات أعلى الصفحات: الطالب يقدر يخفي الإعلان على جهازه
+const NEWS='<path d="M8 26v12h10l24 14V12L18 26zM18 38l5 16h8l-4-13M50 24c4 4 4 12 0 16"/>';
+const hid={get(){try{return JSON.parse(localStorage.getItem('school-hide'))||[]}catch{return[]}},add(id){try{localStorage.setItem('school-hide',JSON.stringify([...hid.get(),id].slice(-60)))}catch{}}};
+const newsOld=n=>!!n.until&&exLeft({date:n.until})<0;
+function newsBar(page){
+  const own=ed(),h=hid.get(),g=HG(),a=D.news.filter(n=>own||!newsOld(n)&&!h.includes(n.id)&&(!n.grade||n.grade===g?.id));
+  if(!a.length&&!(own&&page==='home'))return '';
+  return `<section class="news" aria-label="الإعلانات">${a.map((n,i)=>`<div class="nw${n.hot?' hot':''}">${svg(NEWS)}<div><p>${esc(n.text)}</p>${n.url&&/^https:\/\//.test(n.url)?`<a href="${esc(n.url)}" target="_blank" rel="noopener">التفاصيل</a>`:''}${own?`<small>${esc([n.grade?D.grades.find(x=>x.id===n.grade)?.name||'صف محذوف':'كل الصفوف',n.until?(newsOld(n)?'انتهى، ولا يظهر للطلاب':'حتى '+exFmt({date:n.until},{day:'numeric',month:'long'})):''].filter(Boolean).join('، '))}</small>`:''}</div>${own?ops('n',n.id,'الإعلان',D.news.indexOf(n),D.news.length):`<button class="nx" data-hide="${esc(n.id)}" aria-label="إخفاء الإعلان">×</button>`}</div>`).join('')}${own&&page==='home'?addBtn('n','إضافة إعلان'):''}</section>`}
 // جدول الاختبارات النهائية لكل صف
 const exName=(e,g=HG())=>g.subjects.find(s=>s.id===e.sub)?.name||e.title||'اختبار';
 const exDay=e=>new Date(e.date+'T00:00');
@@ -261,7 +271,7 @@ function home(){
     $('subp').hidden=w.length>0&&!hit;if($('examp'))$('examp').hidden=w.length>0;$('filep').hidden=!w.length&&!s.showLatest;$('lh').textContent=w.length?'نتائج البحث في الملفات':s.latest;
     $('res').innerHTML=a.length?`<ul class="files">${a.map(x=>fileLi(x.f,x.s.name+'، '+nm(x))).join('')}</ul>`:`<p class="none">${w.length?'لا يوجد ملف بهذا الاسم.':'لم تُضف ملفات بعد. ستظهر هنا أول ما تُنشر.'}</p>`};
   $('q').oninput=e=>{q=e.target.value;list()};list();
-  if(chatOn()&&ed()){$('subp').insertAdjacentHTML('beforebegin','<section class="panel" id="inbox" hidden><div class="ptitle"><h2>رسائل بانتظار موافقتك</h2></div><div id="cl"></div></section>');inbox()}
+  if(chatOn()&&ed()){$('subp').insertAdjacentHTML('beforebegin','<section class="panel" id="inbox" hidden><div class="ptitle"><h2>رسائل تحتاج مراجعتك</h2></div><div id="cl"></div></section>');inbox()}
 }
 // صفحة المادة: أقسامها بطاقات في الأعلى، وملفات القسم المختار تحتها
 let cur={g:null,s:null,c:null};
@@ -290,7 +300,7 @@ const iconOpts=()=>[['','تلقائي حسب الاسم'],...ICONS.map(i=>[i[0],
 // نافذة تعديل عامة: كل حقل {k,label,type,value,opts}
 function form(title,fields,save,btn='حفظ'){
   $('dlg')?.remove();const d=document.createElement('dialog');d.id='dlg';
-  d.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(f=>f.type==='text0'?`<p>${esc(f.label)}</p>`:f.type==='check'?`<label class="ck"><input type="checkbox" id="d-${f.k}"${f.value?' checked':''}>${esc(f.label)}</label>`:`<label>${esc(f.label)}${f.type==='select'?`<select id="d-${f.k}">${f.opts.map(([v,t])=>`<option value="${esc(v)}"${v===(f.value??'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input id="d-${f.k}" type="${f.type||'text'}"${f.type==='email'?' autocomplete="username" dir="ltr"':f.type==='password'?' autocomplete="current-password" dir="ltr"':''} value="${f.type==='file'?'':esc(f.value??'')}"${f.type==='file'?` accept="${ACCEPT}"`:' maxlength="'+(f.max||300)+'"'}${f.type==='url'?' dir="ltr" placeholder="https://"':''}>`}</label>`).join('')}<p class="msg bad" id="derr" role="alert"></p><div class="tabs"><button class="${btn==='حذف'?'del':'main'}">${btn}</button><button type="button" id="dno">إلغاء</button></div></form>`;
+  d.innerHTML=`<form><h2>${esc(title)}</h2>${fields.map(f=>f.type==='text0'?`<p>${esc(f.label)}</p>`:f.type==='check'?`<label class="ck"><input type="checkbox" id="d-${f.k}"${f.value?' checked':''}>${esc(f.label)}</label>`:`<label>${esc(f.label)}${f.type==='select'?`<select id="d-${f.k}">${f.opts.map(([v,t])=>`<option value="${esc(v)}"${v===(f.value??'')?' selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input id="d-${f.k}" type="${f.type||'text'}"${f.type==='email'?' autocomplete="username" dir="ltr"':f.type==='password'?' autocomplete="current-password" dir="ltr"':''} value="${f.type==='file'?'':esc(f.value??'')}"${f.type==='file'?` accept="${ACCEPT}"`:' maxlength="'+(f.max||300)+'"'}${f.type==='url'?' dir="ltr" placeholder="https://"':''}>`}</label>`).join('')}<p class="msg bad" id="derr" role="alert"></p><div class="tabs"><button class="${['حذف','منع','إبلاغ'].includes(btn)?'del':'main'}">${btn}</button><button type="button" id="dno">إلغاء</button></div></form>`;
   document.body.append(d);d.onclose=()=>d.remove();$('dno').onclick=()=>d.close();
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();const v={};for(const f of fields)if(f.k){const x=$('d-'+f.k);v[f.k]=f.type==='check'?x.checked:f.type==='file'?x.files[0]:f.type==='password'?x.value:x.value.trim()}
     const b=d.querySelector('form .tabs button');b.disabled=true;let er;try{er=await save(v)}catch(x){er=x?.message||'تعذر الحفظ'}if(er){$('derr').textContent=er;b.disabled=false}else d.close()};
@@ -298,13 +308,13 @@ function form(title,fields,save,btn='حفظ'){
 }
 const bySame=(on,id,fn)=>{for(const g of D.grades)for(const s of g.subjects)if(on||s===cur.s)fn(s,secOf(s,id))};
 const NAME='اكتب الاسم أولًا';
-function listOf(k){return k==='g'?D.grades:k==='s'?HG().subjects:k==='e'?HG().exams:k==='c'?cur.s.secs:cur.s.files}
+function listOf(k){return k==='g'?D.grades:k==='s'?HG().subjects:k==='e'?HG().exams:k==='n'?D.news:k==='c'?cur.s.secs:cur.s.files}
 function act(a,k,id){
   if(k==='hero')return form('نص الصفحة الرئيسية',[{k:'title',label:'العنوان',value:D.site.title},{k:'sub',label:'الوصف',value:D.site.sub}],v=>{if(!v.title)return 'اكتب العنوان أولًا';change(()=>Object.assign(D.site,v))});
   const l=listOf(k),i=l.findIndex(x=>x.id===id),x=l[i];if(a!=='add'&&!x)return;
   if(a==='up'||a==='down'){let j=i+(a==='up'?-1:1);if(k==='f')while(l[j]&&l[j].sec!==x.sec)j+=a==='up'?-1:1;if(l[j])change(()=>{[l[i],l[j]]=[l[j],l[i]]});return}
   if(a==='del'){
-    const n=k==='e'?exName(x):x.name||x.title,cnt=k==='g'?x.subjects.reduce((t,s)=>t+s.files.length,0):k==='s'?x.files.length:k==='c'?cur.s.files.filter(f=>f.sec===id).length:0;
+    const n=k==='e'?exName(x):k==='n'?x.text.slice(0,40):x.name||x.title,cnt=k==='g'?x.subjects.reduce((t,s)=>t+s.files.length,0):k==='s'?x.files.length:k==='c'?cur.s.files.filter(f=>f.sec===id).length:0;
     return form('حذف «'+n+'»',[{type:'text0',label:(cnt?'سيُحذف معه من الموقع ملفات عددها '+cnt+'. ':'')+'لن يختفي عند الطلاب إلا بعد النشر، ويمكنك التراجع قبلها.'},...(k==='c'?[{k:'all',type:'check',label:'احذف هذا القسم من كل المواد، مع ملفاته فيها'}]:[])],v=>{
       change(()=>{if(k==='c')bySame(v.all,id,(s,z)=>{if(z){s.secs=s.secs.filter(y=>y!==z);s.files=s.files.filter(f=>f.sec!==id)}});else l.splice(i,1)});say('حُذف «'+n+'». يمكنك استعادته بزر «تراجع».')},'حذف')}
   if(k==='g')return form(x?'تعديل الصف':'إضافة صف',[{k:'name',label:'اسم الصف',value:x?.name},...(!x&&D.grades.length?[{k:'copy',type:'check',label:'انسخ المواد والأقسام من «'+HG().name+'» بدون الملفات',value:true}]:[])],v=>{if(!v.name)return NAME;
@@ -313,6 +323,8 @@ function act(a,k,id){
     change(()=>{if(!x)l.push({id:uid(),files:[],secs:clone(DEFSECS),...z});else{Object.assign(x,z);if(to&&to!==HG().id){l.splice(i,1);D.grades.find(g=>g.id===to).subjects.push(x)}}})});
   if(k==='c')return form(x?'تعديل القسم':'إضافة قسم',[{k:'name',label:'اسم القسم',value:x?.name},{k:'icon',label:'الرسمة',type:'select',opts:iconOpts(),value:x?.icon},{k:'all',type:'check',label:x?'طبّق التعديل على كل المواد':'أضف القسم إلى كل المواد'}],v=>{if(!v.name)return NAME;const nid=uid();
     change(()=>bySame(v.all,id,(s,z)=>{if(x){if(z)Object.assign(z,{name:v.name,icon:v.icon})}else s.secs.push({id:nid,name:v.name,icon:v.icon})}));if(!x)location.hash='subject-'+cur.s.id+'-'+nid});
+  if(k==='n')return form(x?'تعديل الإعلان':'إضافة إعلان',[{k:'text',label:'نص الإعلان',value:x?.text,max:200},{k:'url',label:'رابط (اختياري)',type:'url',value:x?.url,max:2000},{k:'grade',label:'يظهر لمن؟',type:'select',opts:[['','كل الصفوف'],...D.grades.map(g=>[g.id,g.name])],value:x?.grade},{k:'until',label:'آخر يوم يظهر فيه (اختياري)',type:'date',value:x?.until},{k:'hot',label:'إعلان مهم بلون بارز',type:'check',value:x?.hot}],v=>{
+    if(!v.text)return 'اكتب نص الإعلان';if(v.url&&!/^https:\/\/\S+\.\S+/.test(v.url))return 'اكتب رابطًا يبدأ بـ https://';change(()=>x?Object.assign(x,v):l.unshift({id:uid(),...v}))});
   if(k==='e')return form(x?'تعديل الاختبار':'إضافة اختبار',[{k:'sub',label:'المادة',type:'select',opts:[...HG().subjects.map(s=>[s.id,s.name]),['','مادة أخرى']],value:x?x.sub:HG().subjects[0]?.id||''},{k:'title',label:'اسم المادة إذا اخترت «مادة أخرى»',value:x&&!x.sub?x.title:''},{k:'date',label:'التاريخ',type:'date',value:x?.date},{k:'time',label:'الوقت (اختياري)',type:'time',value:x?.time},{k:'note',label:'ملاحظة، مثل الفترة أو الفصول المقررة (اختياري)',value:x?.note}],v=>{
     if(!/^\d{4}-\d\d-\d\d$/.test(v.date))return 'اختر تاريخ الاختبار';if(!v.sub&&!v.title)return 'اكتب اسم المادة';if(v.sub)v.title=HG().subjects.find(s=>s.id===v.sub).name;
     change(()=>x?Object.assign(x,v):l.push({id:uid(),...v}))});
@@ -353,13 +365,23 @@ async function chatCtl(){
   const p=$('cctl');if(!p)return;try{await getLocks()}catch{p.innerHTML='<p class="none">تعذر تحميل حالة الشات.</p>';return}
   const all=locks.has('*');p.innerHTML=`<div class="row"><b>كل المواد${all?'<span class="pill lk">مقفل</span>':''}</b><span class="ops">${all?lbtn('open','*','فتح الكل'):lbtn('lock','*','قفل الكل')}</span></div>${D.grades.map(g=>g.subjects.map(s=>`<div class="row"><b>${esc(s.name)}${D.grades.length>1?` <small>${esc(g.name)}</small>`:''}${locked(s.id)?'<span class="pill lk">مقفل</span>':''}</b><span class="ops">${all?'':locks.has(s.id)?lbtn('open',s.id,'فتح'):lbtn('lock',s.id,'قفل')}${lbtn('clear',s.id,'حذف الرسائل','del')}<a class="btn" href="#subject-${esc(s.id)}-chat">دخول الشات</a></span></div>`).join('')).join('')}<p class="hint">القفل والفتح والحذف هنا تتم فورًا بدون نشر.</p>`;
 }
+const reps={get(){try{return JSON.parse(localStorage.getItem('school-reps'))||[]}catch{return[]}},add(id){try{localStorage.setItem('school-reps',JSON.stringify([...reps.get(),id].slice(-200)))}catch{}}};
+// قائمتا الكلمات الممنوعة والممنوعين من الكتابة في الإعدادات
+let cwords=null;
+async function chatMod(){
+  if(!$('cwt'))return;const [w,b]=await Promise.all([sb.from('chat_words').select('word').order('word'),sb.from('chat_bans').select('device,name,created_at').order('created_at',{ascending:false})]);if(!$('cwt'))return;
+  if(w.error||b.error){$('cwm').textContent='تعذر تحميل القوائم.';return}
+  if(cwords===null)$('cwt').value=w.data.map(x=>x.word).join('\n');else $('cwt').value=cwords;$('cwt').oninput=e=>cwords=e.target.value;
+  $('cws').onclick=async()=>{const p=[...new Set($('cwt').value.split('\n').map(x=>x.trim()).filter(Boolean))];$('cws').disabled=true;const {data,error}=await sb.rpc('set_words',{p_words:p});if(!$('cws'))return;$('cws').disabled=false;if(!error)cwords=null;$('cwm').textContent=error?'تعذر الحفظ، حاول مرة أخرى.':'حُفظت القائمة، وعدد الكلمات '+data+'.'};
+  $('cbl').innerHTML=b.data.length?b.data.map(x=>`<div class="row"><b>${esc(x.name)} <small>${esc(when(x.created_at))}</small></b><span class="ops">${lbtn('unban',x.device,'فك المنع')}</span></div>`).join(''):'<p class="none">لا يوجد أحد ممنوع.</p>';
+}
 let ctext='',creply=null,cmsgs=[],cseen='',csub='',csend=false;
 const dev=(()=>{let d='';try{d=localStorage.getItem('school-dev')||'';if(!d){d=crypto.randomUUID();localStorage.setItem('school-dev',d)}}catch{}return d||crypto.randomUUID()})();
 const sent={get(){try{return JSON.parse(localStorage.getItem('school-sent'))||[]}catch{return[]}},set(a){try{localStorage.setItem('school-sent',JSON.stringify(a.slice(-40)))}catch{}}};
 const when=t=>new Date(t).toLocaleString('ar-SA-u-nu-latn-ca-gregory',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
 const full=m=>[].concat(m.message_names||[])[0]?.full_name;
 const bub=(m,extra='')=>{const p=m.reply_to&&cmsgs.find(x=>x.id===m.reply_to),wait=m.status==='pending';
-  return `<li class="${m.is_owner?'own':''}${m.mine?' mine':''}${wait?' wait':''}"><div class="mh"><b>${esc(ed()&&full(m)||m.first_name)}</b>${m.is_owner?'<span class="pill">مالك الموقع</span>':''}${extra}<time>${esc(when(m.created_at))}</time></div>${p?`<p class="mq">رد على ${esc(p.first_name)}: ${esc(p.body.slice(0,80))}</p>`:''}<p class="mt">${esc(m.body)}</p>${wait&&!ed()?'<small>بانتظار الموافقة، ولا يراه غيرك الآن.</small>':''}${ed()?`<span class="ops">${wait?`<button class="main" data-m="ok" data-id="${m.id}">موافقة</button>`:''}${!csub||wait?'':`<button data-m="re" data-id="${m.id}">رد</button>`}<button class="del" data-m="del" data-id="${m.id}">حذف</button></span>`:wait?'':`<span class="ops"><button data-m="re" data-id="${m.id}">رد</button></span>`}</li>`};
+  return `<li class="${m.is_owner?'own':''}${m.mine?' mine':''}${wait?' wait':''}"><div class="mh"><b>${esc(ed()&&full(m)||m.first_name)}</b>${m.is_owner?'<span class="pill">مالك الموقع</span>':''}${extra}<time>${esc(when(m.created_at))}</time></div>${p?`<p class="mq">رد على ${esc(p.first_name)}: ${esc(p.body.slice(0,80))}</p>`:''}<p class="mt">${esc(m.body)}</p>${wait&&!ed()?'<small>بانتظار الموافقة، ولا يراه غيرك الآن.</small>':''}${ed()?`<span class="ops">${wait||m.reports?`<button class="main" data-m="ok" data-id="${m.id}">${m.reports?'إبقاء الرسالة':'موافقة'}</button>`:''}${!csub||wait?'':`<button data-m="re" data-id="${m.id}">رد</button>`}<button class="del" data-m="del" data-id="${m.id}">حذف</button>${m.is_owner?'':`<button class="del" data-m="ban" data-id="${m.id}">منع الكاتب</button>`}</span>`:wait?'':`<span class="ops"><button data-m="re" data-id="${m.id}">رد</button>${m.mine||m.is_owner?'':reps.get().includes(m.id)?'<small>وصل بلاغك</small>':`<button class="rp" data-m="rep" data-id="${m.id}">إبلاغ</button>`}</span>`}</li>`};
 function chatPanel(s){return `<section class="panel" id="cpan"><div class="ptitle"><h2>${esc(CH.name)}</h2></div><div id="cb" class="crumb" hidden></div>
   <div id="cl" class="cl" aria-live="polite"><p class="none">جارٍ تحميل الرسائل…</p></div>
   <form id="cf"><p id="cr" class="mq" hidden></p><label for="ct">اكتب رسالتك</label><textarea id="ct" rows="3" maxlength="1000" placeholder="${ed()?'':'مثال: كيف أحل السؤال الثالث في ورقة العمل؟'}">${esc(ctext)}</textarea><div class="ptitle"><small>${ed()?'الموافقة والرد والحذف تتم مباشرة بدون نشر.':'يظهر اسمك الأول فقط للطلاب'+(D.site.chatOk?'، وتظهر رسالتك بعد الموافقة عليها.':'.')}</small><button class="main" id="cs">إرسال</button></div><p class="msg" id="cm" role="status"></p></form></section>`}
@@ -375,7 +397,7 @@ async function loadChat(){
   const k=JSON.stringify(a);if(k===cseen)return;const end=!cseen||l.scrollHeight-l.scrollTop-l.clientHeight<80;cseen=k;
   l.innerHTML=a.length?`<ul class="msgs">${a.map(m=>bub(m)).join('')}</ul>`:'<p class="none">لا توجد رسائل بعد. ابدأ أنت.</p>';if(end)l.scrollTop=l.scrollHeight;
 }
-const ERR={slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
+const ERR={slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',words:'رسالتك فيها كلمة غير مناسبة. عدّلها ثم أرسلها.',badname:'اسمك فيه كلمة غير مناسبة. غيّره من الصفحة الرئيسية.',banned:'أوقفك مالك الموقع عن الكتابة في الشات.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
 async function send(s){
   const b=$('ct').value.trim();if(csend)return;if(b.length<2)return cm(ERR.body,1);if(!me&&!ed()){location.hash='welcome';return}
   csend=true;$('cs').disabled=true;cm('جارٍ الإرسال…');let er;
@@ -385,19 +407,22 @@ async function send(s){
   ctext='';creply=null;if($('ct'))$('ct').value='';showReply();cm(!ed()&&D.site.chatOk?'وصلت رسالتك، وتظهر للجميع بعد الموافقة.':'تم الإرسال.');loadChat();
 }
 async function inbox(){
-  csub='';const {data,error}=await sb.from('messages').select('id,subject_id,first_name,body,status,is_owner,reply_to,created_at,message_names(full_name)').eq('status','pending').order('id').limit(50),p=$('inbox');if(!p||error)return;
+  csub='';const {data,error}=await sb.rpc('admin_inbox'),p=$('inbox');if(!p||error)return;
   const k='in'+JSON.stringify(data);if(k===cseen&&$('cl').innerHTML)return;cseen=k;const nm=id=>D.grades.flatMap(g=>g.subjects).find(x=>x.id===id)?.name||'مادة محذوفة';
-  p.hidden=!data.length;$('cl').innerHTML=`<ul class="msgs">${data.map(m=>bub(m,`<a class="pill" href="#subject-${esc(m.subject_id)}-chat">${esc(nm(m.subject_id))}</a>`)).join('')}</ul>`;
+  p.hidden=!data.length;$('cl').innerHTML=`<ul class="msgs">${data.map(m=>bub(m,`<a class="pill" href="#subject-${esc(m.subject_id)}-chat">${esc(nm(m.subject_id))}</a>${m.reports?`<span class="pill lk">البلاغات: ${m.reports}</span>`:''}`)).join('')}</ul>`;
 }
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-l]');if(!b||!ed())return;const {l:a,id}=b.dataset,done=()=>{showLock();chatCtl()};
+  if(a==='unban'){b.disabled=true;const {error}=await sb.from('chat_bans').delete().eq('device',id);if(error){b.disabled=false;b.textContent='تعذر، حاول مرة أخرى'}else chatMod();return}
   if(a==='clear'){const n=D.grades.flatMap(g=>g.subjects).find(s=>s.id===id)?.name||'';return form('حذف كل رسائل «'+n+'»',[{type:'text0',label:'ستُحذف كل رسائل شات هذه المادة نهائيًا مع أسماء مرسليها، ولا يمكن استعادتها.'}],async()=>{const {error}=await sb.from('messages').delete().eq('subject_id',id);if(error)return 'تعذر الحذف';cseen='';fresh()},'حذف')}
   b.disabled=true;const q=sb.from('chat_locks'),{error}=await(a==='lock'?q.insert({subject_id:id}):q.delete().eq('subject_id',id));
   if(error&&error.code!=='23505'){b.disabled=false;b.textContent='تعذر، حاول مرة أخرى';return}try{await getLocks()}catch{}done()});
 const fresh=()=>{if($('cf'))loadChat();else if($('inbox'))inbox()};
-root.addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=+b.dataset.id,a=b.dataset.m;if(a!=='re'&&!ed())return;
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=+b.dataset.id,a=b.dataset.m;if(a!=='re'&&a!=='rep'&&!ed())return;
+  if(a==='rep')return form('إبلاغ عن الرسالة',[{type:'text0',label:'هل الرسالة مسيئة أو غير مناسبة؟ يصل البلاغ لمالك الموقع بدون اسمك.'}],async()=>{const {error}=await sb.rpc('report_msg',{p_id:id,p_device:dev});if(error)return 'تعذر الإبلاغ، حاول لاحقًا.';reps.add(id);cseen='';fresh();cm('وصل بلاغك، شكرًا لك.')},'إبلاغ');
+  if(a==='ban')return form('منع الكاتب من الشات',[{type:'text0',label:'لن يقدر يكتب في أي شات من جهازه الحالي. تقدر تفك المنع من إعدادات الموقع.'},{k:'wipe',type:'check',label:'احذف كل رسائله نهائيًا'}],async v=>{const {error}=await sb.rpc('ban_msg',{p_id:id,p_wipe:v.wipe});if(error)return 'تعذر المنع، حاول مرة أخرى.';cseen='';fresh()},'منع');
   if(a==='re'){creply=id;showReply();$('ct').focus();return}
   if(a==='del')return form('حذف الرسالة',[{type:'text0',label:'ستُحذف الرسالة نهائيًا ومعها الاسم الكامل، ولا يمكن استعادتها.'}],async()=>{const {error}=await sb.from('messages').delete().eq('id',id);if(error)return 'تعذر الحذف';cseen='';fresh()},'حذف');
-  b.disabled=true;const {error}=await sb.from('messages').update({status:'approved'}).eq('id',id);if(error){b.disabled=false;b.textContent='تعذر، حاول مرة أخرى'}else fresh()});
+  b.disabled=true;const {error}=await sb.rpc('keep_msg',{p_id:id});if(error){b.disabled=false;b.textContent='تعذر، حاول مرة أخرى'}else fresh()});
 setInterval(()=>{if(!document.hidden)fresh()},4000);
 // ---------- إعدادات الموقع ----------
 function settings(){
@@ -410,7 +435,7 @@ function settings(){
   <section><h2>الفصول الدراسية</h2>${t('terms','افصل بينها بفاصلة',s.terms.join('، '))}</section>
   <section><h2>الألوان</h2><div class="fg three">${t('accent','اللون المميز',color(s.accent),'color')}${t('accent2','اللون الثاني',color(s.accent2),'color')}${t('base','الخلفية',color(s.base),'color')}</div><p class="hint">يضبط الموقع درجة اللون تلقائيًا ليبقى النص واضحًا.</p><div class="tabs"><button id="defc">رجوع للألوان الأصلية</button></div></section>
   <section><h2>إظهار وإخفاء</h2><div class="fg">${c('stats','بطاقات الأرقام في الرئيسية')}${c('showLatest','قائمة أحدث الملفات')}${c('clock','الساعة وحالة الاتصال')}${c('dots','النقاط المتحركة في الخلفية')}</div></section>
-  <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}</div><div id="cctl"></div></section>
+  <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}</div><div id="cctl"></div><details><summary>الكلمات الممنوعة</summary><label for="cwt">كل كلمة أو عبارة في سطر</label><textarea id="cwt" rows="8"></textarea><p class="hint" id="cwm">الرسالة التي فيها كلمة منها لا تُرسل. يكشف الفلتر الكلمة حتى لو قُطّعت أو طُوّلت حروفها.</p><button type="button" class="main" id="cws">حفظ الكلمات</button></details><details><summary>الممنوعون من الكتابة</summary><div id="cbl"></div></details></section>
   <section><h2>الصفوف</h2>${D.grades.map((g,i)=>`<div class="row"><b>${esc(g.name)}</b>${ops('g',g.id,g.name,i,D.grades.length)}</div>`).join('')}<div class="tabs">${addBtn('g','إضافة صف')}</div></section>
   <section><h2>مساحة التخزين</h2><p id="use" class="hint">اضغط «فحص المساحة» لمعرفة المستخدم والملفات التي لم تعد في الموقع.</p><div class="tabs"><button id="chk">فحص المساحة</button><button class="del" id="clean" hidden>حذف الملفات غير المستخدمة نهائيًا</button></div></section></div>`);
   root.querySelectorAll('[data-x]').forEach(e=>e.onchange=()=>{const k=e.dataset.x,v=e.type==='checkbox'?e.checked:e.value.trim();
@@ -421,7 +446,7 @@ function settings(){
   $('lgf').onchange=async e=>{const f=e.target.files[0],m=$('lgm');if(!f)return;const ty=typeOf(f)||'';if(!ty.startsWith('image/'))return void(m.textContent='اختر صورة PNG أو JPG أو WEBP.');if(f.size>5*1048576)return void(m.textContent='الصورة أكبر من 5 ميجابايت.');
     m.textContent='جارٍ رفع الشعار…';e.target.disabled=true;try{const r=await assets.upload(f,{type:ty});change(()=>D.site.logo=r.id);say('رُفع الشعار. اضغط «نشر التعديلات» ليظهر للطلاب.')}catch(x){m.textContent='تعذر الرفع: '+(x?.message||'');e.target.disabled=false}};
   $('defc').onclick=()=>change(()=>{for(const k of['accent','accent2','base'])D.site[k]=SITE[k]});
-  if(chatOn())chatCtl();
+  if(chatOn()){chatCtl();chatMod()}
   $('chk').onclick=check;$('clean').onclick=()=>form('حذف الملفات غير المستخدمة',[{type:'text0',label:'سيُحذف نهائيًا كل ملف لم يعد في الموقع ولا في مسودتك، ولا يمكن استعادته.'}],async()=>{await clean()},'حذف');
 }
 const usedIds=()=>new Set([live,D,...undo.map(u=>JSON.parse(u)),...(stale?[stale]:[])].flatMap(d=>d.grades).flatMap(g=>g.subjects).flatMap(s=>s.files).concat([live,D,...undo.map(u=>JSON.parse(u)),...(stale?[stale]:[])].map(d=>({asset:d.site?.logo}))).map(f=>f.asset).filter(Boolean));
@@ -435,6 +460,7 @@ async function publish(){
   catch(e){busy=false;try{sessionStorage.removeItem('pub')}catch{}bar();
     say(e?.code==='conflict'?'نُشرت نسخة أحدث من مكان آخر. مسودتك محفوظة وستظهر بعد تحديث الصفحة.':e?.code==='rate_limited'?'نشرت مرات كثيرة متتالية. انتظر قليلًا ثم أعد المحاولة، ومسودتك محفوظة.':'تعذر النشر، ومسودتك محفوظة على هذا الجهاز. '+(e?.message||''),1)}
 }
+root.addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(b){hid.add(b.dataset.hide);render()}});
 root.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!admin()||busy)return;const {a,k,id}=b.dataset;
   if(k)return act(a,k,id);
   if(a==='out')sb.auth.signOut().then(()=>{try{localStorage.removeItem('school-own')}catch{}location.hash='home';location.reload()});
