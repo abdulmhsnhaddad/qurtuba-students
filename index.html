@@ -97,8 +97,16 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .mh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:4px}.mh time,.msgs small,#cf small{color:var(--mute);font-size:13px}.mh .pill{margin:0;text-decoration:none}.mt{white-space:pre-line;overflow-wrap:anywhere}.msgs .ops{margin-top:10px}
 .mq{font-size:14px;color:var(--mute);background:rgba(148,163,184,.12);border-radius:10px;padding:6px 12px;margin-bottom:6px;overflow-wrap:anywhere}#cf label{margin-bottom:6px}#cf .ptitle{margin:10px 0 0}
 .locked [data-m=re]{display:none}#cb{margin-bottom:16px;color:var(--ink)}.lk{margin:0 8px;color:#fbbf24;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.45)}.row small{color:var(--mute);font-weight:400}.exp{margin:0;margin-inline-start:auto}
-.ex{width:100%;border-collapse:collapse}.ex th{text-align:start;color:var(--mute);font-weight:600;font-size:14px;padding:0 12px 10px}.ex td{padding:13px 12px;border-top:1px solid var(--line);vertical-align:top}.ex small{display:block;color:var(--mute);font-size:14px}.ex td:last-child{white-space:nowrap;font-weight:700;color:var(--accent)}.ex .past{opacity:.6}.ex .next td{background:color-mix(in srgb,var(--accent) 13%,transparent)}.ex .ops{margin-top:8px}
-@media(max-width:600px){.ex th{padding:0 6px 8px;font-size:13px}.ex td{padding:11px 6px;font-size:14px}.ex small{font-size:13px}}
+.exbar{height:6px;border-radius:9px;background:rgba(148,163,184,.2);overflow:hidden}.exbar span{display:block;height:100%;border-radius:9px;background:linear-gradient(to left,var(--accent2),var(--accent))}.exp0{color:var(--mute);font-size:14px;margin:6px 0 16px}
+.exn{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;padding:26px;border-radius:20px;border:1px solid var(--c);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 34%,#0a1224),color-mix(in srgb,var(--c) 9%,#0a1224) 75%);box-shadow:0 16px 38px -14px color-mix(in srgb,var(--c) 55%,transparent)}
+.exw{position:absolute;inset-inline-end:-14px;bottom:-34px;color:var(--c);opacity:.13;transform:rotate(-10deg)}.exw svg.i{width:190px;height:190px;stroke-width:3}
+.ext{position:relative;flex:1 1 240px}.ext h3{font:800 clamp(27px,4.4vw,38px)/1.35 Tajawal,Cairo,Tahoma,sans-serif;margin:8px 0 2px}.ext p{color:#dbe5f3}.exn .pill,.exd .pill{color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 16%,transparent)}.ext .ops{margin-top:12px}
+.exc{position:relative;display:flex;gap:8px;direction:rtl}.exc span{width:70px;padding:10px 4px 8px;border-radius:15px;text-align:center;font-size:13px;color:#dbe5f3;background:rgba(3,7,18,.55);border:1px solid color-mix(in srgb,var(--c) 38%,transparent)}.exc span b{display:block;font:800 31px/1.2 Cairo,Tahoma,sans-serif;color:#fff;font-variant-numeric:tabular-nums}.exc .now{font:800 27px/1.4 Tajawal,Cairo,Tahoma,sans-serif;color:var(--c)}
+.exl{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.exd{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:17px;background:rgba(7,12,24,.6);border:1px solid var(--line)}
+.leaf{flex:none;width:80px;border-radius:13px;overflow:hidden;text-align:center;background:color-mix(in srgb,var(--c) 13%,#0a1224);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.leaf i{display:block;font-style:normal;font-size:13px;line-height:1.5;padding:3px 2px;color:#dbe5f3}.leaf i:first-child{background:var(--c);color:#07101f;font-weight:700}.leaf b{display:block;font:800 31px/1.15 Cairo,Tahoma,sans-serif;padding-top:3px}
+.exb{flex:1}.exb h3{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.5}.exb h3 svg.i{color:var(--c)}.exb small{display:block;font-size:14px;color:var(--mute)}.exb .ops{margin-top:10px}.past{opacity:.65}#examp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;margin-top:12px;color:var(--mute);font-weight:600}#examp summary::before{content:"+";margin-inline-end:8px;font-size:20px}#examp details[open] summary::before{content:"−"}
+@media(max-width:600px){.exn{padding:20px 16px}.exc{width:100%}.exc span{flex:1;width:auto}.exc span b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -195,9 +203,24 @@ const exFmt=(e,o,cal='gregory')=>exDay(e).toLocaleDateString('ar-SA-u-nu-latn-ca
 const exTime=e=>e.time?new Date('2000-01-01T'+e.time).toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'}):'';
 const exLeft=e=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((exDay(e)-t)/864e5)};
 const exWord=n=>n<0?'انتهى':n===0?'اليوم':n===1?'غدًا':n===2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يومًا`;
+const exSub=(e,g)=>g.subjects.find(s=>s.id===e.sub)||{name:exName(e,g),color:'#1f5fd0'};
+const exAt=e=>new Date(e.date+'T'+(e.time||'00:00'));
+const exDone=e=>exLeft(e)<0||!!e.time&&exAt(e)-Date.now()<-3*36e5;
+const exTint=s=>`--c:color-mix(in srgb,${color(s.color)} 45%,#d9efff)`;
+// العد التنازلي: أيام فقط إذا لم يحدد الوقت
+function exCount(e){const n=exLeft(e),ms=exAt(e)-Date.now();if(!e.time)return n<=0?'<b class="now">اليوم</b>':`<span><b>${n}</b>يوم</span>`;if(ms<=0)return '<b class="now">بدأ الاختبار</b>';
+  const s=ms/1000|0;return [[s/86400|0,'يوم'],[(s/3600|0)%24,'ساعة'],[(s/60|0)%60,'دقيقة'],[s%60,'ثانية']].map(([v,t])=>`<span><b>${String(v).padStart(2,'0')}</b>${t}</span>`).join('')}
+let exNext=null;
 function examPanel(g){
-  if(!g||!g.exams.length&&!ed())return '';const a=[...g.exams].sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||''))),next=a.find(e=>exLeft(e)>=0)?.date;
-  return `<section class="panel" id="examp"><div class="ptitle"><h2>${esc(D.site.exams)}</h2>${addBtn('e','إضافة اختبار')}</div>${a.length?`<table class="ex"><thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الوقت</th><th>المتبقي</th></tr></thead><tbody>${a.map(e=>{const n=exLeft(e);return `<tr class="${n<0?'past':e.date===next?'next':''}"><td><b>${esc(exFmt(e,{weekday:'long'}))}</b><small>${esc(exFmt(e,{day:'numeric',month:'long'}))}</small><small>${esc(exFmt(e,{day:'numeric',month:'long'},'islamic-umalqura'))}</small></td><td><b>${esc(exName(e,g))}</b>${e.note?`<small>${esc(e.note)}</small>`:''}${ops('e',e.id,exName(e,g),0,1)}</td><td>${esc(exTime(e)||'لم يحدد')}</td><td>${exWord(n)}</td></tr>`}).join('')}</tbody></table>`:'<p class="none">لم تُضف اختبارات بعد. لا يظهر الجدول للطلاب حتى تضيف أول اختبار وتنشره.</p>'}</section>`}
+  exNext=null;if(!g||!g.exams.length&&!ed())return '';
+  const a=[...g.exams].sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||''))),past=a.filter(exDone),[next,...rest]=a.filter(e=>!exDone(e));exNext=next||null;
+  const card=e=>{const s=exSub(e,g);return `<li class="exd${exDone(e)?' past':''}" style="${exTint(s)}"><span class="leaf"><i>${esc(exFmt(e,{weekday:'long'}))}</i><b>${esc(exFmt(e,{day:'numeric'}))}</b><i>${esc(exFmt(e,{month:'long'}))}</i></span><div class="exb"><h3>${svg(icon(s))}${esc(s.name)}</h3><small>${esc([exTime(e),exFmt(e,{day:'numeric',month:'long'},'islamic-umalqura')].filter(Boolean).join('، '))}</small>${e.note?`<small>${esc(e.note)}</small>`:''}<span class="pill">${exWord(exDone(e)?-1:exLeft(e))}</span>${ops('e',e.id,s.name,0,1)}</div></li>`};
+  const n=next&&exSub(next,g);
+  return `<section class="panel" id="examp"><div class="ptitle"><h2>${esc(D.site.exams)}</h2>${addBtn('e','إضافة اختبار')}</div>
+  ${a.length?`<div class="exbar"><span style="width:${past.length/a.length*100}%"></span></div><p class="exp0">${past.length===a.length?'انتهت كل الاختبارات، بالتوفيق في النتائج.':`انتهى ${past.length} من ${a.length}`}</p>`:'<p class="none">لم تُضف اختبارات بعد. لا يظهر الجدول للطلاب حتى تضيف أول اختبار وتنشره.</p>'}
+  ${next?`<div class="exn" style="${exTint(n)}"><span class="exw" aria-hidden="true">${svg(icon(n))}</span><div class="ext"><span class="pill">الاختبار القادم</span><h3>${esc(n.name)}</h3><p>${esc([exFmt(next,{weekday:'long',day:'numeric',month:'long'}),exFmt(next,{day:'numeric',month:'long'},'islamic-umalqura'),exTime(next)].filter(Boolean).join('، '))}</p>${next.note?`<p>${esc(next.note)}</p>`:''}${ops('e',next.id,n.name,0,1)}</div><div class="exc" id="exc" role="timer">${exCount(next)}</div></div>`:''}
+  ${rest.length?`<ol class="exl">${rest.map(card).join('')}</ol>`:''}
+  ${past.length?`<details><summary>اختبارات انتهت (${past.length})</summary><ol class="exl">${past.map(card).join('')}</ol></details>`:''}</section>`}
 // صفحة الترحيب: الاسم يُحفظ على جهاز الطالب فقط، وليست حماية للموقع
 let me='';try{me=localStorage.getItem('school-me')||'';edit=localStorage.getItem('school-own')!=='0'}catch{}
 function enter(n,own){me=n;edit=own;try{localStorage.setItem('school-me',n);localStorage.setItem('school-own',own?'1':'0')}catch{}
@@ -439,7 +462,7 @@ async function session(){
   ready=true;return admin();
 }
 if(await session()){if(mine){D=mine;dirty=!same(D,live)}render()}else if(location.hash==='#admin')render();
-setInterval(()=>{const c=$('clk');if(c)c.textContent=time()},1000);
+setInterval(()=>{const c=$('clk');if(c)c.textContent=time();const x=$('exc');if(x&&exNext)x.innerHTML=exCount(exNext)},1000);
 // خلفية النقاط المتصلة
 {const cv=document.createElement('canvas');cv.id='net';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
  const x=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),m={x:null,y:0};let W,H,P=[],id=0;
