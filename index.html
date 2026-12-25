@@ -96,6 +96,9 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .msgs li.mine{justify-self:end;border-radius:6px 18px 18px 18px;background:color-mix(in srgb,var(--accent) 17%,#0a1224)}.msgs li.own{border-color:var(--accent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 24%,#0a1224),color-mix(in srgb,var(--accent2) 18%,#0a1224))}.msgs li.wait{border-style:dashed;border-color:#fbbf24}
 .mh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:4px}.mh time,.msgs small,#cf small{color:var(--mute);font-size:13px}.mh .pill{margin:0;text-decoration:none}.mt{white-space:pre-line;overflow-wrap:anywhere}.msgs .ops{margin-top:10px}
 .mq{font-size:14px;color:var(--mute);background:rgba(148,163,184,.12);border-radius:10px;padding:6px 12px;margin-bottom:6px;overflow-wrap:anywhere}#cf label{margin-bottom:6px}#cf .ptitle{margin:10px 0 0}
+.locked [data-m=re]{display:none}#cb{margin-bottom:16px;color:var(--ink)}.lk{margin:0 8px;color:#fbbf24;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.45)}.row small{color:var(--mute);font-weight:400}.exp{margin:0;margin-inline-start:auto}
+.ex{width:100%;border-collapse:collapse}.ex th{text-align:start;color:var(--mute);font-weight:600;font-size:14px;padding:0 12px 10px}.ex td{padding:13px 12px;border-top:1px solid var(--line);vertical-align:top}.ex small{display:block;color:var(--mute);font-size:14px}.ex td:last-child{white-space:nowrap;font-weight:700;color:var(--accent)}.ex .past{opacity:.6}.ex .next td{background:color-mix(in srgb,var(--accent) 13%,transparent)}.ex .ops{margin-top:8px}
+@media(max-width:600px){.ex th{padding:0 6px 8px;font-size:13px}.ex td{padding:11px 6px;font-size:14px}.ex small{font-size:13px}}
 </style>
 </head>
 <body>
@@ -110,9 +113,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).slice(2,9);
 const COLORS=['#d7263d','#1f5fd0','#0b7a55','#7a2fb0','#b8480a','#0a7285','#b01e74','#33407a'];
 const DEFSECS=[['sheets','أوراق العمل'],['exams','الاختبارات النهائية'],['bank','بنك الأسئلة'],['notes','الملازم']].map(([id,name])=>({id,name}));
-const SITE={letter:'ق',by:'عبدالمحسن حداد',title:'أهلًا بك في طالب مدارس قرطبة',sub:'أوراق عمل، اختبارات نهائية، بنك أسئلة وملازم',wel:true,wtitle:'مرحبًا بك في موقع طلاب مدارس قرطبة',wsub:'اكتب اسمك للدخول إلى الموقع',wbtn:'دخول',home:'الصفحة الرئيسية',subjects:'المواد',latest:'أحدث الملفات',search:'ابحث باسم الملف أو المادة',terms:['الفصل الأول','الفصل الثاني','كامل السنة'],accent:'#38bdf8',accent2:'#818cf8',base:'#040916',stats:true,showLatest:true,clock:true,dots:true,chat:true,chatOk:false};
+const SITE={letter:'ق',by:'عبدالمحسن حداد',title:'أهلًا بك في طالب مدارس قرطبة',sub:'أوراق عمل، اختبارات نهائية، بنك أسئلة وملازم',wel:true,wtitle:'مرحبًا بك في موقع طلاب مدارس قرطبة',wsub:'اكتب اسمك للدخول إلى الموقع',wbtn:'دخول',home:'الصفحة الرئيسية',subjects:'المواد',latest:'أحدث الملفات',exams:'جدول الاختبارات النهائية',search:'ابحث باسم الملف أو المادة',terms:['الفصل الأول','الفصل الثاني','كامل السنة'],accent:'#38bdf8',accent2:'#818cf8',base:'#040916',stats:true,showLatest:true,clock:true,dots:true,chat:true,chatOk:false};
 // يكمل الحقول الناقصة في البيانات القديمة
-const fill=d=>{d.site={...SITE,...(d.site||{})};for(const g of d.grades)for(const s of g.subjects)s.secs??=clone(DEFSECS);return d};
+const fill=d=>{d.site={...SITE,...(d.site||{})};for(const g of d.grades){g.exams??=[];for(const s of g.subjects)s.secs??=clone(DEFSECS)}return d};
 const SEED=JSON.parse($('data').textContent);
 const CFG=window.SCHOOL||{},ok=/^https:\/\/\S+/.test(CFG.url||'')&&(CFG.key||'').length>20&&!!window.supabase;
 const sb=ok?window.supabase.createClient(CFG.url.replace(/\/+$/,''),CFG.key,{auth:{detectSessionInUrl:false}}):null;
@@ -185,6 +188,16 @@ function shell(page,h,p,body,x={}){
   <nav aria-label="القائمة"><a class="wide" href="#home"${page==='home'?' aria-current="page"':''}>${svg(HOME)}${esc(s.home)}</a>${admin()?`<a href="#admin"${page==='admin'?' aria-current="page"':''}>${svg(SET)}إعدادات الموقع</a>`:''}${(g?.subjects||[]).map(z=>`<a class="wide" href="#subject-${esc(z.id)}"${page===z.id?' aria-current="page"':''}>${svg(icon(z))}${esc(z.name)}</a>`).join('')}</nav></aside></div>`;
   bar();
 }
+// جدول الاختبارات النهائية لكل صف
+const exName=(e,g=HG())=>g.subjects.find(s=>s.id===e.sub)?.name||e.title||'اختبار';
+const exDay=e=>new Date(e.date+'T00:00');
+const exFmt=(e,o,cal='gregory')=>exDay(e).toLocaleDateString('ar-SA-u-nu-latn-ca-'+cal,o);
+const exTime=e=>e.time?new Date('2000-01-01T'+e.time).toLocaleTimeString('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'}):'';
+const exLeft=e=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((exDay(e)-t)/864e5)};
+const exWord=n=>n<0?'انتهى':n===0?'اليوم':n===1?'غدًا':n===2?'بعد يومين':n<=10?`بعد ${n} أيام`:`بعد ${n} يومًا`;
+function examPanel(g){
+  if(!g||!g.exams.length&&!ed())return '';const a=[...g.exams].sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||''))),next=a.find(e=>exLeft(e)>=0)?.date;
+  return `<section class="panel" id="examp"><div class="ptitle"><h2>${esc(D.site.exams)}</h2>${addBtn('e','إضافة اختبار')}</div>${a.length?`<table class="ex"><thead><tr><th>اليوم والتاريخ</th><th>المادة</th><th>الوقت</th><th>المتبقي</th></tr></thead><tbody>${a.map(e=>{const n=exLeft(e);return `<tr class="${n<0?'past':e.date===next?'next':''}"><td><b>${esc(exFmt(e,{weekday:'long'}))}</b><small>${esc(exFmt(e,{day:'numeric',month:'long'}))}</small><small>${esc(exFmt(e,{day:'numeric',month:'long'},'islamic-umalqura'))}</small></td><td><b>${esc(exName(e,g))}</b>${e.note?`<small>${esc(e.note)}</small>`:''}${ops('e',e.id,exName(e,g),0,1)}</td><td>${esc(exTime(e)||'لم يحدد')}</td><td>${exWord(n)}</td></tr>`}).join('')}</tbody></table>`:'<p class="none">لم تُضف اختبارات بعد. لا يظهر الجدول للطلاب حتى تضيف أول اختبار وتنشره.</p>'}</section>`}
 // صفحة الترحيب: الاسم يُحفظ على جهاز الطالب فقط، وليست حماية للموقع
 let me='';try{me=localStorage.getItem('school-me')||'';edit=localStorage.getItem('school-own')!=='0'}catch{}
 function enter(n,own){me=n;edit=own;try{localStorage.setItem('school-me',n);localStorage.setItem('school-own',own?'1':'0')}catch{}
@@ -210,6 +223,7 @@ function home(){
   ${g&&ed()?`<div class="crumb"><span>${esc(g.name)}</span>${ops('g',g.id,g.name,D.grades.indexOf(g),D.grades.length)}</div>`:''}
   ${s.stats?`<div class="stats"><div class="card"><small>الصف الحالي</small><b>${esc(g?.name||'لا يوجد')}</b></div><div class="card"><small>${esc(s.subjects)}</small><b>${subs.length}</b></div><div class="card"><small>الملفات</small><b>${all.length}</b></div></div>`:''}
   <input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}">
+  ${examPanel(g)}
   <section class="panel" id="subp"><div class="ptitle"><h2>${esc(s.subjects)}</h2><span class="tabs"><button id="lay"></button>${g?addBtn('s','إضافة مادة'):''}</span></div>${subs.length?'':'<p class="none">لا توجد مواد في هذا الصف بعد.</p>'}<div class="subs" id="subs">${subs.map((z,i)=>{const n=files(z).length;return `<div class="card">${tile(z)}<span class="ct"><a class="cover" href="#subject-${esc(z.id)}"><b>${esc(z.name)}</b></a><small>${n?'عدد الملفات: '+n:'لا توجد ملفات بعد'}</small></span>${ops('s',z.id,z.name,i,subs.length)}</div>`}).join('')}</div></section>
   <section class="panel" id="filep"><div class="ptitle"><h2 id="lh"></h2></div><div id="res"></div></section>`,{pre:me&&s.wel?`<p class="hi">مرحبًا ${esc(first(me))} <a href="#welcome">تغيير الاسم أو الصف</a></p>`:'',ops:ed()?'<span class="ops"><button data-a="edit" data-k="hero">تعديل النص</button></span>':''});
   const lay=()=>{$('subs').classList.toggle('one',one);$('lay').textContent=one?'عرض عمودين':'عرض عمود واحد'};
@@ -217,7 +231,7 @@ function home(){
   const list=()=>{const w=norm(q).split(/\s+/).filter(Boolean),nm=x=>secOf(x.s,x.f.sec).name;
     const a=w.length?all.filter(x=>{const t=norm([x.f.title,x.s.name,nm(x),x.f.term].join(' '));return w.every(k=>t.includes(k))}):all.slice(0,6);
     let hit=0;root.querySelectorAll('#subs>.card').forEach((c,i)=>{const ok=w.every(k=>norm(subs[i].name).includes(k));c.hidden=!ok;hit+=ok});
-    $('subp').hidden=w.length>0&&!hit;$('filep').hidden=!w.length&&!s.showLatest;$('lh').textContent=w.length?'نتائج البحث في الملفات':s.latest;
+    $('subp').hidden=w.length>0&&!hit;if($('examp'))$('examp').hidden=w.length>0;$('filep').hidden=!w.length&&!s.showLatest;$('lh').textContent=w.length?'نتائج البحث في الملفات':s.latest;
     $('res').innerHTML=a.length?`<ul class="files">${a.map(x=>fileLi(x.f,x.s.name+'، '+nm(x))).join('')}</ul>`:`<p class="none">${w.length?'لا يوجد ملف بهذا الاسم.':'لم تُضف ملفات بعد. ستظهر هنا أول ما تُنشر.'}</p>`};
   $('q').oninput=e=>{q=e.target.value;list()};list();
   if(chatOn()&&ed()){$('subp').insertAdjacentHTML('beforebegin','<section class="panel" id="inbox" hidden><div class="ptitle"><h2>رسائل بانتظار موافقتك</h2></div><div id="cl"></div></section>');inbox()}
@@ -229,7 +243,7 @@ function subject(g,s,c){
   const fs=c?files(s,c.id):[],terms=D.site.terms.filter(t=>fs.some(f=>f.term===t));if(!terms.includes(term))term='';
   if(!D.site.terms.includes(upTerm))upTerm=D.site.terms[0]||'';
   const a=fs.filter(f=>!term||f.term===term||f.term==='كامل السنة'),si=g.subjects.indexOf(s);
-  shell(s.id,s.name,s.desc||g.name,`<nav class="crumb" aria-label="المسار"><a href="#grade-${esc(g.id)}">كل المواد</a><span aria-hidden="true">/</span><span>${esc(s.name)}</span></nav>
+  shell(s.id,s.name,s.desc||g.name,`<nav class="crumb" aria-label="المسار"><a href="#grade-${esc(g.id)}">كل المواد</a><span aria-hidden="true">/</span><span>${esc(s.name)}</span>${g.exams.filter(e=>e.sub===s.id&&exLeft(e)>=0).slice(0,1).map(e=>`<span class="pill exp">الاختبار النهائي: ${esc(exFmt(e,{weekday:'long',day:'numeric',month:'long'}))}، ${exWord(exLeft(e))}</span>`).join('')}</nav>
   <div class="secs">${s.secs.map((x,i)=>`<div class="card${x===c?' on':''}"><span class="si">${svg(icon(x))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-${esc(x.id)}"${x===c?' aria-current="true"':''}><b>${esc(x.name)}</b></a><small>عدد الملفات: ${files(s,x.id).length}</small></span>${ops('c',x.id,x.name,i,s.secs.length)}</div>`).join('')}${chatOn()?`<div class="card chatc${c===CH?' on':''}"><span class="si">${svg(icon(CH))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-chat"${c===CH?' aria-current="true"':''}><b>${esc(CH.name)}</b></a><small>اسأل، ورد على زملائك</small></span></div>`:''}${ed()?'<button class="card plus" data-a="add" data-k="c">إضافة قسم</button>':''}</div>
   ${c===CH?chatPanel(s):c?`<section class="panel"><div class="ptitle"><h2>${esc(c.name)}</h2>${terms.length>1?`<div class="tabs">${['',...terms].map(t=>`<button data-term="${esc(t)}" aria-current="${t===term}">${esc(t||'الكل')}</button>`).join('')}</div>`:''}</div>
   ${ed()?`<div class="drop" id="dz"><label for="uf">أضف ملفات إلى «${esc(c.name)}»: اسحبها هنا أو اخترها (PDF أو Word أو PowerPoint أو صور، حتى 50 ميجابايت للملف)</label><div class="upr"><select id="ut" aria-label="الفصل الدراسي">${D.site.terms.map(t=>`<option${t===upTerm?' selected':''}>${esc(t)}</option>`).join('')}</select><input id="uf" type="file" multiple accept="${ACCEPT}"><button data-a="add" data-k="f">إضافة رابط</button></div></div>`:''}
@@ -257,13 +271,13 @@ function form(title,fields,save,btn='حفظ'){
 }
 const bySame=(on,id,fn)=>{for(const g of D.grades)for(const s of g.subjects)if(on||s===cur.s)fn(s,secOf(s,id))};
 const NAME='اكتب الاسم أولًا';
-function listOf(k){return k==='g'?D.grades:k==='s'?HG().subjects:k==='c'?cur.s.secs:cur.s.files}
+function listOf(k){return k==='g'?D.grades:k==='s'?HG().subjects:k==='e'?HG().exams:k==='c'?cur.s.secs:cur.s.files}
 function act(a,k,id){
   if(k==='hero')return form('نص الصفحة الرئيسية',[{k:'title',label:'العنوان',value:D.site.title},{k:'sub',label:'الوصف',value:D.site.sub}],v=>{if(!v.title)return 'اكتب العنوان أولًا';change(()=>Object.assign(D.site,v))});
   const l=listOf(k),i=l.findIndex(x=>x.id===id),x=l[i];if(a!=='add'&&!x)return;
   if(a==='up'||a==='down'){let j=i+(a==='up'?-1:1);if(k==='f')while(l[j]&&l[j].sec!==x.sec)j+=a==='up'?-1:1;if(l[j])change(()=>{[l[i],l[j]]=[l[j],l[i]]});return}
   if(a==='del'){
-    const n=x.name||x.title,cnt=k==='g'?x.subjects.reduce((t,s)=>t+s.files.length,0):k==='s'?x.files.length:k==='c'?cur.s.files.filter(f=>f.sec===id).length:0;
+    const n=k==='e'?exName(x):x.name||x.title,cnt=k==='g'?x.subjects.reduce((t,s)=>t+s.files.length,0):k==='s'?x.files.length:k==='c'?cur.s.files.filter(f=>f.sec===id).length:0;
     return form('حذف «'+n+'»',[{type:'text0',label:(cnt?'سيُحذف معه من الموقع ملفات عددها '+cnt+'. ':'')+'لن يختفي عند الطلاب إلا بعد النشر، ويمكنك التراجع قبلها.'},...(k==='c'?[{k:'all',type:'check',label:'احذف هذا القسم من كل المواد، مع ملفاته فيها'}]:[])],v=>{
       change(()=>{if(k==='c')bySame(v.all,id,(s,z)=>{if(z){s.secs=s.secs.filter(y=>y!==z);s.files=s.files.filter(f=>f.sec!==id)}});else l.splice(i,1)});say('حُذف «'+n+'». يمكنك استعادته بزر «تراجع».')},'حذف')}
   if(k==='g')return form(x?'تعديل الصف':'إضافة صف',[{k:'name',label:'اسم الصف',value:x?.name},...(!x&&D.grades.length?[{k:'copy',type:'check',label:'انسخ المواد والأقسام من «'+HG().name+'» بدون الملفات',value:true}]:[])],v=>{if(!v.name)return NAME;
@@ -272,6 +286,9 @@ function act(a,k,id){
     change(()=>{if(!x)l.push({id:uid(),files:[],secs:clone(DEFSECS),...z});else{Object.assign(x,z);if(to&&to!==HG().id){l.splice(i,1);D.grades.find(g=>g.id===to).subjects.push(x)}}})});
   if(k==='c')return form(x?'تعديل القسم':'إضافة قسم',[{k:'name',label:'اسم القسم',value:x?.name},{k:'icon',label:'الرسمة',type:'select',opts:iconOpts(),value:x?.icon},{k:'all',type:'check',label:x?'طبّق التعديل على كل المواد':'أضف القسم إلى كل المواد'}],v=>{if(!v.name)return NAME;const nid=uid();
     change(()=>bySame(v.all,id,(s,z)=>{if(x){if(z)Object.assign(z,{name:v.name,icon:v.icon})}else s.secs.push({id:nid,name:v.name,icon:v.icon})}));if(!x)location.hash='subject-'+cur.s.id+'-'+nid});
+  if(k==='e')return form(x?'تعديل الاختبار':'إضافة اختبار',[{k:'sub',label:'المادة',type:'select',opts:[...HG().subjects.map(s=>[s.id,s.name]),['','مادة أخرى']],value:x?x.sub:HG().subjects[0]?.id||''},{k:'title',label:'اسم المادة إذا اخترت «مادة أخرى»',value:x&&!x.sub?x.title:''},{k:'date',label:'التاريخ',type:'date',value:x?.date},{k:'time',label:'الوقت (اختياري)',type:'time',value:x?.time},{k:'note',label:'ملاحظة، مثل الفترة أو الفصول المقررة (اختياري)',value:x?.note}],v=>{
+    if(!/^\d{4}-\d\d-\d\d$/.test(v.date))return 'اختر تاريخ الاختبار';if(!v.sub&&!v.title)return 'اكتب اسم المادة';if(v.sub)v.title=HG().subjects.find(s=>s.id===v.sub).name;
+    change(()=>x?Object.assign(x,v):l.push({id:uid(),...v}))});
   // ملف أو رابط
   const s=cur.s,c=cur.c,g=cur.g;
   return form(x?'تعديل الملف':'إضافة رابط',[{k:'title',label:'العنوان',value:x?.title},{k:'term',label:'الفصل الدراسي',type:'select',opts:[...new Set([...(x?[x.term]:[]),...D.site.terms])].map(t=>[t,t]),value:x?.term??upTerm},...(x?[{k:'place',label:'المكان',type:'select',opts:g.subjects.flatMap(m=>m.secs.map(z=>[m.id+' '+z.id,m.name+' / '+z.name])),value:s.id+' '+x.sec}]:[]),...(x?.asset?[{k:'file',label:'استبدال الملف (اختياري)',type:'file'}]:[{k:'url',label:'الرابط، مثل Google Drive',type:'url',value:x?.url,max:2000}])],async v=>{
@@ -295,6 +312,20 @@ async function upload(list){
 // ---------- الشات ----------
 const CH={id:'chat',name:'شات المادة',icon:'chat'};
 const chatOn=()=>!!sb&&D.site.chat;
+// الأقفال: كل صف في chat_locks مادة مقفلة، و* تعني كل المواد
+let locks=new Set();
+const getLocks=async()=>{const {data,error}=await sb.from('chat_locks').select('subject_id');if(error)throw error;locks=new Set(data.map(x=>x.subject_id))};
+const locked=id=>locks.has('*')||locks.has(id);
+const lbtn=(a,id,t,c='')=>`<button type="button" class="${c}" data-l="${a}" data-id="${esc(id)}">${t}</button>`;
+function showLock(){
+  const p=$('cf'),s=cur.s;if(!p||!s)return;const k=locked(s.id),own=ed();p.hidden=k&&!own;$('cpan').classList.toggle('locked',k&&!own);
+  const b=$('cb'),h=own?`<b>${locks.has('*')?'كل الشاتات مقفلة':k?'شات هذه المادة مقفل':'الشات مفتوح للطلاب'}</b><span class="ops">${locks.has('*')?lbtn('open','*','فتح كل الشاتات'):k?lbtn('open',s.id,'فتح الشات'):lbtn('lock',s.id,'قفل الشات')}${lbtn('clear',s.id,'حذف كل الرسائل','del')}</span>`:k?'<b>الشات مقفل الآن. تقدر تقرأ الرسائل، والكتابة موقوفة.</b>':'';
+  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}b.hidden=!h;
+}
+async function chatCtl(){
+  const p=$('cctl');if(!p)return;try{await getLocks()}catch{p.innerHTML='<p class="none">تعذر تحميل حالة الشات.</p>';return}
+  const all=locks.has('*');p.innerHTML=`<div class="row"><b>كل المواد${all?'<span class="pill lk">مقفل</span>':''}</b><span class="ops">${all?lbtn('open','*','فتح الكل'):lbtn('lock','*','قفل الكل')}</span></div>${D.grades.map(g=>g.subjects.map(s=>`<div class="row"><b>${esc(s.name)}${D.grades.length>1?` <small>${esc(g.name)}</small>`:''}${locked(s.id)?'<span class="pill lk">مقفل</span>':''}</b><span class="ops">${all?'':locks.has(s.id)?lbtn('open',s.id,'فتح'):lbtn('lock',s.id,'قفل')}${lbtn('clear',s.id,'حذف الرسائل','del')}<a class="btn" href="#subject-${esc(s.id)}-chat">دخول الشات</a></span></div>`).join('')).join('')}<p class="hint">القفل والفتح والحذف هنا تتم فورًا بدون نشر.</p>`;
+}
 let ctext='',creply=null,cmsgs=[],cseen='',csub='',csend=false;
 const dev=(()=>{let d='';try{d=localStorage.getItem('school-dev')||'';if(!d){d=crypto.randomUUID();localStorage.setItem('school-dev',d)}}catch{}return d||crypto.randomUUID()})();
 const sent={get(){try{return JSON.parse(localStorage.getItem('school-sent'))||[]}catch{return[]}},set(a){try{localStorage.setItem('school-sent',JSON.stringify(a.slice(-40)))}catch{}}};
@@ -302,14 +333,14 @@ const when=t=>new Date(t).toLocaleString('ar-SA-u-nu-latn-ca-gregory',{day:'nume
 const full=m=>[].concat(m.message_names||[])[0]?.full_name;
 const bub=(m,extra='')=>{const p=m.reply_to&&cmsgs.find(x=>x.id===m.reply_to),wait=m.status==='pending';
   return `<li class="${m.is_owner?'own':''}${m.mine?' mine':''}${wait?' wait':''}"><div class="mh"><b>${esc(ed()&&full(m)||m.first_name)}</b>${m.is_owner?'<span class="pill">مالك الموقع</span>':''}${extra}<time>${esc(when(m.created_at))}</time></div>${p?`<p class="mq">رد على ${esc(p.first_name)}: ${esc(p.body.slice(0,80))}</p>`:''}<p class="mt">${esc(m.body)}</p>${wait&&!ed()?'<small>بانتظار الموافقة، ولا يراه غيرك الآن.</small>':''}${ed()?`<span class="ops">${wait?`<button class="main" data-m="ok" data-id="${m.id}">موافقة</button>`:''}${!csub||wait?'':`<button data-m="re" data-id="${m.id}">رد</button>`}<button class="del" data-m="del" data-id="${m.id}">حذف</button></span>`:wait?'':`<span class="ops"><button data-m="re" data-id="${m.id}">رد</button></span>`}</li>`};
-function chatPanel(s){return `<section class="panel"><div class="ptitle"><h2>${esc(CH.name)}</h2></div>
+function chatPanel(s){return `<section class="panel" id="cpan"><div class="ptitle"><h2>${esc(CH.name)}</h2></div><div id="cb" class="crumb" hidden></div>
   <div id="cl" class="cl" aria-live="polite"><p class="none">جارٍ تحميل الرسائل…</p></div>
   <form id="cf"><p id="cr" class="mq" hidden></p><label for="ct">اكتب رسالتك</label><textarea id="ct" rows="3" maxlength="1000" placeholder="${ed()?'':'مثال: كيف أحل السؤال الثالث في ورقة العمل؟'}">${esc(ctext)}</textarea><div class="ptitle"><small>${ed()?'الموافقة والرد والحذف تتم مباشرة بدون نشر.':'يظهر اسمك الأول فقط للطلاب'+(D.site.chatOk?'، وتظهر رسالتك بعد الموافقة عليها.':'.')}</small><button class="main" id="cs">إرسال</button></div><p class="msg" id="cm" role="status"></p></form></section>`}
-function chatStart(s){if(csub!==s.id){csub=s.id;cmsgs=[];creply=null}cseen='';showReply();$('ct').oninput=e=>ctext=e.target.value;$('ct').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();$('cf').requestSubmit()}};$('cf').onsubmit=e=>{e.preventDefault();send(s)};loadChat()}
+function chatStart(s){if(csub!==s.id){csub=s.id;cmsgs=[];creply=null}cseen='';showReply();showLock();$('ct').oninput=e=>ctext=e.target.value;$('ct').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(hover:hover)').matches){e.preventDefault();$('cf').requestSubmit()}};$('cf').onsubmit=e=>{e.preventDefault();send(s)};loadChat()}
 const cm=(t,b)=>{const m=$('cm');if(m){m.textContent=t;m.className='msg'+(b?' bad':'')}};
 function showReply(){const p=$('cr'),m=cmsgs.find(x=>x.id===creply);if(!p)return;p.hidden=!m;if(m){p.innerHTML=`رد على ${esc(m.first_name)}: ${esc(m.body.slice(0,80))} <button type="button" id="cx">إلغاء الرد</button>`;$('cx').onclick=()=>{creply=null;showReply()}}}
 async function loadChat(){
-  const sid=csub,own=ed();let r=sb.from('messages').select('id,first_name,body,status,is_owner,reply_to,created_at'+(own?',message_names(full_name)':'')).eq('subject_id',sid);if(!own)r=r.eq('status','approved');
+  const sid=csub,own=ed();getLocks().then(showLock).catch(()=>{});let r=sb.from('messages').select('id,first_name,body,status,is_owner,reply_to,created_at'+(own?',message_names(full_name)':'')).eq('subject_id',sid);if(!own)r=r.eq('status','approved');
   const {data,error}=await r.order('id',{ascending:false}).limit(200),l=$('cl');if(!l||!$('cf')||sid!==csub||own!==ed())return;
   if(error){if(!cmsgs.length)l.innerHTML='<p class="none">تعذر تحميل الرسائل. سنحاول مرة أخرى.</p>';cseen='';return}
   let a=data.reverse();const ids=new Set(sent.get().map(x=>x.id));a.forEach(m=>m.mine=ids.has(m.id));cmsgs=a;
@@ -317,7 +348,7 @@ async function loadChat(){
   const k=JSON.stringify(a);if(k===cseen)return;const end=!cseen||l.scrollHeight-l.scrollTop-l.clientHeight<80;cseen=k;
   l.innerHTML=a.length?`<ul class="msgs">${a.map(m=>bub(m)).join('')}</ul>`:'<p class="none">لا توجد رسائل بعد. ابدأ أنت.</p>';if(end)l.scrollTop=l.scrollHeight;
 }
-const ERR={slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مغلق الآن.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
+const ERR={slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
 async function send(s){
   const b=$('ct').value.trim();if(csend)return;if(b.length<2)return cm(ERR.body,1);if(!me&&!ed()){location.hash='welcome';return}
   csend=true;$('cs').disabled=true;cm('جارٍ الإرسال…');let er;
@@ -331,6 +362,10 @@ async function inbox(){
   const k='in'+JSON.stringify(data);if(k===cseen&&$('cl').innerHTML)return;cseen=k;const nm=id=>D.grades.flatMap(g=>g.subjects).find(x=>x.id===id)?.name||'مادة محذوفة';
   p.hidden=!data.length;$('cl').innerHTML=`<ul class="msgs">${data.map(m=>bub(m,`<a class="pill" href="#subject-${esc(m.subject_id)}-chat">${esc(nm(m.subject_id))}</a>`)).join('')}</ul>`;
 }
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-l]');if(!b||!ed())return;const {l:a,id}=b.dataset,done=()=>{showLock();chatCtl()};
+  if(a==='clear'){const n=D.grades.flatMap(g=>g.subjects).find(s=>s.id===id)?.name||'';return form('حذف كل رسائل «'+n+'»',[{type:'text0',label:'ستُحذف كل رسائل شات هذه المادة نهائيًا مع أسماء مرسليها، ولا يمكن استعادتها.'}],async()=>{const {error}=await sb.from('messages').delete().eq('subject_id',id);if(error)return 'تعذر الحذف';cseen='';fresh()},'حذف')}
+  b.disabled=true;const q=sb.from('chat_locks'),{error}=await(a==='lock'?q.insert({subject_id:id}):q.delete().eq('subject_id',id));
+  if(error&&error.code!=='23505'){b.disabled=false;b.textContent='تعذر، حاول مرة أخرى';return}try{await getLocks()}catch{}done()});
 const fresh=()=>{if($('cf'))loadChat();else if($('inbox'))inbox()};
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-m]');if(!b)return;const id=+b.dataset.id,a=b.dataset.m;if(a!=='re'&&!ed())return;
   if(a==='re'){creply=id;showReply();$('ct').focus();return}
@@ -342,12 +377,12 @@ function settings(){
   document.title='إعدادات الموقع | '+D.name;const s=D.site;
   const t=(k,l,v=s[k],ty='text')=>`<label>${l}<input id="x-${k}" data-x="${k}" type="${ty}" maxlength="200" value="${esc(v)}"></label>`,c=(k,l)=>`<label class="ck"><input type="checkbox" id="x-${k}" data-x="${k}"${s[k]?' checked':''}>${l}</label>`;
   shell('admin','إعدادات الموقع','المواد والأقسام والملفات تعدّلها من صفحاتها مباشرة',`<div class="adm">
-  <section><h2>الاسم والنصوص</h2><div class="fg">${t('name','اسم الموقع',D.name)}${t('letter','الحرف في المربع')}${t('by','الاسم بعد BY (اتركه فارغًا لإخفائه)')}${t('title','عنوان الصفحة الرئيسية')}${t('sub','الوصف تحت العنوان')}${t('home','زر الصفحة الرئيسية')}${t('subjects','عنوان المواد')}${t('latest','عنوان أحدث الملفات')}${t('search','النص داخل البحث')}</div></section>
+  <section><h2>الاسم والنصوص</h2><div class="fg">${t('name','اسم الموقع',D.name)}${t('letter','الحرف في المربع')}${t('by','الاسم بعد BY (اتركه فارغًا لإخفائه)')}${t('title','عنوان الصفحة الرئيسية')}${t('sub','الوصف تحت العنوان')}${t('home','زر الصفحة الرئيسية')}${t('subjects','عنوان المواد')}${t('latest','عنوان أحدث الملفات')}${t('exams','عنوان جدول الاختبارات')}${t('search','النص داخل البحث')}</div></section>
   <section><h2>صفحة الترحيب</h2>${c('wel','اطلب من الزائر اسمه قبل الدخول')}<div class="fg">${t('wtitle','العنوان')}${t('wsub','الوصف')}${t('wbtn','نص الزر')}</div><div class="tabs" style="margin-top:14px"><a class="btn" href="#welcome">عرض صفحة الترحيب</a></div></section>
   <section><h2>الفصول الدراسية</h2>${t('terms','افصل بينها بفاصلة',s.terms.join('، '))}</section>
   <section><h2>الألوان</h2><div class="fg three">${t('accent','اللون المميز',color(s.accent),'color')}${t('accent2','اللون الثاني',color(s.accent2),'color')}${t('base','الخلفية',color(s.base),'color')}</div><p class="hint">يضبط الموقع درجة اللون تلقائيًا ليبقى النص واضحًا.</p><div class="tabs"><button id="defc">رجوع للألوان الأصلية</button></div></section>
   <section><h2>إظهار وإخفاء</h2><div class="fg">${c('stats','بطاقات الأرقام في الرئيسية')}${c('showLatest','قائمة أحدث الملفات')}${c('clock','الساعة وحالة الاتصال')}${c('dots','النقاط المتحركة في الخلفية')}</div></section>
-  <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}</div></section>
+  <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}</div><div id="cctl"></div></section>
   <section><h2>الصفوف</h2>${D.grades.map((g,i)=>`<div class="row"><b>${esc(g.name)}</b>${ops('g',g.id,g.name,i,D.grades.length)}</div>`).join('')}<div class="tabs">${addBtn('g','إضافة صف')}</div></section>
   <section><h2>مساحة التخزين</h2><p id="use" class="hint">اضغط «فحص المساحة» لمعرفة المستخدم والملفات التي لم تعد في الموقع.</p><div class="tabs"><button id="chk">فحص المساحة</button><button class="del" id="clean" hidden>حذف الملفات غير المستخدمة نهائيًا</button></div></section></div>`);
   root.querySelectorAll('[data-x]').forEach(e=>e.onchange=()=>{const k=e.dataset.x,v=e.type==='checkbox'?e.checked:e.value.trim();
@@ -355,6 +390,7 @@ function settings(){
     // الحفظ بعد انتقال التركيز حتى لا يضيع الحقل التالي عند إعادة الرسم
     setTimeout(()=>{const f=document.activeElement?.id;change(()=>{if(k==='name')D.name=v;else if(k==='terms'){const n=[...new Set(v.split(/[،,]/).map(x=>x.trim()).filter(Boolean))],old=s.terms;if(!n.length)return;if(n.length===old.length)for(const g of D.grades)for(const m of g.subjects)for(const y of m.files){const i=old.indexOf(y.term);if(i>=0)y.term=n[i]}D.site.terms=n}else D.site[k]=v});if(f)$(f)?.focus({preventScroll:true})})});
   $('defc').onclick=()=>change(()=>{for(const k of['accent','accent2','base'])D.site[k]=SITE[k]});
+  if(chatOn())chatCtl();
   $('chk').onclick=check;$('clean').onclick=()=>form('حذف الملفات غير المستخدمة',[{type:'text0',label:'سيُحذف نهائيًا كل ملف لم يعد في الموقع ولا في مسودتك، ولا يمكن استعادته.'}],async()=>{await clean()},'حذف');
 }
 const usedIds=()=>new Set([live,D,...undo.map(u=>JSON.parse(u)),...(stale?[stale]:[])].flatMap(d=>d.grades).flatMap(g=>g.subjects).flatMap(s=>s.files).map(f=>f.asset).filter(Boolean));
