@@ -74,6 +74,7 @@ dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflo
 @media(max-width:880px){.side:not(:has(nav a:not(.wide))) .who{border:0;margin:0;padding:0}}
 @media(max-width:600px){.fg,.fg.three{grid-template-columns:minmax(0,1fr)}.secs:not(:has(.ops)){grid-template-columns:repeat(2,minmax(0,1fr))}.pub{padding:10px 12px;gap:6px}.pub b{flex-basis:100%;font-size:15px}.pub button{flex:1 1 40%}}
 .app{display:grid;grid-template:auto 1fr/minmax(0,1fr) 280px}.side{width:auto}
+.logo{background:#fff;padding:4px;overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block}.topb .ava.logo{width:54px;height:54px}.gcard .ava.logo{width:112px;height:112px;padding:8px;transform:none}@media(max-width:600px){.topb .ava.logo{width:44px;height:44px}}.lgr{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.lgr>div{flex:1 1 240px}.lgr .ava{width:96px;height:96px;font-size:42px}
 .topb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;background:rgba(7,12,24,.78);border-bottom:1px solid var(--edge)}.topb .who{border:0;margin:0;padding:0}
 .by{flex:none;display:flex;align-items:center;gap:10px;padding:5px 6px 5px 16px;border-radius:99px;border:1px solid transparent;background:linear-gradient(#0a1224,#0a1224) padding-box,linear-gradient(100deg,var(--accent),var(--accent2)) border-box;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 22%,transparent)}
 .by span{font:800 13px/1 Cairo,Tahoma,sans-serif;letter-spacing:.04em;padding:8px 11px;border-radius:99px;color:#030712;background:linear-gradient(100deg,var(--accent2),var(--accent))}.by b{font:800 17px/1.5 Tajawal,Cairo,Tahoma,sans-serif;white-space:nowrap;background:linear-gradient(to left,#fff,color-mix(in srgb,var(--accent) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -121,7 +122,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>Math.random().toString(36).slice(2,9);
 const COLORS=['#d7263d','#1f5fd0','#0b7a55','#7a2fb0','#b8480a','#0a7285','#b01e74','#33407a'];
 const DEFSECS=[['sheets','أوراق العمل'],['exams','الاختبارات النهائية'],['bank','بنك الأسئلة'],['notes','الملازم']].map(([id,name])=>({id,name}));
-const SITE={letter:'ق',by:'عبدالمحسن حداد',title:'أهلًا بك في طالب مدارس قرطبة',sub:'أوراق عمل، اختبارات نهائية، بنك أسئلة وملازم',wel:true,wtitle:'مرحبًا بك في موقع طلاب مدارس قرطبة',wsub:'اكتب اسمك للدخول إلى الموقع',wbtn:'دخول',home:'الصفحة الرئيسية',subjects:'المواد',latest:'أحدث الملفات',exams:'جدول الاختبارات النهائية',search:'ابحث باسم الملف أو المادة',terms:['الفصل الأول','الفصل الثاني','كامل السنة'],accent:'#38bdf8',accent2:'#818cf8',base:'#040916',stats:true,showLatest:true,clock:true,dots:true,chat:true,chatOk:false};
+const SITE={letter:'ق',logo:'',by:'عبدالمحسن حداد',title:'أهلًا بك في طالب مدارس قرطبة',sub:'أوراق عمل، اختبارات نهائية، بنك أسئلة وملازم',wel:true,wtitle:'مرحبًا بك في موقع طلاب مدارس قرطبة',wsub:'اكتب اسمك للدخول إلى الموقع',wbtn:'دخول',home:'الصفحة الرئيسية',subjects:'المواد',latest:'أحدث الملفات',exams:'جدول الاختبارات النهائية',search:'ابحث باسم الملف أو المادة',terms:['الفصل الأول','الفصل الثاني','كامل السنة'],accent:'#38bdf8',accent2:'#818cf8',base:'#040916',stats:true,showLatest:true,clock:true,dots:true,chat:true,chatOk:false};
 // يكمل الحقول الناقصة في البيانات القديمة
 const fill=d=>{d.site={...SITE,...(d.site||{})};for(const g of d.grades){g.exams??=[];for(const s of g.subjects)s.secs??=clone(DEFSECS)}return d};
 const SEED=JSON.parse($('data').textContent);
@@ -152,7 +153,7 @@ let A1='56,189,248',A2='129,140,248';
 const rgb=h=>[1,3,5].map(i=>parseInt(color(h).slice(i,i+2),16)),lum=c=>(.2126*c[0]+.7152*c[1]+.0722*c[2])/255;
 function theme(){const s=D.site,lift=c=>{while(lum(c)<.5)c=c.map(v=>Math.min(255,v+(255-v)*.12+1));return c.map(Math.round)};
   let b=rgb(s.base);while(lum(b)>.09)b=b.map(v=>v*.85);const a=lift(rgb(s.accent)),a2=lift(rgb(s.accent2));A1=a.join();A2=a2.join();
-  const st=document.documentElement.style;st.setProperty('--accent',`rgb(${A1})`);st.setProperty('--accent2',`rgb(${A2})`);st.setProperty('--base',`rgb(${b.map(Math.round).join()})`);const n=$('net');if(n)n.hidden=!s.dots}
+  const st=document.documentElement.style;st.setProperty('--accent',`rgb(${A1})`);st.setProperty('--accent2',`rgb(${A2})`);st.setProperty('--base',`rgb(${b.map(Math.round).join()})`);const n=$('net');if(n)n.hidden=!s.dots;favicon()}
 const T=(t,z,f)=>`<text x="32" y="${f}" font-size="${z}" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none" font-family="Reem Kufi,Tahoma,sans-serif">${t}</text>`;
 const ICONS=[
  ['islam','إسلامية',/سلام|قر[اآ]ن|تفسير|حديث|توحيد|فقه/,'<path d="M10 58V38h44v20zM14 38c0-12 12-15 18-24 6 9 18 12 18 24M26 58V49a6 6 0 0 1 12 0v9M32 14V8"/>'],
@@ -180,6 +181,9 @@ const FILE='<path d="M38 6H14v52h36V18zM38 6v12h12M23 32h18M23 44h18"/>',HOME='<
 const svg=p=>`<svg class="i" viewBox="0 0 64 64" aria-hidden="true">${p}</svg>`;
 const icon=x=>(ICONS.find(i=>i[0]===x.icon)||ICONS.find(i=>i[2].test(x.name))||ICONS.find(i=>i[0]==='book'))[3];
 const tile=s=>`<span class="tile" style="--c:color-mix(in srgb,${color(s.color)} 45%,#d9efff)">${svg(icon(s))}</span>`;
+// شعار المدرسة إن وُجد، وإلا الحرف
+const ava=s=>{const u=s.logo&&href({asset:s.logo});return u?`<span class="ava logo"><img src="${esc(u)}" alt="شعار المدرسة"></span>`:`<span class="ava">${esc(s.letter)}</span>`};
+function favicon(){const u=D.site.logo&&href({asset:D.site.logo});let l=$('fav');if(!u)return l?.remove();if(!l){l=document.createElement('link');l.id='fav';l.rel='icon';document.head.append(l)}if(l.href!==u)l.href=u}
 const time=()=>new Date().toLocaleTimeString('en-GB');
 const HG=()=>D.grades.find(g=>g.id===hG)||D.grades[0];
 const secOf=(s,id)=>s.secs.find(x=>x.id===id);
@@ -191,7 +195,7 @@ const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</stro
 const pubBar=()=>!admin()?'':`<div class="pub"><b id="st"></b><button data-a="mode">${edit?'معاينة كطالب':'رجوع للتعديل'}</button>${edit?'<button id="undo" data-a="undo">تراجع</button><button id="drop" data-a="drop">إلغاء الكل</button>':''}<button id="pub" class="main" data-a="pub">نشر التعديلات</button><button data-a="out">خروج</button><p id="msg" class="msg${bad?' bad':''}" role="status">${esc(note)}</p>${stale?'<p class="msg">توجد مسودة قديمة على هذا الجهاز، ونُشرت بعدها نسخة أحدث.</p><button data-a="useold">استخدام المسودة القديمة</button><button class="del" data-a="noold">حذفها</button>':''}</div>`;
 function shell(page,h,p,body,x={}){
   const s=D.site,g=HG();theme();
-  root.innerHTML=`<div class="app"><div class="topb"><a class="who" href="#home"><span class="ava">${esc(s.letter)}</span><span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
+  root.innerHTML=`<div class="app"><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
   <aside class="side">
   <nav aria-label="القائمة"><a class="wide" href="#home"${page==='home'?' aria-current="page"':''}>${svg(HOME)}${esc(s.home)}</a>${admin()?`<a href="#admin"${page==='admin'?' aria-current="page"':''}>${svg(SET)}إعدادات الموقع</a>`:''}${(g?.subjects||[]).map(z=>`<a class="wide" href="#subject-${esc(z.id)}"${page===z.id?' aria-current="page"':''}>${svg(icon(z))}${esc(z.name)}</a>`).join('')}</nav></aside></div>`;
   bar();
@@ -235,7 +239,7 @@ function ownerIn(n){
 const first=n=>{const w=n.split(' ');return /^(عبد|أبو|ابو|أم|ام)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]};
 function welcome(){
   const s=D.site,o=$('wn'),v=o?o.value:me,gs=D.grades,ch=root.querySelector('[name=wg]:checked')?.value||(gs.length===1?gs[0].id:myG);theme();document.title=D.name;
-  root.innerHTML=`<main class="gate"><div class="gcard"><span class="ava">${esc(s.letter)}</span><h1>${esc(s.wtitle)}</h1><p>${esc(s.wsub)}</p><form id="wf"><label>الاسم<input id="wn" autocomplete="name" maxlength="60" placeholder="اكتب اسمك هنا" value="${esc(v)}"></label>${gs.length?`<fieldset><legend>في أي صف أنت؟</legend>${gs.map(g=>`<label class="gopt"><input type="radio" name="wg" value="${esc(g.id)}"${g.id===ch?' checked':''}>${esc(g.name)}</label>`).join('')}</fieldset>`:''}<p class="msg bad" id="we" role="alert"></p><button class="main">${esc(s.wbtn)}</button></form><small>الطلاب يرون اسمك الأول فقط. إذا أرسلت رسالة في الشات، يصل اسمك كما كتبته هنا لمالك الموقع.</small></div><div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</main>`;
+  root.innerHTML=`<main class="gate"><div class="gcard">${ava(s)}<h1>${esc(s.wtitle)}</h1><p>${esc(s.wsub)}</p><form id="wf"><label>الاسم<input id="wn" autocomplete="name" maxlength="60" placeholder="اكتب اسمك هنا" value="${esc(v)}"></label>${gs.length?`<fieldset><legend>في أي صف أنت؟</legend>${gs.map(g=>`<label class="gopt"><input type="radio" name="wg" value="${esc(g.id)}"${g.id===ch?' checked':''}>${esc(g.name)}</label>`).join('')}</fieldset>`:''}<p class="msg bad" id="we" role="alert"></p><button class="main">${esc(s.wbtn)}</button></form><small>الطلاب يرون اسمك الأول فقط. إذا أرسلت رسالة في الشات، يصل اسمك كما كتبته هنا لمالك الموقع.</small></div><div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</main>`;
   if(o)$('wn').focus();
   $('wf').onsubmit=e=>{e.preventDefault();const n=$('wn').value.trim().replace(/\s+/g,' ');if(n.length<2)return void($('we').textContent='اكتب اسمك أولًا');const g=root.querySelector('[name=wg]:checked')?.value;if(/(^|\s)admin$/i.test(n)){if(g)pickG(g);return ownerIn(n.replace(/\s*admin$/i,'')||D.site.by||'المدير')}if(D.grades.length&&!g)return void($('we').textContent='اختر صفك أولًا');if(g)pickG(g);enter(n,false)};
 }
@@ -400,6 +404,7 @@ function settings(){
   document.title='إعدادات الموقع | '+D.name;const s=D.site;
   const t=(k,l,v=s[k],ty='text')=>`<label>${l}<input id="x-${k}" data-x="${k}" type="${ty}" maxlength="200" value="${esc(v)}"></label>`,c=(k,l)=>`<label class="ck"><input type="checkbox" id="x-${k}" data-x="${k}"${s[k]?' checked':''}>${l}</label>`;
   shell('admin','إعدادات الموقع','المواد والأقسام والملفات تعدّلها من صفحاتها مباشرة',`<div class="adm">
+  <section><h2>شعار المدرسة</h2><div class="lgr">${ava(s)}<div><label>${s.logo?'تغيير الشعار':'ارفع الشعار'} (PNG أو JPG أو WEBP)<input id="lgf" type="file" accept=".png,.jpg,.jpeg,.webp"></label><p class="hint" id="lgm">يظهر بدل الحرف في كل الصفحات وصفحة الترحيب. الأفضل صورة مربعة بخلفية شفافة أو بيضاء.</p>${s.logo?'<button class="del" id="lgx">إزالة الشعار والرجوع للحرف</button>':''}</div></div></section>
   <section><h2>الاسم والنصوص</h2><div class="fg">${t('name','اسم الموقع',D.name)}${t('letter','الحرف في المربع')}${t('by','الاسم بعد BY (اتركه فارغًا لإخفائه)')}${t('title','عنوان الصفحة الرئيسية')}${t('sub','الوصف تحت العنوان')}${t('home','زر الصفحة الرئيسية')}${t('subjects','عنوان المواد')}${t('latest','عنوان أحدث الملفات')}${t('exams','عنوان جدول الاختبارات')}${t('search','النص داخل البحث')}</div></section>
   <section><h2>صفحة الترحيب</h2>${c('wel','اطلب من الزائر اسمه قبل الدخول')}<div class="fg">${t('wtitle','العنوان')}${t('wsub','الوصف')}${t('wbtn','نص الزر')}</div><div class="tabs" style="margin-top:14px"><a class="btn" href="#welcome">عرض صفحة الترحيب</a></div></section>
   <section><h2>الفصول الدراسية</h2>${t('terms','افصل بينها بفاصلة',s.terms.join('، '))}</section>
@@ -412,11 +417,14 @@ function settings(){
     if(v===''&&k!=='sub'&&k!=='by')return void(e.value=k==='name'?D.name:k==='terms'?s.terms.join('، '):s[k]);
     // الحفظ بعد انتقال التركيز حتى لا يضيع الحقل التالي عند إعادة الرسم
     setTimeout(()=>{const f=document.activeElement?.id;change(()=>{if(k==='name')D.name=v;else if(k==='terms'){const n=[...new Set(v.split(/[،,]/).map(x=>x.trim()).filter(Boolean))],old=s.terms;if(!n.length)return;if(n.length===old.length)for(const g of D.grades)for(const m of g.subjects)for(const y of m.files){const i=old.indexOf(y.term);if(i>=0)y.term=n[i]}D.site.terms=n}else D.site[k]=v});if(f)$(f)?.focus({preventScroll:true})})});
+  if($('lgx'))$('lgx').onclick=()=>change(()=>D.site.logo='');
+  $('lgf').onchange=async e=>{const f=e.target.files[0],m=$('lgm');if(!f)return;const ty=typeOf(f)||'';if(!ty.startsWith('image/'))return void(m.textContent='اختر صورة PNG أو JPG أو WEBP.');if(f.size>5*1048576)return void(m.textContent='الصورة أكبر من 5 ميجابايت.');
+    m.textContent='جارٍ رفع الشعار…';e.target.disabled=true;try{const r=await assets.upload(f,{type:ty});change(()=>D.site.logo=r.id);say('رُفع الشعار. اضغط «نشر التعديلات» ليظهر للطلاب.')}catch(x){m.textContent='تعذر الرفع: '+(x?.message||'');e.target.disabled=false}};
   $('defc').onclick=()=>change(()=>{for(const k of['accent','accent2','base'])D.site[k]=SITE[k]});
   if(chatOn())chatCtl();
   $('chk').onclick=check;$('clean').onclick=()=>form('حذف الملفات غير المستخدمة',[{type:'text0',label:'سيُحذف نهائيًا كل ملف لم يعد في الموقع ولا في مسودتك، ولا يمكن استعادته.'}],async()=>{await clean()},'حذف');
 }
-const usedIds=()=>new Set([live,D,...undo.map(u=>JSON.parse(u)),...(stale?[stale]:[])].flatMap(d=>d.grades).flatMap(g=>g.subjects).flatMap(s=>s.files).map(f=>f.asset).filter(Boolean));
+const usedIds=()=>new Set([live,D,...undo.map(u=>JSON.parse(u)),...(stale?[stale]:[])].flatMap(d=>d.grades).flatMap(g=>g.subjects).flatMap(s=>s.files).concat([live,D,...undo.map(u=>JSON.parse(u)),...(stale?[stale]:[])].map(d=>({asset:d.site?.logo}))).map(f=>f.asset).filter(Boolean));
 async function check(){try{store=await assets.list();const u=usedIds(),x=store.assets.filter(a=>!u.has(a.id));
   $('use').textContent=`المستخدم ${size(store.usage.bytes)||'صفر'}، وعدد الملفات ${store.usage.files}. ملفات لم تعد في الموقع: ${x.length}.`;$('clean').hidden=!x.length}catch(e){say('تعذر فحص المساحة: '+(e?.message||''),1)}}
 async function clean(){const u=usedIds();let n=0;$('clean').disabled=true;try{for(const a of store.assets)if(!u.has(a.id)){await assets.delete(a.id);n++}}catch(e){say(e?.message||'تعذر الحذف',1)}$('clean').disabled=false;await check();if(n)say('حُذف '+n+' من الملفات غير المستخدمة.')}
