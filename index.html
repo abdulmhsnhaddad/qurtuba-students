@@ -139,7 +139,7 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 
 .hb{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:46px;background:#0c1a30;box-shadow:0 8px 24px rgba(0,0,0,.5)}.gate:has(+.hb){padding-bottom:70px}
 .phone{display:block;font:800 28px/1.4 Cairo,Tahoma,sans-serif;direction:ltr;text-align:center;letter-spacing:.04em;color:#fff;user-select:all;margin:10px 0 16px}
-#sl .row small{display:block}.cl2{width:100%;border-collapse:collapse;margin:10px 0}.cl2 td{padding:8px 10px;border-bottom:1px solid var(--line)}.cl2 td:last-child{direction:ltr;text-align:left;font-weight:700;letter-spacing:.05em}
+#sl .row small{display:block}
 #more{display:none}
 @media(max-width:880px){.crumb a,.hi a,.gcard .al a,.pg p a{display:inline-flex;align-items:center;min-height:44px}.crumb a{padding-inline:6px}.hi{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}.hi a,.hi a+a{margin:0}.crumb{padding-block:3px}.pg{padding-block:6px 14px}.pg p{align-items:center}}
 @media(max-width:600px){.g1{display:none}.few li:nth-child(n+4){display:none}#more{display:block;width:100%;margin-top:12px;min-height:44px}.stats .card{padding:10px;min-width:0}.stats{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}.stats b{display:block;font-size:15px;line-height:1.5}.stats small{font-size:13px}.help{display:flex;flex-direction:row;align-items:center;gap:12px}.help>div{flex:1}.help h2{font-size:17px}.help .btn{flex:none}}
@@ -282,10 +282,10 @@ function ownerIn(n){
 const first=n=>{const w=n.split(' ');return /^(عبد|أبو|ابو|أم|ام)$/.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0]};
 function welcome(){
   const s=D.site,o=$('wn'),v=o?o.value:me,gs=D.grades,ch=root.querySelector('[name=wg]:checked')?.value||(gs.length===1?gs[0].id:myG);theme();document.title=D.name;
-  root.innerHTML=`<main class="gate"><div class="gcard">${ava(s)}<h1>${esc(s.wtitle)}</h1><p>${esc(s.wsub)}</p><form id="wf"><label>الاسم<input id="wn" autocomplete="name" maxlength="60" placeholder="اسمك واسم العائلة" value="${esc(wtaken||v)}"></label>${wtaken?`<div id="wk"><label style="margin-top:14px">رمز الحساب<input id="wc" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-2345"></label><p class="hint">الاسم «${esc(wtaken)}» محجوز. إذا هو اسمك اكتب رمزك، وإذا اسمك مشابه أضف اسم العائلة. ضاع رمزك؟ اطلب رمزًا جديدًا من ${esc(s.by||'مالك الموقع')}.</p></div>`:''}${gs.length?`<fieldset><legend>في أي صف أنت؟</legend>${gs.map(g=>`<label class="gopt"><input type="radio" name="wg" value="${esc(g.id)}"${g.id===ch?' checked':''}>${esc(g.name)}</label>`).join('')}</fieldset>`:''}<p class="msg bad" id="we" role="alert"></p><button class="main">${esc(s.wbtn)}</button>${sb&&!acc&&!admin()?'<p class="al">عندك حساب من قبل؟ <a href="#account">ادخل برمزك</a></p>':''}</form><small>${acc?'تغيير الاسم هنا يغيّر اسم حسابك. إذا الجهاز لشخص ثاني، اخرج من <a href="#account">الحساب</a> أولًا.':(sb?'ينحفظ لك حساب بهذا الاسم، ويظهر لمالك الموقع.':'إذا أرسلت رسالة في الشات، يصل اسمك كما كتبته هنا لمالك الموقع.')+' الطلاب يرون اسمك الأول فقط.'}</small></div><div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</main>${admin()?'':helpBtn()}`;
-  if(wtaken&&$('wc'))$('wc').focus();else if(o)$('wn').focus();
-  $('wf').onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim().replace(/\s+/g,' ');if(n.length<2)return void($('we').textContent='اكتب اسمك أولًا');const g=root.querySelector('[name=wg]:checked')?.value;if(/(^|\s)admin$/i.test(n)){if(g)pickG(g);return ownerIn(n.replace(/\s*admin$/i,'')||D.site.by||'المدير')}if(D.grades.length&&!g)return void($('we').textContent='اختر صفك أولًا');if(sb&&!admin()&&!loadErr){if(abusy)return;abusy=true;$('we').textContent='';const c=$('wc')?.value.trim();if(c&&n===wtaken){const r=await accLogin(c,false);abusy=false;if(r)return void($('we').textContent=r);location.hash='home';return render()}
-    jset('school-noauto',null);const wb=$('wf').querySelector('button');wb.disabled=true;wb.textContent='جارٍ الدخول…';const er=acc?(await accTaken(n)?'taken':''):await accAuto(n,g);abusy=false;if($('wf')){wb.disabled=false;wb.textContent=D.site.wbtn}if(er==='badname')return void($('we').textContent='اسمك فيه كلمة غير مناسبة. اكتب اسمك الحقيقي.');const k=er==='taken';if(k){const had=wtaken===n;wtaken=n;welcome();if(had)$('we').textContent='اكتب رمز الحساب، أو غيّر الاسم.';return}wtaken=''}if(g)pickG(g);enter(n,false)};
+  root.innerHTML=`<main class="gate"><div class="gcard">${ava(s)}<h1>${esc(s.wtitle)}</h1><p>${esc(s.wsub)}</p><form id="wf"><label>الاسم<input id="wn" autocomplete="name" maxlength="60" placeholder="اسمك واسم العائلة" value="${esc(v)}"></label>${gs.length?`<fieldset><legend>في أي صف أنت؟</legend>${gs.map(g=>`<label class="gopt"><input type="radio" name="wg" value="${esc(g.id)}"${g.id===ch?' checked':''}>${esc(g.name)}</label>`).join('')}</fieldset>`:''}<p class="msg bad" id="we" role="alert"></p><button class="main">${esc(s.wbtn)}</button></form><small>${acc?'إذا غيّرت الاسم هنا يبقى تقدمك كما هو.':sb?'اسمك يظهر لمالك الموقع.':'إذا أرسلت رسالة في الشات، يصل اسمك كما كتبته هنا لمالك الموقع.'} الطلاب يرون اسمك الأول فقط.</small></div><div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</main>${admin()?'':helpBtn()}`;
+  if(o)$('wn').focus();
+  $('wf').onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim().replace(/\s+/g,' ');if(n.length<2)return void($('we').textContent='اكتب اسمك أولًا');const g=root.querySelector('[name=wg]:checked')?.value;if(/(^|\s)admin$/i.test(n)){if(g)pickG(g);return ownerIn(n.replace(/\s*admin$/i,'')||D.site.by||'المدير')}if(D.grades.length&&!g)return void($('we').textContent='اختر صفك أولًا');if(sb&&!admin()&&!loadErr){if(abusy)return;abusy=true;$('we').textContent='';
+    jset('school-noauto',null);const wb=$('wf').querySelector('button');wb.disabled=true;wb.textContent='جارٍ الدخول…';const er=acc?(await accTaken(n)?'taken':''):await accAuto(n,g);abusy=false;if($('wf')){wb.disabled=false;wb.textContent=D.site.wbtn}if(er==='badname')return void($('we').textContent='اسمك فيه كلمة غير مناسبة. اكتب اسمك الحقيقي.');if(er==='taken')return void($('we').textContent='هذا اسم مالك الموقع. اكتب اسمك أنت.')}if(g)pickG(g);enter(n,false)};
 }
 let allF=false;
 function home(){
@@ -298,7 +298,7 @@ function home(){
   ${examPanel(g)}
   ${tixOn()&&!ed()?`<section class="panel help"><div><h2>عندك مشكلة أو سؤال؟</h2><p>افتح تذكرة ويوصلك الرد هنا في الموقع.</p></div><a class="btn" href="#tickets">افتح تذكرة</a></section>`:''}
   <section class="panel" id="subp"><div class="ptitle"><h2>${esc(s.subjects)}</h2><span class="tabs"><button id="lay"></button>${g?addBtn('s','إضافة مادة'):''}</span></div>${subs.length?'':'<p class="none">لا توجد مواد في هذا الصف بعد.</p>'}<div class="subs" id="subs">${subs.map((z,i)=>{const n=files(z).length;return `<div class="card">${tile(z)}<span class="ct"><a class="cover" href="#subject-${esc(z.id)}"><b>${esc(z.name)}</b></a><small>${n?'عدد الملفات: '+n+(!ed()&&ndone(z)?'، ذاكرت '+ndone(z):''):'لا توجد ملفات بعد'}</small></span>${ops('s',z.id,z.name,i,subs.length)}</div>`}).join('')}</div></section>
-  <section class="panel" id="filep"><div class="ptitle"><h2 id="lh"></h2></div><div id="res"></div></section>`,{pre:me&&s.wel?`<p class="hi">مرحبًا ${esc(first(me))} <a href="#welcome">تغيير الاسم أو الصف</a>${sb&&!ed()?`<a href="#account">${acc?'حسابي':'احفظ بياناتي'}</a>`:''}</p>`:'',ops:ed()?'<span class="ops"><button data-a="edit" data-k="hero">تعديل النص</button></span>':''});
+  <section class="panel" id="filep"><div class="ptitle"><h2 id="lh"></h2></div><div id="res"></div></section>`,{pre:me&&s.wel?`<p class="hi">مرحبًا ${esc(first(me))} <a href="#welcome">تغيير الاسم أو الصف</a>${sb&&!ed()?'<a href="#account">حسابي</a>':''}</p>`:'',ops:ed()?'<span class="ops"><button data-a="edit" data-k="hero">تعديل النص</button></span>':''});
   const lay=()=>{$('subs').classList.toggle('one',one);$('lay').textContent=one?'عرض عمودين':'عرض عمود واحد'};
   $('lay').onclick=()=>{one=!one;try{localStorage.setItem('school-one',one?'1':'0')}catch{}lay()};lay();
   const list=()=>{const w=norm(q).split(/\s+/).filter(Boolean),nm=x=>secOf(x.s,x.f.sec).name;
@@ -327,17 +327,17 @@ function subject(g,s,c){
   dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');upload([...e.dataTransfer.files])};
 }
 
-// ---------- حساب الطالب: رمز بدل كلمة المرور ----------
+// ---------- حفظ اسم الطالب وتقدمه تلقائيًا ----------
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},jset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const USR='<circle cx="32" cy="21" r="12"/><path d="M9 57c2-14 11-20 23-20s21 6 23 20"/>',STAR='<path d="M32 7l8 17 18 2-13 13 3 18-16-9-16 9 3-18L6 26l18-2z"/>';
-let acc=jget('school-acc',''),amsg='',abusy=false,at=0;
+let acc=jget('school-acc',''),abusy=false,at=0;
 const marks={done:jget('school-done',{}),fav:jget('school-fav',{})},on=(k,id)=>marks[k][id]>0;
 const adata=()=>({done:marks.done,fav:marks.fav,tix:mytx.get(),hide:hid.get()});
 const touch=()=>{if(acc){clearTimeout(at);at=setTimeout(()=>accSync(),900)}};
 function aput(d){marks.done=d.done||{};marks.fav=d.fav||{};jset('school-done',marks.done);jset('school-fav',marks.fav);jset('school-tix',d.tix||[]);jset('school-hide',d.hide||[])}
 async function accSync(name=null){
   if(!acc||!sb||loadErr)return;const c=acc,b=JSON.stringify(adata());const {data,error}=await sb.rpc('acc_sync',{p_code:c,p_name:name,p_grade:myG||null,p_data:adata()});if(error||c!==acc)return;
-  if(!data){acc='';jset('school-acc',null);jset('school-noauto',1);amsg='رمز حسابك تغيّر أو حُذف الحساب. بياناتك باقية في هذا الجهاز. اطلب رمزًا جديدًا من مالك الموقع، أو احفظ بياناتك من جديد.';if(last==='account')render();return}
+  if(!data){acc='';jset('school-acc',null);jset('school-noauto',1);return}
   if(JSON.stringify(adata())!==b)return touch();
   const n=data.name!==me&&!admin();if(n)enter0(data.name);aput(data.data);if((n||JSON.stringify(adata())!==b)&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName||''))render();if(tixOn())loadTix()}
 const enter0=n=>{me=n;try{localStorage.setItem('school-me',n)}catch{}};
@@ -347,75 +347,50 @@ const prog=(s,n=files(s).length,d=ndone(s))=>ed()||!n?'':`<div class="pg"><p><b>
 root.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const {fx:k,id}=b.dataset;marks[k][id]=on(k,id)?-Date.now():Date.now();jset('school-'+k,marks[k]);touch();render();root.querySelector(`[data-fx="${k}"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
 function account(){
   document.title='حسابي | '+D.name;const all=D.grades.flatMap(g=>g.subjects.flatMap(s=>files(s).map(f=>({f,s})))),fv=all.filter(x=>on('fav',x.f.id)),subs=HG()?.subjects||[];
-  shell('account','حسابي',acc?'بياناتك محفوظة، وتقدر ترجع لها من أي جهاز برمزك.':'احفظ بياناتك عشان ترجع لها من أي جهاز، بدون كلمة مرور.',`
-  <section class="panel"><div class="ptitle"><h2>${acc?esc(me):'حفظ بياناتي'}</h2></div>${amsg?`<p class="msg" role="status">${esc(amsg)}</p>`:''}${acc?`<p>رمز حسابك:</p><div class="code" id="acd">${esc(acc)}</div><p class="hint">صوّر الشاشة أو اكتب الرمز عندك. تحتاجه فقط إذا غيّرت جهازك أو مسحت بيانات المتصفح. لا تعطيه أحدًا، لأن من معه الرمز يشوف تذاكرك.</p><div class="tabs" style="margin-top:14px"><button class="main" id="acp">نسخ الرمز</button><button id="aou">خروج من الحساب</button><button class="del" id="adl">حذف الحساب</button></div><p class="msg" id="am" role="status"></p>`
-  :`${me?`<p>ينحفظ اسمك «${esc(me)}» وصفك وتذاكرك والملفات اللي ذاكرتها ومفضلتك.</p><div class="tabs" style="margin-top:14px"><button class="main" id="anw">احفظ بياناتي</button></div>`:'<p>اكتب اسمك أولًا من <a href="#welcome">صفحة الترحيب</a>، ثم ارجع هنا واحفظ بياناتك.</p>'}<p class="msg" id="am" role="status"></p>`}</section>
-  ${acc?'':`<section class="panel"><div class="ptitle"><h2>عندي رمز</h2></div><form id="alf"><label>رمز الحساب<input id="alc" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ABCD-2345"></label><label class="ck"><input type="checkbox" id="alm">انقل بيانات هذا الجهاز إلى الحساب أيضًا</label><p class="hint">لا تختر النقل إذا كان الجهاز لشخص ثاني.</p><button class="main">دخول</button><p class="msg" id="alr" role="alert"></p></form></section>`}
+  shell('account','حسابي','تقدمك في المذاكرة والملفات اللي فضّلتها.',`
+  <section class="panel"><div class="ptitle"><h2>${me?esc(me):'اكتب اسمك'}</h2></div>${me?'<p>اسمك وتقدمك محفوظين في هذا الجهاز.</p><div class="tabs" style="margin-top:14px"><a class="btn" href="#welcome">تغيير الاسم أو الصف</a><button class="del" id="adl">حذف بياناتي</button></div>':'<p>اكتب اسمك من <a href="#welcome">صفحة الترحيب</a> عشان ينحفظ تقدمك.</p>'}</section>
   ${me?`<section class="panel"><div class="ptitle"><h2>تقدمي في المذاكرة</h2></div><div id="tl2" style="display:grid;gap:10px">${subs.map(s=>`<div class="pg"><p><a href="#subject-${esc(s.id)}"><b>${esc(s.name)}</b></a><span>${ndone(s)} من ${files(s).length}</span></p><div class="exbar"><span style="width:${files(s).length?ndone(s)/files(s).length*100:0}%"></span></div></div>`).join('')||'<p class="none">لا توجد مواد بعد.</p>'}</div></section>
-  <section class="panel"><div class="ptitle"><h2>المفضلة</h2></div>${fv.length?`<ul class="files">${fv.map(x=>fileLi(x.f,x.s.name)).join('')}</ul>`:'<p class="none">اضغط «☆ مفضلة» على أي ملف ليظهر هنا.</p>'}</section>`:''}${acc?'':helpBtn()}`,{tile:`<span class="tile" style="--c:#4ade80">${svg(USR)}</span>`});
-  const m=(t,b,id='am')=>{const x=$(id);if(x){x.textContent=t;x.className='msg'+(b?' bad':'')}};
-  if($('anw'))$('anw').onclick=async()=>{if(abusy)return;abusy=true;$('anw').disabled=true;m('جارٍ الحفظ…');const er=await accAuto(me,'',true);abusy=false;if($('anw'))$('anw').disabled=false;
-    if(er)return m({slow:'سويت حسابات كثيرة من هذا الجهاز اليوم. حاول بكرة.',badname:'اسمك فيه كلمة غير مناسبة. غيّره من صفحة الترحيب.',taken:'هذا الاسم له حساب من قبل. إذا هو لك ادخل برمزك بالأسفل، وإلا أضف اسم العائلة من صفحة الترحيب.'}[er]||'تعذر الحفظ. تأكد من الاتصال وحاول مرة أخرى.',1);amsg='انحفظت بياناتك. احتفظ بالرمز.';render()};
-  if($('alf'))$('alf').onsubmit=async e=>{e.preventDefault();if(abusy)return;abusy=true;m('جارٍ الدخول…',0,'alr');const r=await accLogin($('alc').value,$('alm').checked);abusy=false;if(r)return m(r,1,'alr');render();loadTix()};
-  if($('acp'))$('acp').onclick=async()=>{try{await navigator.clipboard.writeText(acc);m('انتسخ الرمز.')}catch{getSelection().selectAllChildren($('acd'));m('حددنا لك الرمز، انسخه.')}};
-  const leave=t=>{const g=jget('school-guest',null);acc='';jset('school-acc',null);jset('school-guest',null);aput(g?.d||{});tix=[];tnew=0;amsg=t;if(g?.me){enter0(g.me);if(g.g)pickG(g.g)}else{me='';try{localStorage.removeItem('school-me')}catch{}}render()};
-  if($('aou'))$('aou').onclick=()=>form('خروج من الحساب',[{type:'text0',label:'بياناتك تبقى محفوظة في الحساب. ما تقدر ترجع لها إلا بالرمز '+acc+'، فتأكد أنه عندك.'}],async()=>{clearTimeout(at);await accSync();leave('خرجت من حسابك.')},'خروج');
-  if($('adl'))$('adl').onclick=()=>form('حذف الحساب',[{type:'text0',label:'يُحذف حسابك وتقدمك ومفضلتك نهائيًا، ولا يمكن استعادتها. تذاكرك السابقة تبقى عند مالك الموقع.'}],async()=>{const {error}=await sb.rpc('acc_drop',{p_code:acc});if(error)return 'تعذر الحذف، حاول مرة أخرى.';leave('انحذف حسابك.')},'حذف');
+  <section class="panel"><div class="ptitle"><h2>المفضلة</h2></div>${fv.length?`<ul class="files">${fv.map(x=>fileLi(x.f,x.s.name)).join('')}</ul>`:'<p class="none">اضغط «☆ مفضلة» على أي ملف ليظهر هنا.</p>'}</section>`:''}`,{tile:`<span class="tile" style="--c:#4ade80">${svg(USR)}</span>`});
+  if($('adl'))$('adl').onclick=()=>form('حذف بياناتي',[{type:'text0',label:'ينحذف اسمك وتقدمك ومفضلتك من هذا الجهاز ومن قائمة مالك الموقع، ولا يمكن استعادتها. تذاكرك السابقة تبقى عنده.'}],async()=>{clearTimeout(at);if(acc){const {error}=await sb.rpc('acc_drop',{p_code:acc});if(error)return 'تعذر الحذف، حاول مرة أخرى.'}
+    acc='';me='';for(const k of ['school-acc','school-new','school-guest','school-noauto'])jset(k,null);try{localStorage.removeItem('school-me')}catch{}aput({});tix=[];tnew=0;location.hash='welcome'},'حذف');
 }
-const fcode=c=>c.length===8?c.slice(0,4)+'-'+c.slice(4):c;
-async function accLogin(raw,mv){
-  const c=raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.length<8||c.length>16)return 'الرمز 8 خانات أو أكثر، مثل ABCD-2345.';let r;
-  try{r=await sb.rpc('acc_sync',{p_code:c,p_name:null,p_grade:null,p_data:mv?adata():{}})}catch(x){r={error:x}}
-  if(r.error)return 'تعذر الدخول. تأكد من الاتصال وحاول مرة أخرى.';if(!r.data)return 'الرمز غير صحيح. راجعه وحاول مرة أخرى.';
-  if(!mv)jset('school-guest',{me,g:myG,d:adata()});acc=fcode(c);jset('school-acc',acc);enter0(r.data.name);if(D.grades.some(g=>g.id===r.data.grade))pickG(r.data.grade);aput(r.data.data);tix=[];tnew=0;wtaken='';amsg='أهلًا '+first(me)+'، رجعت لك بياناتك.'}
-// حساب تلقائي: الرمز يتولد في الجهاز وينحفظ قبل الإرسال، فلو انقطع النت بعد ما انحفظ الحساب ما يضيع الرمز
-const newCode=()=>{const a='23456789ABCDEFGHJKMNPQRSTUVWXYZ';for(;;){let r='';for(const b of crypto.getRandomValues(new Uint8Array(24)))if(b<248&&r.length<8)r+=a[b%31];if(r.length===8&&/\d/.test(r)&&/[A-Z]/.test(r))return fcode(r)}};
+// حساب تلقائي بمفتاح مخفي: يتولد في الجهاز وينحفظ قبل الإرسال، فلو انقطع النت ما يتكرر اسم الطالب
+const newCode=()=>{const a='23456789ABCDEFGHJKMNPQRSTUVWXYZ';for(;;){let r='';for(const b of crypto.getRandomValues(new Uint8Array(24)))if(b<248&&r.length<8)r+=a[b%31];if(r.length===8&&/\d/.test(r)&&/[A-Z]/.test(r))return r}};
 const keeps=()=>{try{localStorage.setItem('school-t','1');localStorage.removeItem('school-t');return true}catch{return false}};
-async function accMake(n,g,quiet){
+async function accMake(n,g){
   if(!keeps())return await accTaken(n)?'taken':'net';
   const o=jget('school-acc','');if(o){acc=o;return await accTaken(n)?'taken':''}
   let p=jget('school-new',null),r;if(!p||p.n!==n)jset('school-new',p={n,c:newCode()});
   try{r=await sb.rpc('acc_new',{p_name:n,p_grade:g||myG||'',p_data:adata(),p_device:dev,p_code:p.c})}catch(e){r={error:e}}
   if(r.error){const m=r.error.message;if(m==='used')jset('school-new',null);return ['taken','badname','slow'].includes(m)?m:'net'}
-  acc=p.c;jset('school-acc',acc);jset('school-new',null);jset('school-noauto',null);if(!quiet)showCode();return ''}
-const accAuto=(n,g,quiet)=>{const f=()=>accMake(n,g,quiet),j=(navigator.locks?navigator.locks.request('school-acc',f):f()).catch(()=>'net');
+  acc=p.c;jset('school-acc',acc);jset('school-new',null);jset('school-noauto',null);return ''}
+const accAuto=(n,g)=>{const f=()=>accMake(n,g),j=(navigator.locks?navigator.locks.request('school-acc',f):f()).catch(()=>'net');
   j.then(()=>{if(acc&&me===n&&!/^(TEXTAREA|INPUT)$/.test(document.activeElement?.tagName||''))render()});
   return Promise.race([j,new Promise(z=>setTimeout(z,9000,'net'))])};
-function showCode(){
-  $('dlg')?.remove();const d=document.createElement('dialog');d.id='dlg';
-  d.innerHTML=`<h2>انحفظ لك حساب</h2><p>هذا رمزك. تحتاجه إذا دخلت من جهاز ثاني أو مسحت بيانات المتصفح:</p><div class="code">${esc(acc)}</div><p>صوّر الشاشة الآن، ولا تعطيه أحدًا. وتلقاه دائمًا في صفحة «حسابي».</p><div class="tabs" style="margin-top:14px"><button type="button" class="main" id="dno">تمام</button><button type="button" id="dcp">نسخ الرمز</button></div>`;
-  document.body.append(d);d.onclose=()=>d.remove();$('dno').onclick=()=>d.close();
-  $('dcp').onclick=async()=>{try{await navigator.clipboard.writeText(acc);$('dcp').textContent='انتسخ'}catch{getSelection().selectAllChildren(d.querySelector('.code'));$('dcp').textContent='حددناه لك، انسخه'}};
-  d.showModal()}
-let wtaken='';
 const accTaken=async n=>{try{const r=await sb.rpc('acc_taken',{p_name:n,p_code:acc||null});return r.data===true}catch{return false}};
 // زر المساعدة: رقم المالك كما كتبه في الإعدادات
 const helpBtn=()=>D.site.phone?'<button type="button" class="hb" data-help>مشكلة في تسجيل الدخول</button>':'';
 document.addEventListener('click',e=>{if(!e.target.closest('[data-help]'))return;$('dlg')?.remove();const p=D.site.phone.replace(/[^\d+]/g,''),w=p.replace(/^\+|^00/,'').replace(/^0(5\d{8})$/,'966$1'),d=document.createElement('dialog');d.id='dlg';
-  d.innerHTML=`<h2>مشكلة في تسجيل الدخول</h2><p>إذا أحد دخل باسمك أو ضاع رمزك، تواصل مع ${esc(D.site.by||'مالك الموقع')} ويعطيك رمزًا جديدًا.</p><b class="phone">${esc(D.site.phone)}</b><div class="tabs"><a class="btn" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener">واتساب</a><a class="btn" href="tel:${esc(p)}">اتصال</a><button type="button" id="dno">إغلاق</button></div>`;
+  d.innerHTML=`<h2>مشكلة في تسجيل الدخول</h2><p>إذا ما قدرت تدخل أو أحد استخدم اسمك، تواصل مع ${esc(D.site.by||'مالك الموقع')}.</p><b class="phone">${esc(D.site.phone)}</b><div class="tabs"><a class="btn" href="https://wa.me/${esc(w)}" target="_blank" rel="noopener">واتساب</a><a class="btn" href="tel:${esc(p)}">اتصال</a><button type="button" id="dno">إغلاق</button></div>`;
   document.body.append(d);d.onclose=()=>d.remove();$('dno').onclick=()=>d.close();d.showModal()});
 // ---------- قائمة الطلاب للمالك ----------
-let slist=[],sq='',sout=null;
+let slist=[],sq='';
 function students(){
-  document.title='قائمة الطلاب | '+D.name;const gs=D.grades;
-  shell('students','قائمة الطلاب','كل من له حساب في الموقع. التعديل هنا يتم فورًا بدون نشر.',`
-  <section class="panel"><div class="ptitle"><h2>إضافة طلاب</h2></div><form id="sf"><label for="sn">اكتب كل اسم في سطر</label><textarea id="sn" rows="4" placeholder="محمد أحمد العتيبي&#10;فهد خالد الحربي"></textarea>${gs.length>1?`<label style="margin-top:12px">الصف<select id="sg">${gs.map(g=>`<option value="${esc(g.id)}"${g===HG()?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`:''}<p class="hint">ينحجز الاسم ويطلع لك رمز لكل طالب ترسله له، فما يقدر أحد يدخل باسمه.</p><button class="main" id="sa">إضافة</button><p class="msg" id="sm" role="status"></p></form><div id="so"></div></section>
+  document.title='قائمة الطلاب | '+D.name;
+  shell('students','قائمة الطلاب','كل طالب كتب اسمه ودخل الموقع. التعديل هنا يتم فورًا بدون نشر.',`
   <section class="panel"><div class="ptitle"><h2>الأسماء <small id="sc"></small></h2></div><input id="sq" type="search" placeholder="ابحث باسم الطالب" aria-label="ابحث باسم الطالب" value="${esc(sq)}"><div id="sl" style="margin-top:12px"><p class="none">جارٍ تحميل الأسماء…</p></div></section>`,{tile:`<span class="tile" style="--c:#4ade80">${svg(USR)}</span>`});
   $('sq').oninput=e=>{sq=e.target.value;drawS()};
-  $('sf').onsubmit=async e=>{e.preventDefault();const m=(t,b)=>{const x=$('sm');if(x){x.textContent=t;x.className='msg'+(b?' bad':'')}},a=[...new Set($('sn').value.split('\n').map(x=>x.trim()).filter(x=>x.length>1))];if(!a.length)return m('اكتب اسمًا واحدًا على الأقل.',1);if(a.length>300)return m('أضف 300 اسم كحد أقصى في المرة.',1);
-    $('sa').disabled=true;m('جارٍ الإضافة…');const {data,error}=await sb.rpc('acc_add',{p_names:a,p_grade:$('sg')?.value||HG()?.id||''});if(!$('sa'))return;$('sa').disabled=false;if(error)return m('تعذرت الإضافة، حاول مرة أخرى.',1);
-    const ok=data.filter(x=>x.code),no=data.filter(x=>!x.code);$('sn').value='';m('أُضيف '+ok.length+' من '+a.length+'.'+(no.length?' أسماء لها حساب من قبل: '+no.map(x=>x.name).join('، ')+'.':''));if(ok.length)sout=ok;drawO();loadS()};
-  drawO();if(slist.length)drawS();loadS();
+  if(slist.length)drawS();loadS();
 }
-function drawO(){const o=$('so');if(!o)return;o.innerHTML=sout?`<table class="cl2"><tbody>${sout.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.code)}</td></tr>`).join('')}</tbody></table><p class="hint">انسخ الرموز الآن، لأنها ما تظهر مرة ثانية بعد ما تطلع من الصفحة.</p><div class="tabs"><button type="button" id="scp">نسخ الأسماء والرموز</button></div>`:'';
-  if($('scp'))$('scp').onclick=async()=>{try{await navigator.clipboard.writeText(sout.map(x=>x.name+': '+x.code).join('\n'));$('scp').textContent='انتسخت'}catch{getSelection().selectAllChildren(o.querySelector('table'))}}}
-async function loadS(){const {data,error}=await sb.rpc('acc_admin');if(!$('sl'))return;if(error)return void($('sl').innerHTML='<p class="none">تعذر تحميل الأسماء. حدّث الصفحة.</p>');slist=data;drawS()}
+async function loadS(){const {data,error}=await sb.rpc('acc_admin');if(!$('sl'))return;if(error)return void($('sl').innerHTML='<p class="none">تعذر تحميل الأسماء. حدّث الصفحة.</p>');
+  // نفس الاسم من أكثر من جهاز يطلع في سطر واحد
+  const m=new Map();for(const x of data){const k=norm(x.name).replace(/\s+/g,' '),o=m.get(k);if(!o)m.set(k,{...x,ids:[x.id]});else{o.ids.push(x.id);if((x.seen_at||'')>(o.seen_at||''))Object.assign(o,{seen_at:x.seen_at,grade:x.grade,name:x.name})}}
+  slist=[...m.values()];drawS()}
 function drawS(){const l=$('sl'),w=norm(sq).split(' ').filter(Boolean),a=slist.filter(x=>w.every(k=>norm(x.name).includes(k)));if(!l)return;$('sc').textContent='('+slist.length+')';
-  l.innerHTML=a.length?a.map(x=>`<div class="row"><b>${esc(x.name)}<small>${esc([D.grades.length>1?D.grades.find(g=>g.id===x.grade)?.name:'',x.seen_at?'آخر دخول '+when(x.seen_at):'لم يدخل بعد'].filter(Boolean).join('، '))}</small></b><span class="ops"><button data-ac="edit" data-id="${x.id}">تعديل الاسم أو الرمز</button><button class="del" data-ac="del" data-id="${x.id}">حذف</button></span></div>`).join(''):`<p class="none">${slist.length?'لا يوجد طالب بهذا الاسم.':'لا توجد حسابات بعد.'}</p>`}
+  l.innerHTML=a.length?a.map(x=>`<div class="row"><b>${esc(x.name)}<small>${esc([D.grades.length>1?D.grades.find(g=>g.id===x.grade)?.name:'',x.seen_at?'آخر دخول '+when(x.seen_at):'لم يدخل بعد',x.ids.length===2?'من جهازين':x.ids.length>2?'من '+x.ids.length+(x.ids.length<11?' أجهزة':' جهازًا'):''].filter(Boolean).join('، '))}</small></b><span class="ops"><button data-ac="edit" data-id="${x.id}">تعديل الاسم</button><button class="del" data-ac="del" data-id="${x.id}">حذف</button></span></div>`).join(''):`<p class="none">${slist.length?'لا يوجد طالب بهذا الاسم.':'ما دخل أحد بعد.'}</p>`}
 root.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b||!ed())return;const id=+b.dataset.id,x=slist.find(y=>y.id===id);if(!x)return;
-  if(b.dataset.ac==='edit')form('تعديل «'+x.name+'»',[{k:'name',label:'الاسم',value:x.name,max:60},{k:'code',label:'رمز جديد (اتركه فارغًا إذا ما تبغى تغيره)',max:20},{k:'rnd',type:'check',label:'أنشئ رمزًا عشوائيًا بدلًا مني'},{k:'wipe',type:'check',label:'امسح بيانات الحساب، إذا دخله شخص ثاني'},{type:'text0',label:'الرمز 8 خانات أو أكثر، حروف إنجليزية وأرقام، مثل FAHAD2026. تغييره يوقف الرمز القديم على كل الأجهزة.'}],async v=>{
-    const {data,error}=await sb.rpc('acc_edit',{p_id:id,p_name:v.name,p_code:v.rnd?'*':v.code,p_wipe:v.wipe});if(error)return {weak:'الرمز لازم يكون 8 خانات أو أكثر، وفيه حروف إنجليزية وأرقام.',used:'هذا الرمز مستخدم لطالب ثاني. اختر غيره.',taken:'هذا الاسم له حساب ثاني.',name:'اكتب الاسم.',gone:'هذا الحساب محذوف.'}[error.message]||'تعذر الحفظ، حاول مرة أخرى.';if(data){sout=[{name:v.name,code:fcode(data)}];drawO();$('so').scrollIntoView({block:'center'})}loadS()});
-  else form('حذف حساب «'+x.name+'»',[{type:'text0',label:'يُحذف الحساب وبياناته المحفوظة نهائيًا، ويصير الاسم متاحًا لأي أحد. تذاكره تبقى عندك.'}],async()=>{const {error}=await sb.rpc('acc_del',{p_id:id});if(error)return 'تعذر الحذف، حاول مرة أخرى.';loadS()},'حذف')});
+  if(b.dataset.ac==='edit')form('تعديل «'+x.name+'»',[{k:'name',label:'الاسم',value:x.name,max:60}],async v=>{for(const i of x.ids){const {error}=await sb.rpc('acc_edit',{p_id:i,p_name:v.name,p_code:'',p_wipe:false});if(error&&error.message!=='gone')return error.message==='name'?'اكتب الاسم.':'تعذر الحفظ، حاول مرة أخرى.'}loadS()});
+  else form('حذف «'+x.name+'»',[{type:'text0',label:'ينحذف الاسم من القائمة، وتقدمه المحفوظ عندك. إذا كتب اسمه في الموقع مرة ثانية يرجع للقائمة. تذاكره تبقى عندك.'}],async()=>{for(const i of x.ids){const {error}=await sb.rpc('acc_del',{p_id:i});if(error)return 'تعذر الحذف، حاول مرة أخرى.'}loadS()},'حذف')});
 
 // ---------- التذاكر: خاصة بين الطالب ومالك الموقع ----------
 const TIC='<path d="M8 18h48v9a5 5 0 0 0 0 10v9H8v-9a5 5 0 0 0 0-10zM38 18v5M38 29v6M38 41v5M17 28h12M17 36h9"/>';
@@ -432,7 +407,7 @@ const nb=()=>`<span class="nb" data-nb${tnew?'':' hidden'}>${tnew}</span>`;
 function tickets(){
   const own=ed();tseen='';document.title='التذاكر | '+D.name;
   shell('tickets',own?'تذاكر الطلاب':'افتح تذكرة',own?'مشاكل الطلاب وأسئلتهم. ردك يصل لصاحب التذكرة فقط.':'عندك مشكلة أو سؤال؟ اكتبه هنا، ويصل لمالك الموقع فقط ولا يراه بقية الطلاب.',`${own?'':`<section class="panel"><div class="ptitle"><h2>تذكرة جديدة</h2></div><form id="tf"><label>نوع التذكرة<select id="tk">${TK.map(([v,t])=>`<option value="${v}"${v===tform.k?' selected':''}>${t}</option>`).join('')}</select></label><label style="margin-top:14px">اكتب المشكلة أو السؤال<textarea id="tb" rows="4" maxlength="2000" placeholder="مثال: ملف بنك أسئلة الكيمياء ما يفتح عندي من الجوال">${esc(tform.b)}</textarea></label><div class="ptitle" style="margin:14px 0 0"><small class="hint">يصل اسمك «${esc(me)}» مع التذكرة.</small><button class="main" id="ts">إرسال التذكرة</button></div><p class="msg" id="tm" role="status"></p></form></section>`}
-  <section class="panel"><div class="ptitle"><h2>${own?'التذاكر':'تذاكري'}</h2>${own?`<div class="tabs">${[['open','مفتوحة'],['closed','مقفلة']].map(([v,t])=>`<button data-tv="${v}" aria-current="${v===tview}">${t}</button>`).join('')}</div>`:''}</div><div id="tl" aria-live="polite"><p class="none">جارٍ تحميل التذاكر…</p></div>${own?'':`<p class="hint" style="margin-top:14px">${acc?'تذاكرك محفوظة في حسابك.':'تذاكرك محفوظة في هذا المتصفح فقط. <a href="#account">احفظ بياناتك</a> عشان تشوفها من أي جهاز.'}</p>`}</section>`,{tile:`<span class="tile" style="--c:#fbbf24">${svg(TIC)}</span>`});
+  <section class="panel"><div class="ptitle"><h2>${own?'التذاكر':'تذاكري'}</h2>${own?`<div class="tabs">${[['open','مفتوحة'],['closed','مقفلة']].map(([v,t])=>`<button data-tv="${v}" aria-current="${v===tview}">${t}</button>`).join('')}</div>`:''}</div><div id="tl" aria-live="polite"><p class="none">جارٍ تحميل التذاكر…</p></div>${own?'':`<p class="hint" style="margin-top:14px">تذاكرك محفوظة في هذا الجهاز.</p>`}</section>`,{tile:`<span class="tile" style="--c:#fbbf24">${svg(TIC)}</span>`});
   root.querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{tview=b.dataset.tv;render()});
   if(!own){$('tk').onchange=e=>tform.k=e.target.value;$('tb').oninput=e=>tform.b=e.target.value;$('tf').onsubmit=e=>{e.preventDefault();openTix()}}
   if(tix.length)drawTix();loadTix();
@@ -452,7 +427,7 @@ function drawTix(){
   topen.forEach(tread);
 }
 function tread(id){const t=tix.find(x=>x.id===id);if(!t||ed()||!tun(t))return;mytx.set(mytx.get().map(x=>x.key===t.key?{...x,seen:tlast(t).id}:x));tnew=tix.filter(tun).length;tbadge();root.querySelector(`[data-tk="${id}"]`)?.classList.remove('new')}
-const TERR={taken:'هذا الاسم محجوز لحساب ثاني. ادخل برمزك من صفحة «حسابي»، أو غيّر الاسم من الصفحة الرئيسية.',many:'عندك 3 تذاكر مفتوحة. انتظر الرد أو اقفل واحدة منها.',slow:'أرسلت كثيرًا. حاول لاحقًا.',banned:'أوقفك مالك الموقع عن الإرسال.',off:'التذاكر متوقفة الآن.',closed:'هذه التذكرة مقفلة. افتح تذكرة جديدة.',gone:'هذه التذكرة لم تعد موجودة.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب تفاصيل أكثر قليلًا.'};
+const TERR={taken:'هذا اسم مالك الموقع. غيّر اسمك من الصفحة الرئيسية.',many:'عندك 3 تذاكر مفتوحة. انتظر الرد أو اقفل واحدة منها.',slow:'أرسلت كثيرًا. حاول لاحقًا.',banned:'أوقفك مالك الموقع عن الإرسال.',off:'التذاكر متوقفة الآن.',closed:'هذه التذكرة مقفلة. افتح تذكرة جديدة.',gone:'هذه التذكرة لم تعد موجودة.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب تفاصيل أكثر قليلًا.'};
 const terr=e=>TERR[e?.message]||'تعذر الإرسال. تأكد من الاتصال وحاول مرة أخرى.';
 async function openTix(){
   const m=(t,b)=>{const x=$('tm');if(x){x.textContent=t;x.className='msg'+(b?' bad':'')}},b=tform.b.trim();if(tbusy)return;if(b.length<5)return m(TERR.body,1);
@@ -579,7 +554,7 @@ async function loadChat(){
   const k=JSON.stringify(a);if(k===cseen)return;const end=!cseen||l.scrollHeight-l.scrollTop-l.clientHeight<80;cseen=k;
   l.innerHTML=a.length?`<ul class="msgs">${a.map(m=>bub(m)).join('')}</ul>`:'<p class="none">لا توجد رسائل بعد. ابدأ أنت.</p>';if(end)l.scrollTop=l.scrollHeight;
 }
-const ERR={taken:'هذا الاسم محجوز لحساب ثاني. ادخل برمزك من صفحة «حسابي»، أو غيّر الاسم من الصفحة الرئيسية.',slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',words:'رسالتك فيها كلمة غير مناسبة. عدّلها ثم أرسلها.',badname:'اسمك فيه كلمة غير مناسبة. غيّره من الصفحة الرئيسية.',banned:'أوقفك مالك الموقع عن الكتابة في الشات.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
+const ERR={taken:'هذا اسم مالك الموقع. غيّر اسمك من الصفحة الرئيسية.',slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',words:'رسالتك فيها كلمة غير مناسبة. عدّلها ثم أرسلها.',badname:'اسمك فيه كلمة غير مناسبة. غيّره من الصفحة الرئيسية.',banned:'أوقفك مالك الموقع عن الكتابة في الشات.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
 async function send(s){
   const b=$('ct').value.trim();if(csend)return;if(b.length<2)return cm(ERR.body,1);if(!me&&!ed()){location.hash='welcome';return}
   csend=true;$('cs').disabled=true;cm('جارٍ الإرسال…');let er;
@@ -618,7 +593,7 @@ function settings(){
   <section><h2>الألوان</h2><div class="fg three">${t('accent','اللون المميز',color(s.accent),'color')}${t('accent2','اللون الثاني',color(s.accent2),'color')}${t('base','الخلفية',color(s.base),'color')}</div><p class="hint">يضبط الموقع درجة اللون تلقائيًا ليبقى النص واضحًا.</p><div class="tabs"><button id="defc">رجوع للألوان الأصلية</button></div></section>
   <section><h2>إظهار وإخفاء</h2><div class="fg">${c('stats','بطاقات الأرقام في الرئيسية')}${c('showLatest','قائمة أحدث الملفات')}${c('clock','الساعة وحالة الاتصال')}${c('dots','النقاط المتحركة في الخلفية')}</div></section>
   <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}${c('tix','يقدر الطلاب يفتحون تذكرة')}</div><div id="cctl"></div><details><summary>الكلمات الممنوعة</summary><label for="cwt">كل كلمة أو عبارة في سطر</label><textarea id="cwt" rows="8"></textarea><p class="hint" id="cwm">الرسالة التي فيها كلمة منها لا تُرسل. يكشف الفلتر الكلمة حتى لو قُطّعت أو طُوّلت حروفها.</p><button type="button" class="main" id="cws">حفظ الكلمات</button></details><details><summary>الممنوعون من الكتابة</summary><div id="cbl"></div></details></section>
-  <section><h2>حسابات الطلاب</h2><p class="hint">الطالب يدخل برمزه بدون كلمة مرور. تضيف الأسماء وتعدل الرموز من القائمة.</p><div class="tabs"><a class="btn" href="#students">فتح قائمة الطلاب</a></div></section>
+  <section><h2>الطلاب</h2><p class="hint">كل طالب يكتب اسمه ويدخل يطلع لك في القائمة.</p><div class="tabs"><a class="btn" href="#students">فتح قائمة الطلاب</a></div></section>
   <section><h2>الصفوف</h2>${D.grades.map((g,i)=>`<div class="row"><b>${esc(g.name)}</b>${ops('g',g.id,g.name,i,D.grades.length)}</div>`).join('')}<div class="tabs">${addBtn('g','إضافة صف')}</div></section>
   <section><h2>مساحة التخزين</h2><p id="use" class="hint">اضغط «فحص المساحة» لمعرفة المستخدم والملفات التي لم تعد في الموقع.</p><div class="tabs"><button id="chk">فحص المساحة</button><button class="del" id="clean" hidden>حذف الملفات غير المستخدمة نهائيًا</button></div></section></div>`);
   root.querySelectorAll('[data-x]').forEach(e=>e.onchange=()=>{const k=e.dataset.x,v=e.type==='checkbox'?e.checked:e.value.trim();
@@ -657,7 +632,7 @@ function render(){const y=scrollY;route();scrollTo(0,y)}
 let last='';
 function route(){
   const h=location.hash.slice(1);let page='home';
-  if(h==='account'&&sb&&!ed()){account();const m=last!=='account';last='account';return m}amsg='';
+  if(h==='account'&&sb&&!ed()){account();const m=last!=='account';last='account';return m}
   if(h==='welcome'||D.site.wel&&(!me||!admin()&&D.grades.length>1&&!D.grades.some(g=>g.id===myG))){welcome();const m=last!=='welcome';last='welcome';return m}
   if(h==='admin'&&admin()){edit=true;settings();page=h}
   else if(h==='admin'){shell('admin','إعدادات الموقع',ready?'هذه الصفحة لمالك الموقع فقط. اكتب admin بعد اسمك في صفحة الترحيب للدخول.':'جارٍ التحقق من صلاحيتك…','');page=h}
@@ -700,9 +675,9 @@ setInterval(()=>{const c=$('clk');if(c)c.textContent=time();const x=$('exc');if(
  addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY});document.addEventListener('mouseleave',()=>m.x=null);
  addEventListener('resize',size);document.addEventListener('visibilitychange',go);still.addEventListener('change',go);size();go()}
 theme();if(tixOn())getTix().catch(()=>{});accSync().catch(()=>{});
-// دخل قبل بهذا الاسم ثم صار الاسم لحساب محجوز: يُطلب الرمز
+// دخل من قبل بدون ما ينحفظ اسمه: ينحفظ الآن. اسم مالك الموقع ما يدخل به غيره
 let own1=1;try{own1=localStorage.getItem('school-own')!=='0'}catch{}
-if(sb&&!loadErr&&me&&!acc&&!admin()&&D.site.wel&&(own1||jget('school-noauto',0)?await accTaken(me):await accAuto(me)==='taken')&&!acc){wtaken=me;me='';try{localStorage.removeItem('school-me')}catch{}render()}
+if(sb&&!loadErr&&me&&!acc&&!admin()&&D.site.wel&&(own1||jget('school-noauto',0)?await accTaken(me):await accAuto(me)==='taken')&&!acc){me='';try{localStorage.removeItem('school-me')}catch{}render()}
 })();
 </script>
 </body>
