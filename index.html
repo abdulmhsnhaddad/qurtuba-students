@@ -140,6 +140,9 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .hb{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:46px;background:#0c1a30;box-shadow:0 8px 24px rgba(0,0,0,.5)}.gate:has(+.hb){padding-bottom:70px}
 .phone{display:block;font:800 28px/1.4 Cairo,Tahoma,sans-serif;direction:ltr;text-align:center;letter-spacing:.04em;color:#fff;user-select:all;margin:10px 0 16px}
 #sl .row small{display:block}.cl2{width:100%;border-collapse:collapse;margin:10px 0}.cl2 td{padding:8px 10px;border-bottom:1px solid var(--line)}.cl2 td:last-child{direction:ltr;text-align:left;font-weight:700;letter-spacing:.05em}
+#more{display:none}
+@media(max-width:880px){.crumb a,.hi a,.gcard .al a,.pg p a{display:inline-flex;align-items:center;min-height:44px}.crumb a{padding-inline:6px}.hi{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}.hi a,.hi a+a{margin:0}.crumb{padding-block:3px}.pg{padding-block:6px 14px}.pg p{align-items:center}}
+@media(max-width:600px){.g1{display:none}.few li:nth-child(n+4){display:none}#more{display:block;width:100%;margin-top:12px;min-height:44px}.stats .card{padding:10px;min-width:0}.stats{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}.stats b{display:block;font-size:15px;line-height:1.5}.stats small{font-size:13px}.help{display:flex;flex-direction:row;align-items:center;gap:12px}.help>div{flex:1}.help h2{font-size:17px}.help .btn{flex:none}}
 </style>
 </head>
 <body>
@@ -284,10 +287,11 @@ function welcome(){
   $('wf').onsubmit=async e=>{e.preventDefault();const n=$('wn').value.trim().replace(/\s+/g,' ');if(n.length<2)return void($('we').textContent='اكتب اسمك أولًا');const g=root.querySelector('[name=wg]:checked')?.value;if(/(^|\s)admin$/i.test(n)){if(g)pickG(g);return ownerIn(n.replace(/\s*admin$/i,'')||D.site.by||'المدير')}if(D.grades.length&&!g)return void($('we').textContent='اختر صفك أولًا');if(sb&&!admin()&&!loadErr){if(abusy)return;abusy=true;$('we').textContent='';const c=$('wc')?.value.trim();if(c&&n===wtaken){const r=await accLogin(c,false);abusy=false;if(r)return void($('we').textContent=r);location.hash='home';return render()}
     const k=await accTaken(n);abusy=false;if(k){const had=wtaken===n;wtaken=n;welcome();if(had)$('we').textContent='اكتب رمز الحساب، أو غيّر الاسم.';return}wtaken=''}if(g)pickG(g);enter(n,false)};
 }
+let allF=false;
 function home(){
   const g=HG(),s=D.site,subs=g?.subjects||[];document.title=D.name;
   const all=subs.flatMap(z=>files(z).map(f=>({f,s:z}))).sort((x,y)=>(y.f.at||0)-(x.f.at||0));
-  shell('home',s.title,s.sub,`${D.grades.length||ed()?`<nav class="tabs" aria-label="الصفوف"><span class="gl">اختر صفك</span>${D.grades.map(x=>`<a class="btn" href="#grade-${esc(x.id)}" aria-current="${x===g}">${esc(x.name)}</a>`).join('')}${addBtn('g','إضافة صف')}</nav>`:''}
+  shell('home',s.title,s.sub,`${D.grades.length||ed()?`<nav class="tabs${D.grades.length<2&&!ed()?' g1':''}" aria-label="الصفوف"><span class="gl">اختر صفك</span>${D.grades.map(x=>`<a class="btn" href="#grade-${esc(x.id)}" aria-current="${x===g}">${esc(x.name)}</a>`).join('')}${addBtn('g','إضافة صف')}</nav>`:''}
   ${g&&ed()?`<div class="crumb"><span>${esc(g.name)}</span>${ops('g',g.id,g.name,D.grades.indexOf(g),D.grades.length)}</div>`:''}
   ${s.stats?`<div class="stats"><div class="card"><small>الصف الحالي</small><b>${esc(g?.name||'لا يوجد')}</b></div><div class="card"><small>${esc(s.subjects)}</small><b>${subs.length}</b></div><div class="card"><small>الملفات</small><b>${all.length}</b></div></div>`:''}
   <input id="q" type="search" placeholder="${esc(s.search)}" aria-label="${esc(s.search)}" value="${esc(q)}">
@@ -299,9 +303,9 @@ function home(){
   $('lay').onclick=()=>{one=!one;try{localStorage.setItem('school-one',one?'1':'0')}catch{}lay()};lay();
   const list=()=>{const w=norm(q).split(/\s+/).filter(Boolean),nm=x=>secOf(x.s,x.f.sec).name;
     const a=w.length?all.filter(x=>{const t=norm([x.f.title,x.f.desc||'',x.s.name,nm(x),x.f.term].join(' '));return w.every(k=>t.includes(k))}):all.slice(0,6);
-    let hit=0;root.querySelectorAll('#subs>.card').forEach((c,i)=>{const ok=w.every(k=>norm(subs[i].name).includes(k));c.hidden=!ok;hit+=ok});
+    const few=!w.length&&!allF&&a.length>3;let hit=0;root.querySelectorAll('#subs>.card').forEach((c,i)=>{const ok=w.every(k=>norm(subs[i].name).includes(k));c.hidden=!ok;hit+=ok});
     $('subp').hidden=w.length>0&&!hit;if($('examp'))$('examp').hidden=w.length>0;$('filep').hidden=!w.length&&!s.showLatest;$('lh').textContent=w.length?'نتائج البحث في الملفات':s.latest;
-    $('res').innerHTML=a.length?`<ul class="files">${a.map(x=>fileLi(x.f,x.s.name+'، '+nm(x))).join('')}</ul>`:`<p class="none">${w.length?'لا يوجد ملف بهذا الاسم.':'لم تُضف ملفات بعد. ستظهر هنا أول ما تُنشر.'}</p>`};
+    $('res').innerHTML=a.length?`<ul class="files${few?' few':''}">${a.map(x=>fileLi(x.f,x.s.name+'، '+nm(x))).join('')}</ul>${few?'<button type="button" id="more">عرض باقي الملفات</button>':''}`:`<p class="none">${w.length?'لا يوجد ملف بهذا الاسم.':'لم تُضف ملفات بعد. ستظهر هنا أول ما تُنشر.'}</p>`;if($('more'))$('more').onclick=()=>{allF=true;list();root.querySelector('#res li:nth-child(4) a')?.focus()}};
   $('q').oninput=e=>{q=e.target.value;list()};list();
   if(chatOn()&&ed()){$('subp').insertAdjacentHTML('beforebegin','<section class="panel" id="inbox" hidden><div class="ptitle"><h2>رسائل تحتاج مراجعتك</h2></div><div id="cl"></div></section>');inbox()}
 }
@@ -429,11 +433,11 @@ function drawTix(){
   topen.forEach(tread);
 }
 function tread(id){const t=tix.find(x=>x.id===id);if(!t||ed()||!tun(t))return;mytx.set(mytx.get().map(x=>x.key===t.key?{...x,seen:tlast(t).id}:x));tnew=tix.filter(tun).length;tbadge();root.querySelector(`[data-tk="${id}"]`)?.classList.remove('new')}
-const TERR={many:'عندك 3 تذاكر مفتوحة. انتظر الرد أو اقفل واحدة منها.',slow:'أرسلت كثيرًا. حاول لاحقًا.',banned:'أوقفك مالك الموقع عن الإرسال.',off:'التذاكر متوقفة الآن.',closed:'هذه التذكرة مقفلة. افتح تذكرة جديدة.',gone:'هذه التذكرة لم تعد موجودة.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب تفاصيل أكثر قليلًا.'};
+const TERR={taken:'هذا الاسم محجوز لحساب ثاني. ادخل برمزك من صفحة «حسابي»، أو غيّر الاسم من الصفحة الرئيسية.',many:'عندك 3 تذاكر مفتوحة. انتظر الرد أو اقفل واحدة منها.',slow:'أرسلت كثيرًا. حاول لاحقًا.',banned:'أوقفك مالك الموقع عن الإرسال.',off:'التذاكر متوقفة الآن.',closed:'هذه التذكرة مقفلة. افتح تذكرة جديدة.',gone:'هذه التذكرة لم تعد موجودة.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب تفاصيل أكثر قليلًا.'};
 const terr=e=>TERR[e?.message]||'تعذر الإرسال. تأكد من الاتصال وحاول مرة أخرى.';
 async function openTix(){
   const m=(t,b)=>{const x=$('tm');if(x){x.textContent=t;x.className='msg'+(b?' bad':'')}},b=tform.b.trim();if(tbusy)return;if(b.length<5)return m(TERR.body,1);
-  tbusy=true;$('ts').disabled=true;m('جارٍ الإرسال…');let r;try{r=await sb.rpc('ticket_open',{p_name:me,p_grade:HG()?.name||'',p_kind:tform.k,p_body:b,p_device:dev})}catch(e){r={error:e}}
+  tbusy=true;$('ts').disabled=true;m('جارٍ الإرسال…');let r;try{r=await sb.rpc('ticket_open',{p_name:me,p_grade:HG()?.name||'',p_kind:tform.k,p_body:b,p_device:dev,p_code:acc||null})}catch(e){r={error:e}}
   tbusy=false;if($('ts'))$('ts').disabled=false;if(r.error)return m(terr(r.error),1);
   const kept=mytx.set([...mytx.get(),{key:r.data,seen:0}]);tform.b='';if($('tb'))$('tb').value='';m(kept?'وصلت التذكرة. تابع الرد من هنا، ويظهر لك رقم في القائمة لما يوصلك رد.':'وصلت التذكرة، لكن متصفحك يمنع الحفظ، فما تقدر تتابع الرد منها.');loadTix();
 }
@@ -556,12 +560,12 @@ async function loadChat(){
   const k=JSON.stringify(a);if(k===cseen)return;const end=!cseen||l.scrollHeight-l.scrollTop-l.clientHeight<80;cseen=k;
   l.innerHTML=a.length?`<ul class="msgs">${a.map(m=>bub(m)).join('')}</ul>`:'<p class="none">لا توجد رسائل بعد. ابدأ أنت.</p>';if(end)l.scrollTop=l.scrollHeight;
 }
-const ERR={slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',words:'رسالتك فيها كلمة غير مناسبة. عدّلها ثم أرسلها.',badname:'اسمك فيه كلمة غير مناسبة. غيّره من الصفحة الرئيسية.',banned:'أوقفك مالك الموقع عن الكتابة في الشات.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
+const ERR={taken:'هذا الاسم محجوز لحساب ثاني. ادخل برمزك من صفحة «حسابي»، أو غيّر الاسم من الصفحة الرئيسية.',slow:'أرسلت رسائل كثيرة بسرعة. انتظر قليلًا ثم حاول.',closed:'الشات مقفل الآن.',words:'رسالتك فيها كلمة غير مناسبة. عدّلها ثم أرسلها.',badname:'اسمك فيه كلمة غير مناسبة. غيّره من الصفحة الرئيسية.',banned:'أوقفك مالك الموقع عن الكتابة في الشات.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب رسالة أطول قليلًا.',reply:'الرسالة التي ترد عليها لم تعد موجودة.',subject:'هذه المادة لم تُنشر بعد.'};
 async function send(s){
   const b=$('ct').value.trim();if(csend)return;if(b.length<2)return cm(ERR.body,1);if(!me&&!ed()){location.hash='welcome';return}
   csend=true;$('cs').disabled=true;cm('جارٍ الإرسال…');let er;
   try{if(ed()){er=(await sb.from('messages').insert({subject_id:s.id,first_name:first(D.site.by||me||'المالك'),body:b,is_owner:true,status:'approved',reply_to:creply})).error}
-    else{const r=await sb.rpc('ask',{p_subject:s.id,p_name:me,p_body:b,p_device:dev,p_reply:creply});er=r.error;if(!er)sent.set([...sent.get(),{id:r.data,sub:s.id,name:first(me),body:b,at:Date.now(),wait:D.site.chatOk}])}}catch(e){er=e}
+    else{const r=await sb.rpc('ask',{p_subject:s.id,p_name:me,p_body:b,p_device:dev,p_reply:creply,p_code:acc||null});er=r.error;if(!er)sent.set([...sent.get(),{id:r.data,sub:s.id,name:first(me),body:b,at:Date.now(),wait:D.site.chatOk}])}}catch(e){er=e}
   csend=false;if($('cs'))$('cs').disabled=false;if(er)return cm(ERR[er.message]||'تعذر الإرسال. تأكد من الاتصال وحاول مرة أخرى.',1);
   ctext='';creply=null;if($('ct'))$('ct').value='';showReply();cm(!ed()&&D.site.chatOk?'وصلت رسالتك، وتظهر للجميع بعد الموافقة.':'تم الإرسال.');loadChat();
 }
