@@ -26,7 +26,7 @@ h2{font-size:19px;font-weight:700}a{color:inherit}[hidden]{display:none!importan
 .side nav [aria-current=page]{color:#fff;border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--accent2) 15%,transparent));box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 12%,transparent)}
 svg.i{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
 .hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:28px;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);background:linear-gradient(135deg,rgba(15,23,42,.72),rgba(30,41,59,.42));box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.hero h1{background:linear-gradient(to left,#fff,color-mix(in srgb,var(--accent) 35%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--mute)}
+.hero h1{color:#f4fbff}.hero p{color:var(--mute)}
 .stat{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute);padding:7px 18px;border-radius:99px;background:rgba(11,18,34,.78);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-variant-numeric:tabular-nums}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 10px #22c55e;margin-inline-end:7px}.dot.off{background:#f87171;box-shadow:none}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -79,7 +79,7 @@ dialog{width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflo
 .lgr{display:flex;flex-wrap:wrap;gap:18px;align-items:center}.lgr>div{flex:1 1 240px}.lgr .ava{width:96px;height:96px;font-size:42px}
 .topb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 24px;background:rgba(7,12,24,.78);border-bottom:1px solid var(--edge)}.topb .who{border:0;margin:0;padding:0}
 .by{flex:none;display:flex;align-items:center;gap:10px;padding:5px 6px 5px 16px;border-radius:99px;border:1px solid transparent;background:linear-gradient(#0a1224,#0a1224) padding-box,linear-gradient(100deg,var(--accent),var(--accent2)) border-box;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 22%,transparent)}
-.by span{font:800 13px/1 Cairo,Tahoma,sans-serif;letter-spacing:.04em;padding:8px 11px;border-radius:99px;color:#030712;background:linear-gradient(100deg,var(--accent2),var(--accent))}.by b{font:800 17px/1.5 Tajawal,Cairo,Tahoma,sans-serif;white-space:nowrap;background:linear-gradient(to left,#fff,color-mix(in srgb,var(--accent) 55%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+.by span{font:800 13px/1 Cairo,Tahoma,sans-serif;letter-spacing:.04em;padding:8px 11px;border-radius:99px;color:#030712;background:linear-gradient(100deg,var(--accent2),var(--accent))}.by b{font:800 17px/1.5 Tajawal,Cairo,Tahoma,sans-serif;white-space:nowrap;color:#e3f5ff}
 .hi{color:var(--ink)!important;font-weight:700}.hi a{color:var(--accent);font-size:14px;font-weight:600;margin-inline-start:8px}
 .gate{position:relative;z-index:1;min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 .gcard{width:100%;max-width:480px;text-align:center;padding:42px 30px 30px;border-radius:26px;border:1.5px solid transparent;background:linear-gradient(#0a1224,#0b1326) padding-box,linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent2) 45%,#0b1326),var(--accent)) border-box;box-shadow:0 32px 75px -15px #000,0 0 40px color-mix(in srgb,var(--accent) 14%,transparent)}
@@ -110,6 +110,20 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .leaf{flex:none;width:80px;border-radius:13px;overflow:hidden;text-align:center;background:color-mix(in srgb,var(--c) 13%,#0a1224);border:1px solid color-mix(in srgb,var(--c) 45%,transparent)}.leaf i{display:block;font-style:normal;font-size:13px;line-height:1.5;padding:3px 2px;color:#dbe5f3}.leaf i:first-child{background:var(--c);color:#07101f;font-weight:700}.leaf b{display:block;font:800 31px/1.15 Cairo,Tahoma,sans-serif;padding-top:3px}
 .exb{flex:1}.exb h3{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.5}.exb h3 svg.i{color:var(--c)}.exb small{display:block;font-size:14px;color:var(--mute)}.exb .ops{margin-top:10px}.past{opacity:.65}#examp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;margin-top:12px;color:var(--mute);font-weight:600}#examp summary::before{content:"+";margin-inline-end:8px;font-size:20px}#examp details[open] summary::before{content:"−"}
 @media(max-width:600px){.exn{padding:20px 16px}.exc{width:100%}.exc span{flex:1;width:auto}.exc span b{font-size:26px}}
+
+.mb,.scrim,.sh{display:none}
+@media(max-width:880px){
+.mb{display:grid;place-items:center;position:fixed;z-index:40;top:max(20px,env(safe-area-inset-top));right:20px;width:46px;height:46px;padding:0;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:#0c1a30;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.mb svg{width:24px;height:24px}.app:has(.pub) .mb{position:absolute}.app{position:relative}
+.topb{padding-inline-start:70px!important}
+.app .side,.side:not(:has(nav a:not(.wide))){display:block;position:fixed;z-index:60;top:0;bottom:0;right:0;order:0;width:min(300px,84vw);padding:16px 14px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:#081222;border:0;border-inline-end:1px solid var(--edge);box-shadow:-12px 0 40px rgba(0,0,0,.55);transform:translateX(105%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+.app.open .side{transform:none;visibility:visible;transition:transform .22s ease}
+.side nav,.side nav:not(:has(a:not(.wide))){display:flex;flex-direction:column;overflow:visible}.side nav .wide{display:flex}.side nav a{min-height:50px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 6px}.sh b{font-size:19px}.sh button{width:46px;height:46px;padding:0;font-size:26px;line-height:1;border-radius:13px}
+.app.open .scrim{display:block;position:fixed;inset:0;z-index:50;background:rgba(2,6,14,.66)}
+.lock,.lock body{overflow:hidden}}
+@media(max-width:600px){.topb{flex-wrap:wrap}.topb .by{margin-inline-start:auto}}
+@media(max-width:880px) and (prefers-reduced-motion:reduce){.app .side{transition:none!important}}
 </style>
 </head>
 <body>
@@ -197,8 +211,8 @@ const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</stro
 const pubBar=()=>!admin()?'':`<div class="pub"><b id="st"></b><button data-a="mode">${edit?'معاينة كطالب':'رجوع للتعديل'}</button>${edit?'<button id="undo" data-a="undo">تراجع</button><button id="drop" data-a="drop">إلغاء الكل</button>':''}<button id="pub" class="main" data-a="pub">نشر التعديلات</button><button data-a="out">خروج</button><p id="msg" class="msg${bad?' bad':''}" role="status">${esc(note)}</p>${stale?'<p class="msg">توجد مسودة قديمة على هذا الجهاز، ونُشرت بعدها نسخة أحدث.</p><button data-a="useold">استخدام المسودة القديمة</button><button class="del" data-a="noold">حذفها</button>':''}</div>`;
 function shell(page,h,p,body,x={}){
   const s=D.site,g=HG();theme();
-  root.innerHTML=`<div class="app"><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}${newsBar(page)}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
-  <aside class="side">
+  root.innerHTML=`<div class="app"><button class="mb" data-menu aria-label="فتح القائمة" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18h44M10 32h44M10 46h44"/></svg></button><div class="scrim" data-menu></div><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}${newsBar(page)}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
+  <aside class="side" id="side"><div class="sh"><b>القائمة</b><button data-menu aria-label="إغلاق القائمة">×</button></div>
   <nav aria-label="القائمة"><a class="wide" href="#home"${page==='home'?' aria-current="page"':''}>${svg(HOME)}${esc(s.home)}</a>${admin()?`<a href="#admin"${page==='admin'?' aria-current="page"':''}>${svg(SET)}إعدادات الموقع</a>`:''}${(g?.subjects||[]).map(z=>`<a class="wide" href="#subject-${esc(z.id)}"${page===z.id?' aria-current="page"':''}>${svg(icon(z))}${esc(z.name)}</a>`).join('')}</nav></aside></div>`;
   bar();
 }
@@ -487,6 +501,12 @@ function route(){
     if(hit){page=id;subject(...hit,sec==='chat'&&chatOn()?CH:secOf(hit[1],sec))}else home()}
   const moved=page!==last;last=page;return moved;
 }
+// قائمة الجوال
+function menu(on){const a=root.querySelector('.app');if(!a)return;a.classList.toggle('open',on);const b=a.querySelector('.mb');b.setAttribute('aria-expanded',on);document.documentElement.classList.toggle('lock',on);setTimeout(()=>(on?a.querySelector('.sh button'):b).focus({preventScroll:true}),60)}
+const menuOn=()=>!!root.querySelector('.app.open');
+document.addEventListener('click',e=>{if(e.target.closest('[data-menu]'))menu(!menuOn());else if(menuOn()&&e.target.closest('.side a'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOn())menu(false)});
+matchMedia('(min-width:881px)').addEventListener('change',e=>{if(e.matches&&menuOn())menu(false)});
 addEventListener('hashchange',()=>{const y=scrollY;scrollTo(0,route()?0:y)});
 try{if(sessionStorage.getItem('pub')){sessionStorage.removeItem('pub');note='تم النشر، والتعديلات ظاهرة الآن في الموقع.'}}catch{}
 route();
