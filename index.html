@@ -145,7 +145,17 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 @media(max-width:600px){.g1{display:none}.few li:nth-child(n+4){display:none}#more{display:block;width:100%;margin-top:12px;min-height:44px}.stats .card{padding:10px;min-width:0}.stats{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}.stats b{display:block;font-size:15px;line-height:1.5}.stats small{font-size:13px}.help{display:flex;flex-direction:row;align-items:center;gap:12px}.help>div{flex:1}.help h2{font-size:17px}.help .btn{flex:none}}
 .go{position:relative;border-color:color-mix(in srgb,var(--c) 60%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,#0a1224),color-mix(in srgb,var(--c) 8%,#0a1224) 80%);padding-inline-end:92px}.go .tile{position:absolute;inset-inline-end:20px;top:20px}.go h2{font-size:24px}.go>p{margin:4px 0 16px;color:#dbe5f3}.go>p b{color:#fff}.go>.main{min-height:54px;font-size:18px;padding-inline:28px}.go ol{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;counter-reset:a;color:#dbe5f3}.go li{counter-increment:a;display:flex;gap:10px;align-items:baseline}.go li::before{content:counter(a);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;align-self:flex-start;background:color-mix(in srgb,var(--c) 30%,transparent);color:#fff;font-weight:700;font-size:14px}.gop{display:grid;gap:6px;margin-bottom:14px}.gop small{color:#dbe5f3}.gon{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;border-radius:15px;background:rgba(3,7,18,.5)}.gon div{flex:1;min-width:0}.gon small{display:block;color:var(--mute)}
 @media(max-width:600px){.go{padding-inline-end:16px}.go>h2,.go>p{padding-inline-end:64px}.go>.main{width:100%}}
-.inq .hero,.inq .secs,.inq main>.pg,.inq .news,.inq .crumb .exp{display:none}
+.chl{display:grid;gap:12px}.chl>h2{font-size:20px;margin:4px 2px 0}.chg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.card.chp{display:flex;flex-direction:row;align-items:center;gap:14px;padding:16px;flex-wrap:nowrap}.card.chp:has(.ops){flex-wrap:wrap}.chp .ops{flex:1 0 100%}.chp .ct{min-width:0}.chp .ct b{display:block;font-size:18px;line-height:1.55}.chp .ct small{display:block;font-size:14px;line-height:1.6}.chp .exbar{display:block;margin-top:8px}.chp>svg.i{color:var(--mute);width:18px;height:18px;flex:none}
+.num{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font:800 23px/1 Tajawal,Cairo,sans-serif;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,transparent)}.num svg.i{width:25px;height:25px}.num.big{width:64px;height:64px;border-radius:18px;font-size:32px}.num.big svg.i{width:34px;height:34px}.num.gd{color:#fcd34d;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.45)}
+.card.fin{border:1.5px solid rgba(251,191,36,.6);background:linear-gradient(135deg,rgba(251,191,36,.17),rgba(15,23,42,.62) 70%);padding:20px 16px}.card.fin:hover{border-color:#fcd34d;background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(15,23,42,.62) 70%)}.fin .ct b{font-size:20px}.fin .ct small{color:#e2d3a0}.card.fin>svg.i{color:#fcd34d}
+.kt{display:flex;align-items:center;gap:10px;font-size:19px}.kt svg.i{color:var(--accent);width:22px;height:22px;flex:none}.kn{color:var(--mute);font-weight:700}
+.qch{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 17%,#0a1224),#0a1224 80%);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}.gop{display:grid;gap:6px}.gop small{color:var(--mute);font-size:14px}
+.qz .qll{display:grid;gap:10px;padding:4px 10px 12px}.qlb{padding:0 14px 14px}.qlb button{width:100%;min-height:46px}
+.nxt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);min-height:64px}.nxt small{display:block;color:var(--mute);font-size:14px}.nxt b{display:block;font-size:17px;line-height:1.5}.nxt svg.i{color:var(--accent);width:20px;height:20px;flex:none}
+small.fm:empty{display:none}.qz details:not([open])>summary>span::after{transform:translateY(-3px) rotate(45deg)!important}
+@media(max-width:600px){main:has(.chl) .hero{flex-wrap:nowrap;justify-content:flex-start;gap:14px}main:has(.chl) .hero .stat{display:none}main:has(.chl) .hero .ht{flex:1 1 0}main .hero:has(.ops):has(.tile,.num){flex-wrap:wrap}.hero:has(.tile,.num) .ops{flex:1 0 100%}.crumb .exp{margin-bottom:9px}.chp .ct b{font-size:17px}.card.chp{padding:14px 12px;gap:12px}.fin .ct b{font-size:19px}.num.big{width:54px;height:54px;font-size:27px}.hero:has(.num.big):not(:has(.ops)){flex-wrap:nowrap;justify-content:flex-start;gap:14px}.hero:has(.num.big) .stat{display:none}.hero:has(.num.big) .ht{flex:1 1 0;min-width:0}}
+.inq .xq,.inq .hero,.inq .secs,.inq main>.pg,.inq .news,.inq .crumb .exp{display:none}
 .inq .mb{position:absolute}
 .crumb button{background:none;border:0;padding:0 4px;min-height:36px;color:var(--accent)}.crumb button:hover:not(:disabled){background:none;color:#fff}
 .qz{display:grid;gap:16px;scroll-margin-top:12px}.qz h2{font-size:22px}.qz .lead{color:var(--mute)}.qz .none{margin:0}.qz hr{border:0;border-top:1px solid var(--line);margin:6px 0;width:100%}
@@ -261,7 +271,7 @@ const files=(s,id)=>s.files.filter(f=>href(f)&&secOf(s,f.sec)&&(!id||f.sec===id)
 // أزرار التعديل على كل عنصر: k نوعه وid رقمه
 const ops=(k,id,n,i,len)=>ed()?`<span class="ops">${len>1?`<button data-a="up" data-k="${k}" data-id="${esc(id)}" ${i?'':'disabled'} aria-label="تقديم ${esc(n)}">↑</button><button data-a="down" data-k="${k}" data-id="${esc(id)}" ${i<len-1?'':'disabled'} aria-label="تأخير ${esc(n)}">↓</button>`:''}<button data-a="edit" data-k="${k}" data-id="${esc(id)}" aria-label="تعديل ${esc(n)}">تعديل</button><button class="del" data-a="del" data-k="${k}" data-id="${esc(id)}" aria-label="حذف ${esc(n)}">حذف</button></span>`:'';
 const addBtn=(k,t)=>ed()?`<button class="main" data-a="add" data-k="${k}">${t}</button>`:'';
-const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</strong><small>${esc([extra,f.term,size(f.size)].filter(Boolean).join('، '))}</small>${f.desc?`<p class="fd">${esc(f.desc)}</p>`:''}</div>${fxs(f)}<a class="btn" href="${esc(href(f))}" target="_blank" rel="noopener" aria-label="فتح ${esc(f.title)}">فتح</a>${o}</li>`;
+const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</strong><small class="fm">${esc([extra,cur.c&&(cur.c.n||cur.c.fin)?'':f.term,size(f.size)].filter(Boolean).join('، '))}</small>${f.desc?`<p class="fd">${esc(f.desc)}</p>`:''}</div>${fxs(f)}<a class="btn" href="${esc(href(f))}" target="_blank" rel="noopener" aria-label="فتح ${esc(f.title)}">فتح</a>${o}</li>`;
 const pubBar=()=>!admin()?'':`<div class="pub"><b id="st"></b><button data-a="mode">${edit?'معاينة كطالب':'رجوع للتعديل'}</button>${edit?'<button id="undo" data-a="undo">تراجع</button><button id="drop" data-a="drop">إلغاء الكل</button>':''}<button id="pub" class="main" data-a="pub">نشر التعديلات</button><button data-a="out">خروج</button><p id="msg" class="msg${bad?' bad':''}" role="status">${esc(note)}</p>${stale?'<p class="msg">توجد مسودة قديمة على هذا الجهاز، ونُشرت بعدها نسخة أحدث.</p><button data-a="useold">استخدام المسودة القديمة</button><button class="del" data-a="noold">حذفها</button>':''}</div>`;
 function shell(page,h,p,body,x={}){
   const s=D.site,g=HG();theme();
@@ -332,7 +342,7 @@ function startCard(g){
   ${n?`<div class="gop"><div class="exbar"><span style="width:${n/all.length*100}%"></span></div><small>ذاكرت ${n} من ${all.length}</small></div>`:''}
   ${n&&nx?`<div class="gon"><div><small>الملف اللي بعده</small><b>${esc(nx.title)}</b></div><a class="btn" href="${esc(href(nx))}" target="_blank" rel="noopener">فتح</a></div>`:''}
   <a class="btn main" href="#subject-${esc(z.id)}">${n?(nx?'كل ملفات ':'راجع ')+esc(z.name):'ذاكر '+esc(z.name)}</a>
-  ${n?'':'<ol><li>اختر القسم، مثل أوراق العمل.</li><li>اضغط «فتح». إذا طلب منك دخول، ادخل بحسابك في كلاسيرا.</li><li>إذا خلصت الملف، اضغط «ذاكرته؟».</li></ol>'}</section>`}
+  ${n?'':'<ol><li>'+(isCh(z)?'اختر '+(QUIZ[z.id]?.u||'القسم')+'، وابدأ بملفاته وأسئلته.':'اختر القسم، مثل أوراق العمل.')+'</li><li>اضغط «فتح». إذا طلب منك دخول، ادخل بحسابك في كلاسيرا.</li><li>إذا خلصت الملف، اضغط «ذاكرته؟».</li></ol>'}</section>`}
 function home(){
   const g=HG(),s=D.site,subs=g?.subjects||[];document.title=D.name;
   const all=subs.flatMap(z=>files(z).map(f=>({f,s:z}))).sort((x,y)=>(y.f.at||0)-(x.f.at||0));
@@ -354,15 +364,50 @@ function home(){
   $('q').oninput=e=>{q=e.target.value;list()};list();
   if(chatOn()&&ed()){$('subp').insertAdjacentHTML('beforebegin','<section class="panel" id="inbox" hidden><div class="ptitle"><h2>رسائل تحتاج مراجعتك</h2></div><div id="cl"></div></section>');inbox()}
 }
-// صفحة المادة: أقسامها بطاقات في الأعلى، وملفات القسم المختار تحتها
-let cur={g:null,s:null,c:null};
+// المادة المقسمة على أبواب: القسم اللي له رقم باب، و fin هو المراجعة النهائية. الملفات داخل كل باب مرتبة حسب نوعها kind
+const isCh=s=>s.secs.some(x=>x.n),ARR='<path d="M40 14L22 32l18 18"/>';
+const KIND=[['notes','الملازم والملخصات','book'],['sheets','أوراق العمل','pen'],['video','شروحات الفيديو','video'],['past','اختبارات سابقة','check'],['bank','بنوك أسئلة وتجميعات','ask']],kindOf=f=>KIND.some(k=>k[0]===f.kind)?f.kind:'notes';
+const kic=k=>svg(ICONS.find(i=>i[0]===k)[3]),fword=n=>n===1?'ملف واحد':n===2?'ملفين':n<11?n+' ملفات':n+' ملف',lword=n=>n<3?'درسين':n<11?n+' دروس':n+' درس';
+const secT=c=>{const i=c.name.indexOf(': ');return i<0?['',c.name]:[c.name.slice(0,i),c.name.slice(i+2)]};
+const exPill=(g,s)=>g.exams.filter(e=>e.sub===s.id&&exLeft(e)>=0).slice(0,1).map(e=>`<span class="pill exp">الاختبار النهائي: ${esc(exFmt(e,{weekday:'long',day:'numeric',month:'long'}))}، ${exWord(exLeft(e))}</span>`).join('');
+const chBadge=(c,b='num')=>c.n?`<span class="${b}">${c.n}</span>`:c.fin?`<span class="${b} gd">${kic('star')}</span>`:`<span class="${b}">${svg(icon(c))}</span>`;
+function chapters(g,s){
+  cur={g,s,c:null};document.title=s.name+' | '+D.name;const Q=QUIZ[s.id];
+  if(Q&&!Q.q&&!Q.err&&Object.keys(marks.done).some(k=>k.startsWith('q-'+s.id+'-')))qload(s.id);
+  const card=c=>{const i=s.secs.indexOf(c),sc=qscope(c),a=Q?.q&&sc?qpool(s.id,sc):[],d=a.filter(q=>qres(q,s.id)!==undefined).length,n=files(s,c.id).length;
+    const t=[c.fin&&Q?'بنك أسئلة الاختبار النهائي':'',c.n&&Q?.les?lword(Q.les[c.n-1]):'',c.n&&Q?qword(Q.cn[c.n-1]):'',n?fword(n):''].filter(Boolean).join('، ')||'لا توجد ملفات بعد';
+    return `<div class="card chp${c.fin?' fin':''}">${chBadge(c)}<span class="ct"><a class="cover" href="#subject-${esc(s.id)}-${esc(c.id)}"><b>${secT(c).filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(': ')}</b></a><small>${esc(t)}</small>${d?`<span class="exbar" role="img" aria-label="حليت ${d} من ${a.length}"><span style="width:${d/a.length*100}%"></span></span>`:''}</span>${svg(ARR)}${ops('c',c.id,c.name,i,s.secs.length)}</div>`};
+  const A=s.secs.filter(c=>c.n),B=s.secs.filter(c=>!c.n&&!c.fin),F=s.secs.filter(c=>c.fin);
+  shell(s.id,s.name,s.desc||g.name,`<nav class="crumb" aria-label="المسار"><a href="#grade-${esc(g.id)}">كل المواد</a><span aria-hidden="true">/</span><span>${esc(s.name)}</span>${exPill(g,s)}</nav>
+  ${ndone(s)?prog(s):''}<section class="chl"><h2>${Q?.us||'الأقسام'}</h2><div class="chg">${A.map(card).join('')}${B.map(card).join('')}</div></section>
+  ${F.length?`<section class="chl"><h2>قبل الاختبار</h2>${F.map(card).join('')}</section>`:''}
+  ${chatOn()?`<div class="card chp"><span class="num">${svg(icon(CH))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-chat"><b>${esc(CH.name)}</b></a><small>اسأل، ورد على زملائك</small></span>${svg(ARR)}</div>`:''}${ed()?'<button class="card plus" data-a="add" data-k="c">إضافة قسم</button>':''}`,{tile:tile(s),ops:ops('s',s.id,s.name,g.subjects.indexOf(s),g.subjects.length)});
+  root.querySelector('.app').classList.remove('inq');
+}
+function chapter(g,s,c){
+  cur={g,s,c};document.title=secT(c)[1]+' | '+s.name;if(!D.site.terms.includes(upTerm))upTerm=D.site.terms[0]||'';
+  const fs=files(s,c.id),[a,b]=secT(c),Q=QUIZ[s.id],nx=c.n&&(s.secs.find(x=>x.n===c.n+1)||s.secs.find(x=>x.fin)),rf=(c.refs||[]).map(x=>[s.files.find(f=>f.id===x.f),x.p]).filter(x=>x[0]&&href(x[0]));
+  const grp=KIND.map(([k,t,ic])=>{const l=fs.filter(f=>kindOf(f)===k);return l.length?`<section class="panel xq"><div class="ptitle"><h2 class="kt">${kic(ic)}${t}</h2><span class="kn">${l.length}</span></div><ul class="files">${l.map((f,i)=>fileLi(f,'',ops('f',f.id,f.title,i,l.length))).join('')}</ul></section>`:''}).join('');
+  shell(s.id,b,[a,c.n&&Q?.les?lword(Q.les[c.n-1]):''].filter(Boolean).join('، ')||c.desc||s.name,`<nav class="crumb" aria-label="المسار"><a href="#subject-${esc(s.id)}">${esc(s.name)}</a><span aria-hidden="true">/</span>${qasking(s,c)?`<button data-z="home">${esc(a||c.name)}</button><span aria-hidden="true">/</span><span>${qz.fix?'مراجعة أخطائي':'الأسئلة'}</span>`:`<span>${esc(a||c.name)}</span>`}${exPill(g,s)}</nav>
+  ${qzOf(s,c)?qzPanel(s,c):''}
+  ${ed()?`<section class="panel xq"><div class="drop" id="dz" style="margin:0"><label for="uf">أضف ملفات إلى «${esc(c.name)}»: اسحبها هنا أو اخترها (PDF أو Word أو PowerPoint أو صور، حتى 50 ميجابايت للملف)</label><div class="upr"><select id="uk" aria-label="نوع الملف">${KIND.map(([k,t])=>`<option value="${k}"${k===upKind?' selected':''}>${t}</option>`).join('')}</select><select id="ut" aria-label="الفصل الدراسي">${D.site.terms.map(t=>`<option${t===upTerm?' selected':''}>${esc(t)}</option>`).join('')}</select><input id="uf" type="file" multiple accept="${ACCEPT}"><button data-a="add" data-k="f">إضافة رابط</button></div></div></section>`:''}
+  ${grp}${rf.length?`<section class="panel xq"><div class="ptitle"><h2 class="kt">${kic('book')}${Q?.u||'القسم'} في الملفات الكاملة</h2></div><ul class="files">${rf.map(([f,p])=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</strong><p class="fd">من صفحة ${esc(p)}</p></div><a class="btn" href="${esc(href(f))}" target="_blank" rel="noopener" aria-label="فتح ${esc(f.title)}">فتح</a></li>`).join('')}</ul></section>`:''}
+  ${!fs.length&&!rf.length?'<section class="panel xq"><p class="none">لا توجد ملفات هنا حتى الآن.</p></section>':''}
+  ${nx?`<a class="card nxt xq" href="#subject-${esc(s.id)}-${esc(nx.id)}"><span><small>اللي بعده</small><b>${secT(nx).filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(': ')}</b></span>${svg(ARR)}</a>`:''}`,{tile:chBadge(c,'num big'),ops:ops('c',c.id,c.name,s.secs.indexOf(c),s.secs.length)});
+  root.querySelector('.app').classList.toggle('inq',qasking(s,c));
+  const u=$('uf'),dz=$('dz');if(!u)return;$('ut').onchange=e=>upTerm=e.target.value;$('uk').onchange=e=>upKind=e.target.value;u.onchange=e=>upload([...e.target.files]);
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');upload([...e.dataTransfer.files])};
+}
+// صفحة المادة غير المقسمة على أبواب: أقسامها بطاقات في الأعلى، وملفات القسم المختار تحتها
+let cur={g:null,s:null,c:null},upKind='sheets';
 function subject(g,s,c){
+  if(isCh(s)&&c!==CH)return c?chapter(g,s,c):chapters(g,s);
   c=c||s.secs[0];cur={g,s,c};document.title=s.name+' | '+D.name;
   const fs=c?files(s,c.id):[],terms=D.site.terms.filter(t=>fs.some(f=>f.term===t));if(!terms.includes(term))term='';
   if(!D.site.terms.includes(upTerm))upTerm=D.site.terms[0]||'';
   const a=fs.filter(f=>!term||f.term===term||f.term==='كامل السنة'),si=g.subjects.indexOf(s);
   shell(s.id,s.name,s.desc||g.name,`<nav class="crumb" aria-label="المسار"><a href="#grade-${esc(g.id)}">كل المواد</a><span aria-hidden="true">/</span>${qasking(s,c)?`<button data-z="home">${esc(s.name)}</button><span aria-hidden="true">/</span><span>${esc(qz.fix?'مراجعة أخطائي':c.name)}</span>`:`<span>${esc(s.name)}</span>`}${g.exams.filter(e=>e.sub===s.id&&exLeft(e)>=0).slice(0,1).map(e=>`<span class="pill exp">الاختبار النهائي: ${esc(exFmt(e,{weekday:'long',day:'numeric',month:'long'}))}، ${exWord(exLeft(e))}</span>`).join('')}</nav>
-  ${prog(s)}<div class="secs">${s.secs.map((x,i)=>`<div class="card${x===c?' on':''}"><span class="si">${svg(icon(x))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-${esc(x.id)}"${x===c?' aria-current="true"':''}><b>${esc(x.name)}</b></a><small>${qzOf(s,x)?qword(QUIZ[s.id].n):'عدد الملفات: '+files(s,x.id).length}</small></span>${ops('c',x.id,x.name,i,s.secs.length)}</div>`).join('')}${chatOn()?`<div class="card chatc${c===CH?' on':''}"><span class="si">${svg(icon(CH))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-chat"${c===CH?' aria-current="true"':''}><b>${esc(CH.name)}</b></a><small>اسأل، ورد على زملائك</small></span></div>`:''}${ed()?'<button class="card plus" data-a="add" data-k="c">إضافة قسم</button>':''}</div>
+  ${isCh(s)?`<nav class="crumb"><a href="#subject-${esc(s.id)}">رجوع لأقسام المادة</a></nav>`:`${prog(s)}<div class="secs">${s.secs.map((x,i)=>`<div class="card${x===c?' on':''}"><span class="si">${svg(icon(x))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-${esc(x.id)}"${x===c?' aria-current="true"':''}><b>${esc(x.name)}</b></a><small>${qzOf(s,x)?qword(QUIZ[s.id].n):'عدد الملفات: '+files(s,x.id).length}</small></span>${ops('c',x.id,x.name,i,s.secs.length)}</div>`).join('')}${chatOn()?`<div class="card chatc${c===CH?' on':''}"><span class="si">${svg(icon(CH))}</span><span class="ct"><a class="cover" href="#subject-${esc(s.id)}-chat"${c===CH?' aria-current="true"':''}><b>${esc(CH.name)}</b></a><small>اسأل، ورد على زملائك</small></span></div>`:''}${ed()?'<button class="card plus" data-a="add" data-k="c">إضافة قسم</button>':''}</div>`}
   ${c===CH?chatPanel(s):c?(qzOf(s,c)?qzPanel(s,c):'')+(qzOf(s,c)&&!ed()&&!fs.length?'':`<section class="panel"><div class="ptitle"><h2>${qzOf(s,c)?'ملفات القسم':esc(c.name)}</h2>${terms.length>1?`<div class="tabs">${['',...terms].map(t=>`<button data-term="${esc(t)}" aria-current="${t===term}">${esc(t||'الكل')}</button>`).join('')}</div>`:''}</div>
   ${ed()?`<div class="drop" id="dz"><label for="uf">أضف ملفات إلى «${esc(c.name)}»: اسحبها هنا أو اخترها (PDF أو Word أو PowerPoint أو صور، حتى 50 ميجابايت للملف)</label><div class="upr"><select id="ut" aria-label="الفصل الدراسي">${D.site.terms.map(t=>`<option${t===upTerm?' selected':''}>${esc(t)}</option>`).join('')}</select><input id="uf" type="file" multiple accept="${ACCEPT}"><button data-a="add" data-k="f">إضافة رابط</button></div></div>`:''}
   ${a.length?`<ul class="files">${a.map(f=>fileLi(f,'',term?ops('f',f.id,f.title,0,1):ops('f',f.id,f.title,fs.indexOf(f),fs.length))).join('')}</ul>`:'<p class="none">لا توجد ملفات هنا حتى الآن.</p>'}</section>`):'<p class="none">لا توجد أقسام في هذه المادة.</p>'}`,{tile:tile(s),ops:ops('s',s.id,s.name,si,g.subjects.length)});
@@ -393,15 +438,24 @@ const prog=(s,n=files(s).length,d=ndone(s))=>ed()||!n?'':`<div class="pg"><p><b>
 root.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const {fx:k,id}=b.dataset;marks[k][id]=on(k,id)?-Date.now():Date.now();jset('school-'+k,marks[k]);touch();render();root.querySelector(`[data-fx="${k}"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
 // ---------- بنك أسئلة الاختبار النهائي ----------
 // لكل مادة: القسم اللي تظهر فيه الأسئلة، وعددها، وعدد فصولها، وملفها، ومصدرها. نتيجة كل سؤال تنحفظ مع تقدم الطالب: 1 من أول محاولة، 2 من الثانية، 0 غلط
-const QUIZ={a6:{sec:'exams',n:300,ch:5,url:'quiz-a6.json?1',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة'},a3:{sec:'exams',n:300,ch:4,url:'quiz-a3.json?1',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط'},a2:{sec:'exams',n:300,ch:4,url:'quiz-a2.json?1',src:'الاختبارات وبنوك الأسئلة والمراجعات والواجبات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',un:['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة'],ut:['','النحو','الإملاء','القراءة','الكتابة']},a4:{sec:'exams',n:300,ch:6,url:'quiz-a4.json?1',src:'اختبار الفترة والبوكليت والواجبات وورقة العمل وقوائم الكلمات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',un:['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة','الوحدة الخامسة','الوحدة السادسة'],ut:['','Big Changes','Careers','What Will Be, Will Be','The Art of Advertising','Did You Hurt Yourself?','Take My Advice'],en:1}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'],QL=['أ','ب','ج','د'];
-// اسم الجزء: الفصل الأول، أو الوحدة الأولى: النحو. والزر يكتفي بالاسم القصير
-const qu=()=>QUIZ[qz.id].u||'الفصل',qun=i=>(QUIZ[qz.id].un||QCH)[i],quf=i=>{const c=QUIZ[qz.id];return c.un?c.un[i]+`: <bdi>${esc(c.ut[i])}</bdi>`:'الفصل '+QCH[i]};
-const qzOf=(s,c)=>c&&QUIZ[s.id]?.sec===c.id?QUIZ[s.id]:null;
-let qz={id:'',ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false},qsc=null;
-const qall=()=>QUIZ[qz.id]?.q||[],qkey=q=>'q-'+qz.id+'-'+q.i,qres=q=>{const v=marks.done[qkey(q)];return v>0?v%10:undefined};
+const QUIZ={
+a3:{n:300,ch:4,url:'quiz-a3.json?2',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط',u:'الباب',us:'الأبواب',ut:['','التبرير والبرهان','التوازي والتعامد','تطابق المثلثات','العلاقات في المثلث'],les:[8,6,7,6],cn:[122,81,90,89],lw:'الدرس',ls:[["التبرير الاستقرائي والتخمين","المنطق","العبارات الشرطية","التبرير الاستنتاجي","المسلمات والبراهين الحرة","البرهان الجبري","إثبات علاقات بين القطع المستقيمة","إثبات علاقات بين الزوايا"],["المستقيمان والقاطع","الزوايا والمستقيمات المتوازية","إثبات توازي مستقيمين","ميل المستقيم","صيغ معادلة المستقيم","الأعمدة والمسافة"],["تصنيف المثلثات","زوايا المثلثات","المثلثات المتطابقة","إثبات التطابق: SSS و SAS","إثبات التطابق: ASA و AAS","المثلثات المتطابقة الضلعين والمتطابقة الأضلاع","المثلثات والبرهان الإحداثي"],["المنصفات في المثلث","القطع المتوسطة والارتفاعات","المتباينات في المثلث","البرهان غير المباشر","متباينة المثلث","المتباينات في مثلثين"]]},
+a6:{n:300,ch:5,url:'quiz-a6.json?2',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة',u:'الفصل',us:'الفصول',ut:['','مقدمة في الكيمياء','المادة: الخواص والتغيرات','تركيب الذرة','التفاعلات الكيميائية','المول وقياس المادة'],les:[4,4,4,3,3],lw:'الدرس',cn:[99,100,100,101,78],ls:[["قصة مادتين","الكيمياء والمادة","الطرائق العلمية","البحث العلمي"],["خواص المادة","تغيرات المادة","المخاليط","العناصر والمركبات"],["الأفكار القديمة للمادة","تعريف الذرة","كيف تختلف الذرات","الأنوية غير المستقرة"],["التوزيع الإلكتروني","التفاعلات والمعادلات","تصنيف التفاعلات","التفاعلات في المحاليل المائية"],["المول وعدد أفوجادرو","الكتلة والمول","مولات المركبات والتسمية"]]},
+a2:{n:300,ch:4,url:'quiz-a2.json?2',src:'الاختبارات وبنوك الأسئلة والمراجعات والواجبات',u:'الوحدة',us:'الوحدات',ut:['','النحو','الإملاء','القراءة','الكتابة'],les:[8,6,5,3],lw:'الدرس',cn:[108,89,101,70],ls:[["النشاطات التمهيدية","الجملة الاسمية","نواسخ الابتداء","رفع الفعل المضارع","نصب الفعل المضارع","جزم الفعل المضارع","الفاعل","نائب الفاعل"],["النقطة والفاصلة والفاصلة المنقوطة","النقطتان والاستفهام والتأثر","الشرطة والقوسان والتنصيص والحذف","العناوين والإبراز","التعداد والكتابة في فقرات","الجداول والأهداف والتلخيص"],["ما قبل القراءة","القراءة التمهيدية السريعة","القراءة المتعمقة","ما بعد القراءة","استراتيجيات التركيز والفهم"],["مدخل إلى مهارات الكتابة","خطوات بناء الموضوع","العنوان والمقدمة والعرض والخاتمة"]]},
+a4:{n:300,ch:6,url:'quiz-a4.json?2',src:'اختبار الفترة والبوكليت والواجبات وورقة العمل وقوائم الكلمات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',us:'الوحدات',ut:['','Big Changes','Careers','What Will Be, Will Be','The Art of Advertising','Did You Hurt Yourself?','Take My Advice'],en:1,lw:'الجزء',cn:[82,51,46,51,34,36],ls:[["كلمات الوحدة في جمل","معاني الكلمات","التعابير والحروف الناقصة","المضارع البسيط والمستمر","الماضي والمضارع التام","قطعة القراءة"],["الصفات الشخصية ومهارات العمل","الوظائف","المضارع التام البسيط والمستمر","حروف الجر والضمائر الموصولة","قطعة القراءة"],["كلمات الوحدة","المستقبل: will و be going to","المستقبل المستمر والأسئلة الذيلية"],["كلمات الوحدة","المبني للمجهول","المقارنة والتفضيل","الحواس والملكية وقواعد الوحدة"],["كلمات الحوادث والإصابات","الضمائر الانعكاسية و because و so"],["كلمات الصحة والنصائح","النصيحة: should و had better","الأفعال المركبة والكميات"]]}},QL=['أ','ب','ج','د'];
+// اسم الجزء: الباب الأول، أو الوحدة الأولى: النحو. والزر يكتفي بالاسم القصير
+const QCM=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'],QCF=['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة'];
+const qnm=(id,i)=>{const u=QUIZ[id].u;return u+' '+(u==='الوحدة'?QCF:QCM)[i]};
+const qu=()=>QUIZ[qz.id].u,qun=i=>i?qnm(qz.id,i):'',qls=()=>QUIZ[qz.id].ls[qz.s-1];
+const quf=i=>qz.s==='f'?`${qun(i)}: <bdi>${esc(QUIZ[qz.id].ut[i])}</bdi>`:`<bdi>${esc(qls()[i-1])}</bdi>`;
+// نطاق الأسئلة: رقم الباب، أو f للاختبار النهائي. الأسئلة المشتركة تنحسب مرة واحدة لأن رقم السؤال نفسه
+const qscope=c=>!c?null:c.n||(c.fin||c.id==='exams'?'f':null);
+const qzOf=(s,c)=>QUIZ[s.id]&&qscope(c)?QUIZ[s.id]:null;
+let qz={id:'',s:'f',ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false},qsc=null;
+const qpool=(id,s)=>(QUIZ[id]?.q||[]).filter(q=>s==='f'?q.x!==2:q.c===s&&q.x!==1),qall=()=>qpool(qz.id,qz.s),qg=q=>qz.s==='f'?q.c:q.l,qgn=()=>qz.s==='f'?QUIZ[qz.id].ch:qls().length,qkey=(q,id=qz.id)=>'q-'+id+'-'+q.i,qres=(q,id)=>{const v=marks.done[qkey(q,id)];return v>0?v%10:undefined};
 const qmark=(q,r)=>{const t=Date.now();marks.done[qkey(q)]=r===null?-t:t-t%10+r};
 const qsave=()=>{jset('school-done',marks.done);touch()};
-const qin=c=>qall().filter(q=>!c||q.c===c),qleft=c=>qin(c).filter(q=>qres(q)===undefined),qbad=()=>qall().filter(q=>qres(q)===0);
+const qin=c=>qall().filter(q=>!c||qg(q)===c),qleft=c=>qin(c).filter(q=>qres(q)===undefined),qbad=()=>qall().filter(q=>qres(q)===0);
 const qword=n=>n===1?'سؤال واحد':n===2?'سؤالين':n%100>2&&n%100<11?n+' أسئلة':n+' سؤال';
 // المعادلات والأرقام داخل الكلام العربي تنقرأ من اليسار
 const qx=t=>String(t).split(/([^\u0600-\u0669\u066B-\u06FF«»]*[A-Za-z0-9₀-₉][^\u0600-\u0669\u066B-\u06FF«»]*)/).map((p,i)=>{
@@ -412,31 +466,42 @@ const qx=t=>String(t).split(/([^\u0600-\u0669\u066B-\u06FF«»]*[A-Za-z0-9₀-�
 // في مادة الإنجليزي: الكلام اللي كله إنجليزي ينكتب من اليسار، والحروف a b c d
 const qe=t=>QUIZ[qz.id].en&&!/[\u0621-\u064A]/.test(t)?`<span class="en" dir="ltr" lang="en">${esc(t).replace(/ B: /g,'\nB: ')}</span>`:qx(t);
 async function qload(id){const c=QUIZ[id];if(c.q||c.busy)return;c.busy=true;c.err=false;
-  try{const r=await fetch(c.url);if(!r.ok)throw 0;c.q=(await r.json()).map(([i,c,n,q,o,a,h,w,m,f])=>({i,c,n,q,o:o||['صح','خطأ'],tf:!o,a,h,w,m,f}))}catch{c.err=true}
-  c.busy=false;qdraw()}
-const qasking=(s,c)=>!!(qzOf(s,c)?.q&&qz.id===s.id&&qz.list);
+  try{const r=await fetch(c.url);if(!r.ok)throw 0;c.q=(await r.json()).map(([i,c,n,q,o,a,h,w,m,f,l,x])=>({i,c,n,q,o:o||['صح','خطأ'],tf:!o,a,h,w,m,f,l,x}))}catch{c.err=true}
+  c.busy=false;if(!cur.c&&cur.s?.id===id)render();else qdraw()}
+const qasking=(s,c)=>!!(qzOf(s,c)?.q&&qz.id===s.id&&qz.s===qscope(c)&&qz.list);
 function qzPanel(s,c){
-  const f=qzOf(s,c);qsc=[s,c];if(qz.id!==s.id)qz={id:s.id,ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false};
-  if(!f.q){if(!f.err)qload(s.id);return `<section class="panel qz" id="qz"><h2>${esc(c.name)}</h2>${f.err?'<p class="none">تعذر تحميل الأسئلة. تأكد من النت وجرّب مرة ثانية.</p><button class="main big" data-z="load">جرّب مرة ثانية</button>':'<p class="none">جارٍ تحميل الأسئلة…</p>'}</section>`}
-  return qz.list?qzAsk():qzHome(c);
+  const f=qzOf(s,c);qsc=[s,c];if(qz.id!==s.id||qz.s!==qscope(c))qz={id:s.id,s:qscope(c),ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false};
+  if(!f.q){if(!f.err)qload(s.id);return `<section class="panel qz" id="qz"><h2>${esc(qzt(c))}</h2>${f.err?'<p class="none">تعذر تحميل الأسئلة. تأكد من النت وجرّب مرة ثانية.</p><button class="main big" data-z="load">جرّب مرة ثانية</button>':'<p class="none">جارٍ تحميل الأسئلة…</p>'}</section>`}
+  return qz.list?qzAsk():c.n?qzCh(c):qzHome(c);
+}
+const qzt=c=>c.n?'بنك أسئلة '+qnm(qsc[0].id,c.n):'بنك أسئلة الاختبار النهائي';
+const qcells=a=>`<div class="cells">${a.map((q,k)=>{const r=qres(q);return `<button data-qq="${q.i}"${r===undefined?'':` class="s${r}"`} aria-label="سؤال ${k+1}، ${r===undefined?'ما انحل':r===1?'من أول محاولة':r===2?'من المحاولة الثانية':'غلط'}">${k+1}</button>`}).join('')}</div>`;
+const QLEG='<div class="leg"><span><u class="s1"></u>من أول محاولة</span><span><u class="s2"></u>من الثانية</span><span><u class="s0"></u>غلط</span><span><u></u>ما انحل</span></div>';
+// بنك أسئلة الباب: زر واحد للبداية، وتحته أسئلة كل درس لحاله
+function qzCh(c){
+  const Q=qall(),left=qleft(0).length,b=qbad().length,d=Q.length-left;
+  return `<section class="panel qz qch" id="qz"><div><h2>${esc(qzt(c))}</h2><p class="lead">${qword(Q.length)} ${QUIZ[qz.id].en?'على كلمات وقواعد':'على كل دروس'} ${qu()}، ${/زدنا/.test(QUIZ[qz.id].src)?'أغلبها ':''}من أوراقنا وواجباتنا واختباراتنا. الأكثر تكرارًا يجيك أول.</p></div>
+  ${d?`<div class="gop"><div class="exbar"><span style="width:${d/Q.length*100}%"></span></div><small>حليت ${d} من ${Q.length}</small></div>`:''}
+  <div class="two"><button class="main big" data-z="start">${d&&left?'كمّل، باقي '+qword(left):left?'ابدأ الأسئلة':'حلها من جديد'}</button>${b?`<button class="big" data-z="fix">راجع أخطائي (${b})</button>`:''}</div>
+  <details class="qlh"${qz.op?' open':''}><summary><b>${QUIZ[qz.id].en?'اختر جزء معين':'اختر درس معين'}</b><span>${qgn()}</span></summary><div class="qll">${qls().map((t,k)=>{const a=qin(k+1),x=a.length-qleft(k+1).length;return `<details${qz.ol===k+1?' open':''}><summary><b>${quf(k+1)}</b><span>${x} من ${a.length}</span></summary>${qcells(a)}<div class="qlb"><button data-ql="${k+1}">${x&&x<a.length?'كمّل أسئلة '+QUIZ[qz.id].lw:x?'حل '+QUIZ[qz.id].lw+' من جديد':'ابدأ أسئلة '+QUIZ[qz.id].lw}</button></div></details>`}).join('')}${d?QLEG+`<button data-z="reset">${qz.sure?'متأكد؟ اضغط مرة ثانية وترجع أسئلة '+qu()+' كلها صفر':'ابدأ '+qu()+' من الصفر'}</button>`:''}</div></details></section>`;
 }
 function qzHome(c){
   const Q=qall(),n=qin(qz.ch).length,left=qleft(qz.ch).length,b=qbad().length,cnt=v=>Q.filter(q=>qres(q)===v).length,d=Q.length-qleft(0).length;
-  return `<section class="panel qz" id="qz"><div><h2>${esc(c.name)}</h2><p class="lead">أهم ${qword(Q.length)} للاختبار النهائي، جمعناها من ${QUIZ[qz.id].src}، ورتبناها من الأكثر تكرارًا. اختر ${qu()} وابدأ، وبعد كل سؤال يطلع لك الشرح.</p></div>
+  return `<section class="panel qz" id="qz"><div><h2>${esc(qzt(c))}</h2><p class="lead">أهم ${qword(Q.length)} للاختبار النهائي، جمعناها من ${QUIZ[qz.id].src}، ورتبناها من الأكثر تكرارًا. اختر ${qu()} وابدأ، وبعد كل سؤال يطلع لك الشرح.</p></div>
   <div class="rep"><span class="hot">تكرر 4 مرات</span><p>يعني السؤال نفسه أو فكرته جاء 4 مرات في الملفات والواجبات اللي جمعناها. كل ما زاد الرقم، زادت أهمية السؤال.</p></div>
-  <div class="chs" role="group" aria-label="${qu()}">${QCH.slice(0,QUIZ[qz.id].ch+1).map((t,i)=>`<button data-qc="${i}" aria-pressed="${i===qz.ch}">${qun(i)||'الكل'}<small>${qword(qin(i).length)}</small></button>`).join('')}</div>
+  <div class="chs" role="group" aria-label="${qu()}">${QCM.slice(0,QUIZ[qz.id].ch+1).map((t,i)=>`<button data-qc="${i}" aria-pressed="${i===qz.ch}">${qun(i)||'الكل'}<small>${qword(qin(i).length)}</small></button>`).join('')}</div>
   <div class="two"><button class="main big" data-z="start">${left&&left<n?'كمّل، باقي '+qword(left):left?'ابدأ '+qword(n):'حلها من جديد'}</button>${b?`<button class="big" data-z="fix">راجع أخطائي (${b})</button>`:''}</div>
   <hr><div><h2>خريطة الأسئلة</h2><p class="lead">${d?`حليت ${d} من ${Q.length}. افتح ${qu()} واضغط أي رقم.`:'كل ما تحل سؤال يتلوّن رقمه هنا.'}</p></div>
   ${d?`<div class="tot"><div class="a"><b>${cnt(1)}</b><small>من أول محاولة</small></div><div class="b"><b>${cnt(2)}</b><small>من الثانية</small></div><div class="c"><b>${cnt(0)}</b><small>غلط</small></div></div>`:''}
-  <div class="leg"><span><u class="s1"></u>من أول محاولة</span><span><u class="s2"></u>من الثانية</span><span><u class="s0"></u>غلط</span><span><u></u>ما انحل</span></div>
-  <div class="two">${QCH.slice(1,QUIZ[qz.id].ch+1).map((t,k)=>{const i=k+1,a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>${quf(i)}</b><span>${x} من ${a.length}</span></summary><div class="cells">${a.map((q,k)=>{const r=qres(q);return `<button data-qq="${q.i}"${r===undefined?'':` class="s${r}"`} aria-label="سؤال ${k+1}، ${r===undefined?'ما انحل':r===1?'من أول محاولة':r===2?'من المحاولة الثانية':'غلط'}">${k+1}</button>`}).join('')}</div></details>`}).join('')}</div>
+  ${QLEG}
+  <div class="two">${QCM.slice(1,QUIZ[qz.id].ch+1).map((t,k)=>{const i=k+1,a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>${quf(i)}</b><span>${x} من ${a.length}</span></summary>${qcells(a)}</details>`}).join('')}</div>
   ${d?`<button data-z="reset">${qz.sure?'متأكد؟ اضغط مرة ثانية ويرجع كل شي صفر':'ابدأ من الصفر'}</button>`:''}</section>`;
 }
 const qnow=()=>qall().find(q=>q.i===qz.list[qz.k]);
 // السؤال اللي بعده: يكمّل القائمة، وبعدها ينتقل للفصل التالي اللي باقي فيه أسئلة
 function qnext(){
   if(qz.k+1<qz.list.length)return[qz.list,qz.k+1];if(qz.fix)return null;
-  const c=qnow().c,n=QUIZ[qz.id].ch;for(let d=0;d<n;d++){const l=qleft((c+d)%n+1);if(l.length)return[l.map(q=>q.i),0]}return null;
+  const c=qg(qnow()),n=qgn();for(let d=0;d<n;d++){const l=qleft((c+d)%n+1);if(l.length)return[l.map(q=>q.i),0]}return null;
 }
 function qzAsk(){
   const q=qnow(),{sel,wrong:w,end}=qz,e=end!==null,N=qz.list.length;
@@ -444,7 +509,7 @@ function qzAsk(){
   const tag=i=>e&&i===q.a?'الجواب الصحيح':e&&i===w?'محاولتك الأولى':e&&i===sel?(q.tf?'جوابك':'محاولتك الثانية'):i===w?'غلط':'';
   return `<section class="panel qz" id="qz"><div class="qtop"><b>سؤال ${qz.k+1} من ${N}</b>${e||q.tf?'':`<div class="qa">المحاولات الباقية <u></u><u class="${w===null?'':'x'}"></u></div>`}</div>
   <div class="exbar"><span style="width:${(qz.k+(e?1:0))/N*100}%"></span></div>
-  <div class="qtag"><span>${quf(q.c)}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
+  <div class="qtag"><span>${quf(qg(q))}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
   <p class="qt" id="qt">${q.tf?'<small>صح أو خطأ؟</small>':''}${qe(q.q)}</p>
   ${q.f?.startsWith('P:')?`<div class="psg" dir="ltr" lang="en">${esc(q.f.slice(2))}</div>`:q.f?`<div class="fg">${qfig(q.f,e)}</div>`:''}
   <div class="qo" role="group" aria-labelledby="qt">${q.o.map((o,i)=>`<button data-qo="${i}" class="${cls(i)}" aria-pressed="${i===sel}"${e||i===w?' disabled':''}><i aria-hidden="true">${q.tf?'✓✗'[i]:QUIZ[qz.id].en?'abcd'[i]:QL[i]}</i><span>${qe(o)}</span>${tag(i)?`<em>${tag(i)}</em>`:''}</button>`).join('')}</div>
@@ -456,8 +521,8 @@ function qdraw(full){const p=$('qz');if(full)render();else if(p&&qsc)p.outerHTML
 const qrun=(list,fix=false,k=0)=>{const full=!qz.list;Object.assign(qz,{list,fix,k,sel:null,wrong:null,end:null,sure:false});qdraw(full);scrollTo(0,0)};
 const QGO={
   load(){QUIZ[qz.id].err=false;qdraw()},
-  home(){Object.assign(qz,{list:null,sure:false});qdraw(true);$('qz')?.scrollIntoView({block:'start'})},
-  start(){const l=qleft(qz.ch);qrun((l.length?l:qin(qz.ch)).map(q=>q.i))},
+  home(){Object.assign(qz,{list:null,sure:false});if(qz.s!=='f'&&qz.last)Object.assign(qz,{op:true,ol:qz.last});qdraw(true);$('qz')?.scrollIntoView({block:'start'})},
+  start(){qz.last=0;const l=qleft(qz.ch);qrun((l.length?l:qin(qz.ch)).map(q=>q.i))},
   fix(){qrun(qbad().map(q=>q.i),true)},
   reset(){if(!qz.sure){qz.sure=true;return qdraw()}qz.sure=false;qall().forEach(q=>qres(q)!==undefined&&qmark(q,null));qsave();qdraw();$('qz').scrollIntoView({block:'start'})},
   check(){const q=qnow();if(qz.sel===null)return;
@@ -466,10 +531,11 @@ const QGO={
     qdraw();$('qn').scrollIntoView({block:'nearest'})},
   next(){const n=qnext();n?qrun(n[0],qz.fix,n[1]):QGO.home()}
 };
-root.addEventListener('click',e=>{const b=e.target.closest('[data-z],[data-qc],[data-qq],[data-qo]');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.z)QGO[d.z]();
+root.addEventListener('click',e=>{const b=e.target.closest('[data-z],[data-qc],[data-qq],[data-qo],[data-ql]');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.z){if(d.z==='reset')qz.op=true;QGO[d.z]()}
   else if(d.qc){qz.ch=+d.qc;qz.sure=false;qdraw();root.querySelector(`[data-qc="${d.qc}"]`).focus({preventScroll:true})}
-  else if(d.qq){const q=qall().find(x=>x.i===+d.qq),l=qin(q.c).map(x=>x.i);qrun(l,false,l.indexOf(q.i))}
+  else if(d.qq){const q=qall().find(x=>x.i===+d.qq),l=qin(qg(q)).map(x=>x.i);qz.last=qg(q);qrun(l,false,l.indexOf(q.i))}
+  else if(d.ql){const n=+d.ql,l=qleft(n);qz.last=n;qrun((l.length?l:qin(n)).map(q=>q.i))}
   else if(qz.end===null){qz.sel=+d.qo;qdraw();root.querySelector(`[data-qo="${d.qo}"]`).focus({preventScroll:true})}});
 // ---------- رسومات الأسئلة ----------
 // كل رسمة نص قصير: نقاط وأضلاع وزوايا. «قبل»بعد» يعني نص يتغير بعد الجواب
@@ -634,7 +700,7 @@ function listOf(k){return k==='g'?D.grades:k==='s'?HG().subjects:k==='e'?HG().ex
 function act(a,k,id){
   if(k==='hero')return form('نص الصفحة الرئيسية',[{k:'title',label:'العنوان',value:D.site.title},{k:'sub',label:'الوصف',value:D.site.sub}],v=>{if(!v.title)return 'اكتب العنوان أولًا';change(()=>Object.assign(D.site,v))});
   const l=listOf(k),i=l.findIndex(x=>x.id===id),x=l[i];if(a!=='add'&&!x)return;
-  if(a==='up'||a==='down'){let j=i+(a==='up'?-1:1);if(k==='f')while(l[j]&&l[j].sec!==x.sec)j+=a==='up'?-1:1;if(l[j])change(()=>{[l[i],l[j]]=[l[j],l[i]]});return}
+  if(a==='up'||a==='down'){let j=i+(a==='up'?-1:1);if(k==='f')while(l[j]&&(l[j].sec!==x.sec||isCh(cur.s)&&kindOf(l[j])!==kindOf(x)))j+=a==='up'?-1:1;if(l[j])change(()=>{[l[i],l[j]]=[l[j],l[i]]});return}
   if(a==='del'){
     const n=k==='e'?exName(x):k==='n'?x.text.slice(0,40):x.name||x.title,cnt=k==='g'?x.subjects.reduce((t,s)=>t+s.files.length,0):k==='s'?x.files.length:k==='c'?cur.s.files.filter(f=>f.sec===id).length:0;
     return form('حذف «'+n+'»',[{type:'text0',label:(cnt?'سيُحذف معه من الموقع ملفات عددها '+cnt+'. ':'')+'لن يختفي عند الطلاب إلا بعد النشر، ويمكنك التراجع قبلها.'},...(k==='c'?[{k:'all',type:'check',label:'احذف هذا القسم من كل المواد، مع ملفاته فيها'}]:[])],v=>{
@@ -652,22 +718,22 @@ function act(a,k,id){
     change(()=>x?Object.assign(x,v):l.push({id:uid(),...v}))});
   // ملف أو رابط
   const s=cur.s,c=cur.c,g=cur.g;
-  return form(x?'تعديل الملف':'إضافة رابط',[{k:'title',label:'العنوان',value:x?.title},{k:'desc',label:'الوصف',type:'area',value:x?.desc},{k:'term',label:'الفصل الدراسي',type:'select',opts:[...new Set([...(x?[x.term]:[]),...D.site.terms])].map(t=>[t,t]),value:x?.term??upTerm},...(x?[{k:'place',label:'المكان',type:'select',opts:g.subjects.flatMap(m=>m.secs.map(z=>[m.id+' '+z.id,m.name+' / '+z.name])),value:s.id+' '+x.sec}]:[]),...(x?.asset?[{k:'file',label:'استبدال الملف (اختياري)',type:'file'}]:[{k:'url',label:'الرابط، مثل Google Drive',type:'url',value:x?.url,max:2000}])],async v=>{
+  return form(x?'تعديل الملف':'إضافة رابط',[{k:'title',label:'العنوان',value:x?.title},{k:'desc',label:'الوصف',type:'area',value:x?.desc},{k:'term',label:'الفصل الدراسي',type:'select',opts:[...new Set([...(x?[x.term]:[]),...D.site.terms])].map(t=>[t,t]),value:x?.term??upTerm},...(x?[{k:'place',label:'المكان',type:'select',opts:g.subjects.flatMap(m=>m.secs.map(z=>[m.id+' '+z.id,m.name+' / '+z.name])),value:s.id+' '+x.sec}]:[]),...(isCh(s)?[{k:'kind',label:'نوع الملف',type:'select',opts:KIND.map(([a,b])=>[a,b]),value:x?kindOf(x):upKind}]:[]),...(x?.asset?[{k:'file',label:'استبدال الملف (اختياري)',type:'file'}]:[{k:'url',label:'الرابط، مثل Google Drive',type:'url',value:x?.url,max:2000}])],async v=>{
     if(!v.title)return 'اكتب العنوان أولًا';if('url' in v&&!/^https:\/\/\S+\.\S+/.test(v.url))return 'اكتب رابطًا يبدأ بـ https://';
     let r=null;if(v.file){const er=checkFile(v.file);if(er)return er;$('derr').textContent='جارٍ رفع الملف…';r=await assets.upload(v.file,{type:typeOf(v.file)})}
-    change(()=>{const f=x||{id:uid(),sec:c.id,at:Date.now()};f.title=v.title;f.desc=v.desc;f.term=v.term;if('url' in v)f.url=v.url;if(r){f.asset=r.id;f.size=r.sizeBytes;f.at=Date.now()}
+    change(()=>{const f=x||{id:uid(),sec:c.id,at:Date.now()};f.title=v.title;f.desc=v.desc;f.term=v.term;if(v.kind)f.kind=v.kind;if('url' in v)f.url=v.url;if(r){f.asset=r.id;f.size=r.sizeBytes;f.at=Date.now()}
       if(!x)s.files.push(f);else{const [m,z]=v.place.split(' ');f.sec=z;if(m!==s.id){s.files.splice(s.files.indexOf(f),1);g.subjects.find(y=>y.id===m).files.push(f)}}})});
 }
 const typeOf=f=>TYPES[f.name.split('.').pop().toLowerCase()],checkFile=f=>!typeOf(f)?'النوع غير مدعوم، احفظه PDF أولًا':f.size>50*1048576?'أكبر من 50 ميجابايت، أضفه كرابط':'';
 async function upload(list){
-  if(busy||!list.length)return;const s=cur.s,sid=s.id,c=cur.c.id,t=upTerm,fails=[],ok=[];if($('uf'))$('uf').value='';
+  if(busy||!list.length)return;const s=cur.s,sid=s.id,c=cur.c.id,t=upTerm,kd=isCh(s)?{kind:upKind}:{},fails=[],ok=[];if($('uf'))$('uf').value='';
   for(const f of list){const er=checkFile(f);er?fails.push(f.name+': '+er):ok.push(f)}
   if(!ok.length)return say(fails.join(' | '),1);
   // نافذة قبل الرفع: عنوان ووصف لكل ملف
   form(ok.length>1?'عناوين الملفات وأوصافها':'عنوان الملف ووصفه',ok.flatMap((f,i)=>[...(ok.length>1?[{type:'text0',label:'الملف '+(i+1)+' من '+ok.length+': '+f.name}]:[]),{k:'t'+i,label:'العنوان',value:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ')},{k:'d'+i,label:'الوصف',type:'area',max:500}]),async v=>{
     if(ok.some((f,i)=>!v['t'+i]))return 'اكتب عنوانًا لكل ملف';const got=[];busy=true;bar();
     for(const [i,f] of ok.entries()){const p='جارٍ رفع '+f.name+' ('+(i+1)+' من '+ok.length+')';say(p);if($('derr'))$('derr').textContent=p;
-      try{const r=await assets.upload(f,{type:typeOf(f)});got.push({id:uid(),sec:c,term:t,title:v['t'+i],desc:v['d'+i],asset:r.id,size:r.sizeBytes,at:Date.now()})}
+      try{const r=await assets.upload(f,{type:typeOf(f)});got.push({id:uid(),sec:c,...kd,term:t,title:v['t'+i],desc:v['d'+i],asset:r.id,size:r.sizeBytes,at:Date.now()})}
       catch(e){fails.push(f.name+': '+(e?.code==='quota_or_state'?'مساحة التخزين ممتلئة':e?.message||'تعذر الرفع'))}}
     busy=false;const to=D.grades.flatMap(g=>g.subjects).find(x=>x.id===sid);
     if(got.length&&to)change(()=>to.files.push(...got));else render();
