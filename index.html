@@ -155,6 +155,7 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .nxt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--ink);min-height:64px}.nxt small{display:block;color:var(--mute);font-size:14px}.nxt b{display:block;font-size:17px;line-height:1.5}.nxt svg.i{color:var(--accent);width:20px;height:20px;flex:none}
 small.fm:empty{display:none}.qz details:not([open])>summary>span::after{transform:translateY(-3px) rotate(45deg)!important}
 @media(max-width:600px){main:has(.chl) .hero{flex-wrap:nowrap;justify-content:flex-start;gap:14px}main:has(.chl) .hero .stat{display:none}main:has(.chl) .hero .ht{flex:1 1 0}main .hero:has(.ops):has(.tile,.num){flex-wrap:wrap}.hero:has(.tile,.num) .ops{flex:1 0 100%}.crumb .exp{margin-bottom:9px}.chp .ct b{font-size:17px}.card.chp{padding:14px 12px;gap:12px}.fin .ct b{font-size:19px}.num.big{width:54px;height:54px;font-size:27px}.hero:has(.num.big):not(:has(.ops)){flex-wrap:nowrap;justify-content:flex-start;gap:14px}.hero:has(.num.big) .stat{display:none}.hero:has(.num.big) .ht{flex:1 1 0;min-width:0}}
+.qnv{display:flex;gap:10px}.qz .qnv>button{width:auto;flex:none;font-size:16px;padding-inline:14px;white-space:nowrap}.qz .qnv>button.main{flex:1 1 0;font-size:18px;white-space:normal}.qtag .ql{display:inline-flex;align-items:center;gap:7px;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent)}.ql svg.i{width:16px;height:16px}
 .inq .xq,.inq .hero,.inq .secs,.inq main>.pg,.inq .news,.inq .crumb .exp{display:none}
 .inq .mb{position:absolute}
 .crumb button{background:none;border:0;padding:0 4px;min-height:36px;color:var(--accent)}.crumb button:hover:not(:disabled){background:none;color:#fff}
@@ -497,39 +498,43 @@ function qzHome(c){
   <div class="two">${QCM.slice(1,QUIZ[qz.id].ch+1).map((t,k)=>{const i=k+1,a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>${quf(i)}</b><span>${x} من ${a.length}</span></summary>${qcells(a)}</details>`}).join('')}</div>
   ${d?`<button data-z="reset">${qz.sure?'متأكد؟ اضغط مرة ثانية ويرجع كل شي صفر':'ابدأ من الصفر'}</button>`:''}</section>`;
 }
-const qnow=()=>qall().find(q=>q.i===qz.list[qz.k]);
+const qnow=()=>qall().find(q=>q.i===(qz.view??qz.list[qz.k]));
+// الرجوع لسؤال محلول: الأسئلة المحلولة بترتيب حلها. view رقم السؤال المعروض، و snap إجاباته في هذه الجلسة
+const qhist=()=>{const l=qz.list[qz.k];return qall().filter(q=>qres(q)!==undefined&&(q.i!==l||qz.end!==null)).sort((a,b)=>marks.done[qkey(a)]-marks.done[qkey(b)]).map(q=>q.i)};
+const qback=()=>{const h=qhist(),i=h.indexOf(qz.view??qz.list[qz.k]);return h[(i<0?h.length:i)-1]};
 // السؤال اللي بعده: يكمّل القائمة، وبعدها ينتقل للفصل التالي اللي باقي فيه أسئلة
 function qnext(){
   if(qz.k+1<qz.list.length)return[qz.list,qz.k+1];if(qz.fix)return null;
   const c=qg(qnow()),n=qgn();for(let d=0;d<n;d++){const l=qleft((c+d)%n+1);if(l.length)return[l.map(q=>q.i),0]}return null;
 }
 function qzAsk(){
-  const q=qnow(),{sel,wrong:w,end}=qz,e=end!==null,N=qz.list.length;
+  const q=qnow(),V=qz.view!=null,sn=V?qz.snap?.[q.i]:qz,sel=sn?sn.sel:null,w=sn?sn.wrong:null,end=V?qres(q):qz.end,e=end!==null,N=qz.list.length,L=QUIZ[qz.id];
   const cls=i=>e?(i===q.a?'ok':i===w||i===sel?'no':''):i===w?'no':i===sel?'sel':'';
   const tag=i=>e&&i===q.a?'الجواب الصحيح':e&&i===w?'محاولتك الأولى':e&&i===sel?(q.tf?'جوابك':'محاولتك الثانية'):i===w?'غلط':'';
-  return `<section class="panel qz" id="qz"><div class="qtop"><b>سؤال ${qz.k+1} من ${N}</b>${e||q.tf?'':`<div class="qa">المحاولات الباقية <u></u><u class="${w===null?'':'x'}"></u></div>`}</div>
-  <div class="exbar"><span style="width:${(qz.k+(e?1:0))/N*100}%"></span></div>
-  <div class="qtag"><span>${quf(qg(q))}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
+  return `<section class="panel qz" id="qz"><div class="qtop"><b>${V?'سؤال حليته قبل':`سؤال ${qz.k+1} من ${N}`}</b>${e||q.tf?'':`<div class="qa">المحاولات الباقية <u></u><u class="${w===null?'':'x'}"></u></div>`}</div>
+  <div class="exbar"><span style="width:${(qz.k+(qz.end!==null?1:0))/N*100}%"></span></div>
+  <div class="qtag"><span class="ql">${kic('book')}${L.lw}: <bdi>${esc(L.ls[q.c-1][q.l-1])}</bdi></span>${qz.s==='f'?`<span>${qnm(qz.id,q.c)}</span>`:''}${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
   <p class="qt" id="qt">${q.tf?'<small>صح أو خطأ؟</small>':''}${qe(q.q)}</p>
   ${q.f?.startsWith('P:')?`<div class="psg" dir="ltr" lang="en">${esc(q.f.slice(2))}</div>`:q.f?`<div class="fg">${qfig(q.f,e)}</div>`:''}
   <div class="qo" role="group" aria-labelledby="qt">${q.o.map((o,i)=>`<button data-qo="${i}" class="${cls(i)}" aria-pressed="${i===sel}"${e||i===w?' disabled':''}><i aria-hidden="true">${q.tf?'✓✗'[i]:QUIZ[qz.id].en?'abcd'[i]:QL[i]}</i><span>${qe(o)}</span>${tag(i)?`<em>${tag(i)}</em>`:''}</button>`).join('')}</div>
   <div aria-live="polite" class="two">${e?(end?`<div class="qm g"><b>${q.tf?'صح عليك!':end===1?'صح! من أول محاولة':'صح! من المحاولة الثانية'}</b></div>`:'<div class="qm r"><b>مو صحيح، شوف الشرح</b>حفظناه لك في «راجع أخطائي».</div>')+`<div class="qe"><div>${q.w.includes('¦')?`<b>الحل خطوة خطوة</b><ol>${q.w.split('¦').map(x=>`<li>${qx(x)}</li>`).join('')}</ol>`:`<b>الشرح</b>${qe(q.w)}`}</div>${q.m?`<div class="w"><b>انتبه</b>${qx(q.m)}</div>`:''}</div>`:w!==null?`<div class="qm r"><b>مو صحيح، باقي لك محاولة</b>تلميح: ${qe(q.h)}</div>`:''}</div>
-  <button class="main big" id="qn" data-z="${e?'next':'check'}"${!e&&sel===null?' disabled':''}>${e?(qnext()?'السؤال التالي':'رجوع لبنك الأسئلة'):sel===null?'اختر إجابة':'تحقق من الإجابة'}</button></section>`;
+  <div class="qnv">${qback()===undefined?'':'<button class="big" data-z="prev">السؤال السابق</button>'}<button class="main big" id="qn" data-z="${e?'next':'check'}"${!e&&sel===null?' disabled':''}>${e?(V||qnext()?'السؤال التالي':'رجوع لبنك الأسئلة'):sel===null?'اختر إجابة':'تحقق من الإجابة'}</button></div></section>`;
 }
 // يعيد رسم لوحة الأسئلة فقط. full يعيد رسم الصفحة لأن شكلها يتغير بين القائمة والسؤال
 function qdraw(full){const p=$('qz');if(full)render();else if(p&&qsc)p.outerHTML=qzPanel(...qsc)}
-const qrun=(list,fix=false,k=0)=>{const full=!qz.list;Object.assign(qz,{list,fix,k,sel:null,wrong:null,end:null,sure:false});qdraw(full);scrollTo(0,0)};
+const qrun=(list,fix=false,k=0)=>{const full=!qz.list;Object.assign(qz,{list,fix,k,sel:null,wrong:null,end:null,view:null,sure:false});qdraw(full);scrollTo(0,0)};
 const QGO={
   load(){QUIZ[qz.id].err=false;qdraw()},
-  home(){Object.assign(qz,{list:null,sure:false});if(qz.s!=='f'&&qz.last)Object.assign(qz,{op:true,ol:qz.last});qdraw(true);$('qz')?.scrollIntoView({block:'start'})},
+  home(){Object.assign(qz,{list:null,view:null,sure:false});if(qz.s!=='f'&&qz.last)Object.assign(qz,{op:true,ol:qz.last});qdraw(true);$('qz')?.scrollIntoView({block:'start'})},
   start(){qz.last=0;const l=qleft(qz.ch);qrun((l.length?l:qin(qz.ch)).map(q=>q.i))},
   fix(){qrun(qbad().map(q=>q.i),true)},
   reset(){if(!qz.sure){qz.sure=true;return qdraw()}qz.sure=false;qall().forEach(q=>qres(q)!==undefined&&qmark(q,null));qsave();qdraw();$('qz').scrollIntoView({block:'start'})},
   check(){const q=qnow();if(qz.sel===null)return;
     if(qz.sel===q.a)qz.end=qz.wrong===null&&!qz.fix?1:2;else if(qz.wrong===null&&!q.tf){qz.wrong=qz.sel;qz.sel=null}else qz.end=0;
-    if(qz.end!==null){qmark(q,qz.end);qsave()}
+    if(qz.end!==null){(qz.snap??={})[q.i]={sel:qz.sel,wrong:qz.wrong};qmark(q,qz.end);qsave()}
     qdraw();$('qn').scrollIntoView({block:'nearest'})},
-  next(){const n=qnext();n?qrun(n[0],qz.fix,n[1]):QGO.home()}
+  prev(){const i=qback();if(i===undefined)return;qz.view=i;qdraw();scrollTo(0,0)},
+  next(){if(qz.view!=null){const h=qhist(),i=h[h.indexOf(qz.view)+1];qz.view=i===undefined||i===qz.list[qz.k]?null:i;qdraw();return scrollTo(0,0)}const n=qnext();n?qrun(n[0],qz.fix,n[1]):QGO.home()}
 };
 root.addEventListener('click',e=>{const b=e.target.closest('[data-z],[data-qc],[data-qq],[data-qo],[data-ql]');if(!b||b.disabled)return;const d=b.dataset;
   if(d.z){if(d.z==='reset')qz.op=true;QGO[d.z]()}
