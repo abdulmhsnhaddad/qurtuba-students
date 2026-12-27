@@ -392,7 +392,9 @@ const prog=(s,n=files(s).length,d=ndone(s))=>ed()||!n?'':`<div class="pg"><p><b>
 root.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const {fx:k,id}=b.dataset;marks[k][id]=on(k,id)?-Date.now():Date.now();jset('school-'+k,marks[k]);touch();render();root.querySelector(`[data-fx="${k}"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
 // ---------- بنك أسئلة الاختبار النهائي ----------
 // لكل مادة: القسم اللي تظهر فيه الأسئلة، وعددها، وعدد فصولها، وملفها، ومصدرها. نتيجة كل سؤال تنحفظ مع تقدم الطالب: 1 من أول محاولة، 2 من الثانية، 0 غلط
-const QUIZ={a6:{sec:'exams',n:300,ch:5,url:'quiz-a6.json?1',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة'},a3:{sec:'exams',n:300,ch:4,url:'quiz-a3.json?1',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط'}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس'],QL=['أ','ب','ج','د'];
+const QUIZ={a6:{sec:'exams',n:300,ch:5,url:'quiz-a6.json?1',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة'},a3:{sec:'exams',n:300,ch:4,url:'quiz-a3.json?1',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط'},a2:{sec:'exams',n:300,ch:4,url:'quiz-a2.json?1',src:'الاختبارات وبنوك الأسئلة والمراجعات والواجبات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',un:['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة'],ut:['','النحو','الإملاء','القراءة','الكتابة']}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس'],QL=['أ','ب','ج','د'];
+// اسم الجزء: الفصل الأول، أو الوحدة الأولى: النحو. والزر يكتفي بالاسم القصير
+const qu=()=>QUIZ[qz.id].u||'الفصل',qun=i=>(QUIZ[qz.id].un||QCH)[i],quf=i=>{const c=QUIZ[qz.id];return c.un?c.un[i]+': '+c.ut[i]:'الفصل '+QCH[i]};
 const qzOf=(s,c)=>c&&QUIZ[s.id]?.sec===c.id?QUIZ[s.id]:null;
 let qz={id:'',ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false},qsc=null;
 const qall=()=>QUIZ[qz.id]?.q||[],qkey=q=>'q-'+qz.id+'-'+q.i,qres=q=>{const v=marks.done[qkey(q)];return v>0?v%10:undefined};
@@ -417,14 +419,14 @@ function qzPanel(s,c){
 }
 function qzHome(c){
   const Q=qall(),n=qin(qz.ch).length,left=qleft(qz.ch).length,b=qbad().length,cnt=v=>Q.filter(q=>qres(q)===v).length,d=Q.length-qleft(0).length;
-  return `<section class="panel qz" id="qz"><div><h2>${esc(c.name)}</h2><p class="lead">أهم ${qword(Q.length)} للاختبار النهائي، جمعناها من ${QUIZ[qz.id].src}، ورتبناها من الأكثر تكرارًا. اختر الفصل وابدأ، وبعد كل سؤال يطلع لك الشرح.</p></div>
+  return `<section class="panel qz" id="qz"><div><h2>${esc(c.name)}</h2><p class="lead">أهم ${qword(Q.length)} للاختبار النهائي، جمعناها من ${QUIZ[qz.id].src}، ورتبناها من الأكثر تكرارًا. اختر ${qu()} وابدأ، وبعد كل سؤال يطلع لك الشرح.</p></div>
   <div class="rep"><span class="hot">تكرر 4 مرات</span><p>يعني السؤال نفسه أو فكرته جاء 4 مرات في الملفات والواجبات اللي جمعناها. كل ما زاد الرقم، زادت أهمية السؤال.</p></div>
-  <div class="chs" role="group" aria-label="الفصل">${QCH.slice(0,QUIZ[qz.id].ch+1).map((t,i)=>`<button data-qc="${i}" aria-pressed="${i===qz.ch}">${t||'الكل'}<small>${qword(qin(i).length)}</small></button>`).join('')}</div>
+  <div class="chs" role="group" aria-label="${qu()}">${QCH.slice(0,QUIZ[qz.id].ch+1).map((t,i)=>`<button data-qc="${i}" aria-pressed="${i===qz.ch}">${qun(i)||'الكل'}<small>${qword(qin(i).length)}</small></button>`).join('')}</div>
   <div class="two"><button class="main big" data-z="start">${left&&left<n?'كمّل، باقي '+qword(left):left?'ابدأ '+qword(n):'حلها من جديد'}</button>${b?`<button class="big" data-z="fix">راجع أخطائي (${b})</button>`:''}</div>
-  <hr><div><h2>خريطة الأسئلة</h2><p class="lead">${d?`حليت ${d} من ${Q.length}. افتح الفصل واضغط أي رقم.`:'كل ما تحل سؤال يتلوّن رقمه هنا.'}</p></div>
+  <hr><div><h2>خريطة الأسئلة</h2><p class="lead">${d?`حليت ${d} من ${Q.length}. افتح ${qu()} واضغط أي رقم.`:'كل ما تحل سؤال يتلوّن رقمه هنا.'}</p></div>
   ${d?`<div class="tot"><div class="a"><b>${cnt(1)}</b><small>من أول محاولة</small></div><div class="b"><b>${cnt(2)}</b><small>من الثانية</small></div><div class="c"><b>${cnt(0)}</b><small>غلط</small></div></div>`:''}
   <div class="leg"><span><u class="s1"></u>من أول محاولة</span><span><u class="s2"></u>من الثانية</span><span><u class="s0"></u>غلط</span><span><u></u>ما انحل</span></div>
-  <div class="two">${QCH.slice(1,QUIZ[qz.id].ch+1).map((t,k)=>{const i=k+1,a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>الفصل ${QCH[i]}</b><span>${x} من ${a.length}</span></summary><div class="cells">${a.map((q,k)=>{const r=qres(q);return `<button data-qq="${q.i}"${r===undefined?'':` class="s${r}"`} aria-label="سؤال ${k+1}، ${r===undefined?'ما انحل':r===1?'من أول محاولة':r===2?'من المحاولة الثانية':'غلط'}">${k+1}</button>`}).join('')}</div></details>`}).join('')}</div>
+  <div class="two">${QCH.slice(1,QUIZ[qz.id].ch+1).map((t,k)=>{const i=k+1,a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>${quf(i)}</b><span>${x} من ${a.length}</span></summary><div class="cells">${a.map((q,k)=>{const r=qres(q);return `<button data-qq="${q.i}"${r===undefined?'':` class="s${r}"`} aria-label="سؤال ${k+1}، ${r===undefined?'ما انحل':r===1?'من أول محاولة':r===2?'من المحاولة الثانية':'غلط'}">${k+1}</button>`}).join('')}</div></details>`}).join('')}</div>
   ${d?`<button data-z="reset">${qz.sure?'متأكد؟ اضغط مرة ثانية ويرجع كل شي صفر':'ابدأ من الصفر'}</button>`:''}</section>`;
 }
 const qnow=()=>qall().find(q=>q.i===qz.list[qz.k]);
@@ -439,7 +441,7 @@ function qzAsk(){
   const tag=i=>e&&i===q.a?'الجواب الصحيح':e&&i===w?'محاولتك الأولى':e&&i===sel?(q.tf?'جوابك':'محاولتك الثانية'):i===w?'غلط':'';
   return `<section class="panel qz" id="qz"><div class="qtop"><b>سؤال ${qz.k+1} من ${N}</b>${e||q.tf?'':`<div class="qa">المحاولات الباقية <u></u><u class="${w===null?'':'x'}"></u></div>`}</div>
   <div class="exbar"><span style="width:${(qz.k+(e?1:0))/N*100}%"></span></div>
-  <div class="qtag"><span>الفصل ${QCH[q.c]}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
+  <div class="qtag"><span>${quf(q.c)}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
   <p class="qt" id="qt">${q.tf?'<small>صح أو خطأ؟</small>':''}${qx(q.q)}</p>
   ${q.f?`<div class="fg">${qfig(q.f,e)}</div>`:''}
   <div class="qo" role="group" aria-labelledby="qt">${q.o.map((o,i)=>`<button data-qo="${i}" class="${cls(i)}" aria-pressed="${i===sel}"${e||i===w?' disabled':''}><i aria-hidden="true">${q.tf?'✓✗'[i]:QL[i]}</i><span>${qx(o)}</span>${tag(i)?`<em>${tag(i)}</em>`:''}</button>`).join('')}</div>
