@@ -170,6 +170,13 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;padding:6px 14px 16px}.cells button{padding:0;border:0;color:#cbd5e1;background:rgba(148,163,184,.16)}
 .qz .s1{background:#22c55e;color:#03130a}.qz .s2{background:#38bdf8;color:#030712}.qz .s0{background:#f87171;color:#1a0505}
 @media(max-width:600px){.qz h2{font-size:20px}}
+.qf{display:block;width:100%;margin:0 auto;direction:ltr}.fg{padding:12px;border-radius:15px;background:rgba(7,12,24,.6);border:1px solid var(--line)}
+.qf .pg0{fill:rgba(56,189,248,.07);stroke:#e2e8f0;stroke-width:2.2;stroke-linejoin:round}.qf .ln path{fill:none;stroke:#e2e8f0;stroke-width:2.2;stroke-linecap:round}.qf .ln .mk{stroke:#f472b6;stroke-width:2.2}.qf .ln .ar{stroke:#38bdf8}.qf .ln .un{stroke:#fcd34d}.qf .ln .sv{stroke:#4ade80}.qf .ln [stroke="#fcd34d"]{stroke:#fcd34d;stroke-width:4}.qf .ax{fill:none;stroke:#64748b;stroke-width:1.6}
+.qf text{font:700 15px Cairo,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#e2e8f0;paint-order:stroke;stroke:#090f1d;stroke-width:4px;stroke-linejoin:round;unicode-bidi:plaintext}.qf .gv{fill:#7dd3fc}.qf text.un{fill:#fcd34d}.qf text.sv{fill:#4ade80}.qf .av{fill:#94a3b8;font-size:13px}
+.qtb{overflow-x:auto}.qtb+.qf,.qf+.qtb{margin-top:12px}.qtb table{width:100%;border-collapse:collapse;font-size:16px}.qtb td,.qtb th{border:1px solid var(--line);padding:9px 8px;text-align:center}.qtb th{color:var(--accent)}.qtb mark{display:inline-block;background:#fcd34d;color:#111;border-radius:8px;padding:2px 12px;font-weight:800}.qtb mark.sv{background:#22c55e;color:#03130a}
+.qe ol{margin:4px 0 0;padding-inline-start:24px;display:grid;gap:4px}.ov{display:inline-block;line-height:1;border-top:1.5px solid currentColor;padding-top:1px}
+.mth{white-space:nowrap}
+@media(max-width:360px){.qtb table{font-size:14px}.qtb td,.qtb th{padding:8px 4px}.fg{padding:10px 8px}}
 </style>
 </head>
 <body>
@@ -384,8 +391,8 @@ const ndone=s=>files(s).filter(f=>on('done',f.id)).length;
 const prog=(s,n=files(s).length,d=ndone(s))=>ed()||!n?'':`<div class="pg"><p><b>${d?`ذاكرت ${d} من ${n}`:'علّم على الملفات اللي ذاكرتها'}</b><span>${Math.round(d/n*100)}%</span></p><div class="exbar"><span style="width:${d/n*100}%"></span></div></div>`;
 root.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const {fx:k,id}=b.dataset;marks[k][id]=on(k,id)?-Date.now():Date.now();jset('school-'+k,marks[k]);touch();render();root.querySelector(`[data-fx="${k}"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
 // ---------- بنك أسئلة الاختبار النهائي ----------
-// لكل مادة: القسم اللي تظهر فيه الأسئلة، وعددها، وملفها. نتيجة كل سؤال تنحفظ مع تقدم الطالب: 1 من أول محاولة، 2 من الثانية، 0 غلط
-const QUIZ={a6:{sec:'exams',n:300,url:'quiz-a6.json?1'}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس'],QL=['أ','ب','ج','د'];
+// لكل مادة: القسم اللي تظهر فيه الأسئلة، وعددها، وعدد فصولها، وملفها، ومصدرها. نتيجة كل سؤال تنحفظ مع تقدم الطالب: 1 من أول محاولة، 2 من الثانية، 0 غلط
+const QUIZ={a6:{sec:'exams',n:300,ch:5,url:'quiz-a6.json?1',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة'},a3:{sec:'exams',n:300,ch:4,url:'quiz-a3.json?1',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط'}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس'],QL=['أ','ب','ج','د'];
 const qzOf=(s,c)=>c&&QUIZ[s.id]?.sec===c.id?QUIZ[s.id]:null;
 let qz={id:'',ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false},qsc=null;
 const qall=()=>QUIZ[qz.id]?.q||[],qkey=q=>'q-'+qz.id+'-'+q.i,qres=q=>{const v=marks.done[qkey(q)];return v>0?v%10:undefined};
@@ -398,9 +405,9 @@ const qx=t=>String(t).split(/([^\u0600-\u0669\u066B-\u06FF«»]*[A-Za-z0-9₀-�
   if(!(i%2))return esc(p);let [,a,b,c]=p.match(/^(-?(?:[\s.:;,!?)]|[×÷=+→](?=\s))*)([^]*?)((?:[\s.:;,!?(]|[×÷=+→](?=\s*$))*)$/);
   if(b[0]==='('&&[-1,b.length-1].includes(b.indexOf(')'))){a+='(';b=b.slice(1)}
   if(b.endsWith(')')&&!b.includes('(')){c=')'+c;b=b.slice(0,-1)}
-  return esc(a)+`<bdi dir="ltr">${esc(b)}</bdi>`+esc(c)}).join('');
+  return esc(a)+`<bdi dir="ltr"${b.length<19?' class="mth"':''}>${esc(b).replace(/_([A-Z]{2})_/g,'<span class="ov">$1</span>')}</bdi>`+esc(c)}).join('');
 async function qload(id){const c=QUIZ[id];if(c.q||c.busy)return;c.busy=true;c.err=false;
-  try{const r=await fetch(c.url);if(!r.ok)throw 0;c.q=(await r.json()).map(([i,c,n,q,o,a,h,w,m])=>({i,c,n,q,o:o||['صح','خطأ'],tf:!o,a,h,w,m}))}catch{c.err=true}
+  try{const r=await fetch(c.url);if(!r.ok)throw 0;c.q=(await r.json()).map(([i,c,n,q,o,a,h,w,m,f])=>({i,c,n,q,o:o||['صح','خطأ'],tf:!o,a,h,w,m,f}))}catch{c.err=true}
   c.busy=false;qdraw()}
 const qasking=(s,c)=>!!(qzOf(s,c)?.q&&qz.id===s.id&&qz.list);
 function qzPanel(s,c){
@@ -410,21 +417,21 @@ function qzPanel(s,c){
 }
 function qzHome(c){
   const Q=qall(),n=qin(qz.ch).length,left=qleft(qz.ch).length,b=qbad().length,cnt=v=>Q.filter(q=>qres(q)===v).length,d=Q.length-qleft(0).length;
-  return `<section class="panel qz" id="qz"><div><h2>${esc(c.name)}</h2><p class="lead">أهم ${qword(Q.length)} للاختبار النهائي، جمعناها من الملازم وبنك الأسئلة والواجبات والاختبارات السابقة، ورتبناها من الأكثر تكرارًا. اختر الفصل وابدأ، وبعد كل سؤال يطلع لك الشرح.</p></div>
-  <div class="rep"><span class="hot">تكرر 4 مرات</span><p>يعني السؤال جاء 4 مرات في الملفات والواجبات اللي جمعناها. كل ما زاد الرقم، زادت أهمية السؤال.</p></div>
-  <div class="chs" role="group" aria-label="الفصل">${QCH.map((t,i)=>`<button data-qc="${i}" aria-pressed="${i===qz.ch}">${t||'الكل'}<small>${qword(qin(i).length)}</small></button>`).join('')}</div>
+  return `<section class="panel qz" id="qz"><div><h2>${esc(c.name)}</h2><p class="lead">أهم ${qword(Q.length)} للاختبار النهائي، جمعناها من ${QUIZ[qz.id].src}، ورتبناها من الأكثر تكرارًا. اختر الفصل وابدأ، وبعد كل سؤال يطلع لك الشرح.</p></div>
+  <div class="rep"><span class="hot">تكرر 4 مرات</span><p>يعني السؤال نفسه أو فكرته جاء 4 مرات في الملفات والواجبات اللي جمعناها. كل ما زاد الرقم، زادت أهمية السؤال.</p></div>
+  <div class="chs" role="group" aria-label="الفصل">${QCH.slice(0,QUIZ[qz.id].ch+1).map((t,i)=>`<button data-qc="${i}" aria-pressed="${i===qz.ch}">${t||'الكل'}<small>${qword(qin(i).length)}</small></button>`).join('')}</div>
   <div class="two"><button class="main big" data-z="start">${left&&left<n?'كمّل، باقي '+qword(left):left?'ابدأ '+qword(n):'حلها من جديد'}</button>${b?`<button class="big" data-z="fix">راجع أخطائي (${b})</button>`:''}</div>
   <hr><div><h2>خريطة الأسئلة</h2><p class="lead">${d?`حليت ${d} من ${Q.length}. افتح الفصل واضغط أي رقم.`:'كل ما تحل سؤال يتلوّن رقمه هنا.'}</p></div>
   ${d?`<div class="tot"><div class="a"><b>${cnt(1)}</b><small>من أول محاولة</small></div><div class="b"><b>${cnt(2)}</b><small>من الثانية</small></div><div class="c"><b>${cnt(0)}</b><small>غلط</small></div></div>`:''}
   <div class="leg"><span><u class="s1"></u>من أول محاولة</span><span><u class="s2"></u>من الثانية</span><span><u class="s0"></u>غلط</span><span><u></u>ما انحل</span></div>
-  <div class="two">${[1,2,3,4,5].map(i=>{const a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>الفصل ${QCH[i]}</b><span>${x} من ${a.length}</span></summary><div class="cells">${a.map((q,k)=>{const r=qres(q);return `<button data-qq="${q.i}"${r===undefined?'':` class="s${r}"`} aria-label="سؤال ${k+1}، ${r===undefined?'ما انحل':r===1?'من أول محاولة':r===2?'من المحاولة الثانية':'غلط'}">${k+1}</button>`}).join('')}</div></details>`}).join('')}</div>
+  <div class="two">${QCH.slice(1,QUIZ[qz.id].ch+1).map((t,k)=>{const i=k+1,a=qin(i),x=a.length-qleft(i).length;return `<details${i===qz.ch?' open':''}><summary><b>الفصل ${QCH[i]}</b><span>${x} من ${a.length}</span></summary><div class="cells">${a.map((q,k)=>{const r=qres(q);return `<button data-qq="${q.i}"${r===undefined?'':` class="s${r}"`} aria-label="سؤال ${k+1}، ${r===undefined?'ما انحل':r===1?'من أول محاولة':r===2?'من المحاولة الثانية':'غلط'}">${k+1}</button>`}).join('')}</div></details>`}).join('')}</div>
   ${d?`<button data-z="reset">${qz.sure?'متأكد؟ اضغط مرة ثانية ويرجع كل شي صفر':'ابدأ من الصفر'}</button>`:''}</section>`;
 }
 const qnow=()=>qall().find(q=>q.i===qz.list[qz.k]);
 // السؤال اللي بعده: يكمّل القائمة، وبعدها ينتقل للفصل التالي اللي باقي فيه أسئلة
 function qnext(){
   if(qz.k+1<qz.list.length)return[qz.list,qz.k+1];if(qz.fix)return null;
-  const c=qnow().c;for(let d=0;d<5;d++){const l=qleft((c+d)%5+1);if(l.length)return[l.map(q=>q.i),0]}return null;
+  const c=qnow().c,n=QUIZ[qz.id].ch;for(let d=0;d<n;d++){const l=qleft((c+d)%n+1);if(l.length)return[l.map(q=>q.i),0]}return null;
 }
 function qzAsk(){
   const q=qnow(),{sel,wrong:w,end}=qz,e=end!==null,N=qz.list.length;
@@ -434,8 +441,9 @@ function qzAsk(){
   <div class="exbar"><span style="width:${(qz.k+(e?1:0))/N*100}%"></span></div>
   <div class="qtag"><span>الفصل ${QCH[q.c]}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
   <p class="qt" id="qt">${q.tf?'<small>صح أو خطأ؟</small>':''}${qx(q.q)}</p>
+  ${q.f?`<div class="fg">${qfig(q.f,e)}</div>`:''}
   <div class="qo" role="group" aria-labelledby="qt">${q.o.map((o,i)=>`<button data-qo="${i}" class="${cls(i)}" aria-pressed="${i===sel}"${e||i===w?' disabled':''}><i aria-hidden="true">${q.tf?'✓✗'[i]:QL[i]}</i><span>${qx(o)}</span>${tag(i)?`<em>${tag(i)}</em>`:''}</button>`).join('')}</div>
-  <div aria-live="polite" class="two">${e?(end?`<div class="qm g"><b>${q.tf?'صح عليك!':end===1?'صح! من أول محاولة':'صح! من المحاولة الثانية'}</b></div>`:'<div class="qm r"><b>مو صحيح، شوف الشرح</b>حفظناه لك في «راجع أخطائي».</div>')+`<div class="qe"><div><b>الشرح</b>${qx(q.w)}</div>${q.m?`<div class="w"><b>انتبه</b>${qx(q.m)}</div>`:''}</div>`:w!==null?`<div class="qm r"><b>مو صحيح، باقي لك محاولة</b>تلميح: ${qx(q.h)}</div>`:''}</div>
+  <div aria-live="polite" class="two">${e?(end?`<div class="qm g"><b>${q.tf?'صح عليك!':end===1?'صح! من أول محاولة':'صح! من المحاولة الثانية'}</b></div>`:'<div class="qm r"><b>مو صحيح، شوف الشرح</b>حفظناه لك في «راجع أخطائي».</div>')+`<div class="qe"><div>${q.w.includes('¦')?`<b>الحل خطوة خطوة</b><ol>${q.w.split('¦').map(x=>`<li>${qx(x)}</li>`).join('')}</ol>`:`<b>الشرح</b>${qx(q.w)}`}</div>${q.m?`<div class="w"><b>انتبه</b>${qx(q.m)}</div>`:''}</div>`:w!==null?`<div class="qm r"><b>مو صحيح، باقي لك محاولة</b>تلميح: ${qx(q.h)}</div>`:''}</div>
   <button class="main big" id="qn" data-z="${e?'next':'check'}"${!e&&sel===null?' disabled':''}>${e?(qnext()?'السؤال التالي':'رجوع لبنك الأسئلة'):sel===null?'اختر إجابة':'تحقق من الإجابة'}</button></section>`;
 }
 // يعيد رسم لوحة الأسئلة فقط. full يعيد رسم الصفحة لأن شكلها يتغير بين القائمة والسؤال
@@ -458,6 +466,49 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-z],[data-qc],[
   else if(d.qc){qz.ch=+d.qc;qz.sure=false;qdraw();root.querySelector(`[data-qc="${d.qc}"]`).focus({preventScroll:true})}
   else if(d.qq){const q=qall().find(x=>x.i===+d.qq),l=qin(q.c).map(x=>x.i);qrun(l,false,l.indexOf(q.i))}
   else if(qz.end===null){qz.sel=+d.qo;qdraw();root.querySelector(`[data-qo="${d.qo}"]`).focus({preventScroll:true})}});
+// ---------- رسومات الأسئلة ----------
+// كل رسمة نص قصير: نقاط وأضلاع وزوايا. «قبل»بعد» يعني نص يتغير بعد الجواب
+const QC=['#38bdf8','#fcd34d'];
+function qfig(src,done){return src.split('##').map(p=>p.startsWith('T:')?qtab(p.slice(2),done):qsvg(p,done)).join('')}
+function qtab(t,done){return `<div class="qtb"><table>${t.split('¦').map((r,i)=>`<tr>${r.split('^').map(c=>{const [a,b]=c.split('»'),k=i?'td':'th';return `<${k}>${b===undefined?qx(a):done?`<mark class="sv">${qx(b)}</mark>`:'<mark>؟</mark>'}</${k}>`}).join('')}</tr>`).join('')}</table></div>`}
+function qsvg(src,done){
+  const P={},D={},poly=[],bg=[],o=[],top=[],box=[],C=src.split(';').map(x=>x.trim()).filter(Boolean),f=n=>Math.round(n*10)/10;
+  const add=(x,y)=>box.push([x,y]),sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=v=>Math.hypot(v[0],v[1])||1,uni=v=>{const l=len(v);return[v[0]/l,v[1]/l]};
+  for(const c of C){let m;
+    if(m=c.match(/^\.(\w) (-?[\d.]+) (-?[\d.]+) ?(\S*)$/)){P[m[1]]=[+m[2],+m[3]];D[m[1]]=m[4]}
+    else if(m=c.match(/^\^(\w)(\w)(\w) ([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)$/)){const [,a,b,k]=m,[x,y,x2,A,B]=m.slice(4).map(Number),q=1/Math.tan(A*Math.PI/180),h=(x2-x)/(q+1/Math.tan(B*Math.PI/180));P[a]=[x,y];P[b]=[x2,y];P[k]=[x+h*q,y-h];poly.push(a+b+k)}
+    else if(m=c.match(/^D (\w) (\w+)$/))D[m[1]]=m[2];
+    else if(m=c.match(/^p (.+)$/))poly.push(...m[1].split(' '))}
+  const mid=k=>{const v=[...k].map(i=>P[i]);return[v.reduce((s,p)=>s+p[0],0)/v.length,v.reduce((s,p)=>s+p[1],0)/v.length]},all=Object.keys(P),G=all.length?mid(all.join('')):[0,0];
+  all.forEach(k=>add(...P[k]));
+  const cen=s=>{const k=poly.find(k=>[...s].every(c=>k.includes(c)));return k?mid(k):G};
+  const text=(x,y,s,cls='',size)=>{const [a,b]=s.split('»'),r=done&&b!==undefined,t=r?b:a,w=t.length*4.4;add(x-w,y-10);add(x+w,y+10);top.push(`<text x="${f(x)}" y="${f(y)}" class="${r?'sv':b!==undefined?'un':cls}">${esc(t)}</text>`)};
+  const line=(s,x='')=>{const [a,b]=[P[s[0]],P[s[1]]];return `<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" ${x}/>`};
+  poly.forEach(k=>bg.push(`<path d="M${[...k].map(i=>P[i].map(f).join(' ')).join('L')}Z" class="pg0"/>`));
+  for(const c of C){const m=c.match(/^([a-zA-Z])(\d?)\s+(.*)$/);if(!m||c[0]==='D')continue;const [,k,n,r]=m,A=r.split(' '),N=+n||1;
+    if(k==='l')A.forEach(s=>o.push(line(s)));
+    else if(k==='b')A.forEach(s=>o.push(line(s,`stroke="${QC[1]}" stroke-width="4"`)));
+    else if(k==='d')A.forEach(s=>o.push(line(s,'stroke-dasharray="5 5" opacity=".7"')));
+    else if(k==='r')A.forEach(s=>o.push(line(s,'marker-start="url(#qa)" marker-end="url(#qa)"')));
+    else if(k==='y')A.forEach(s=>o.push(line(s,'marker-end="url(#qa)"')));
+    else if(k==='o')A.forEach(s=>top.push(`<circle cx="${f(P[s][0])}" cy="${f(P[s][1])}" r="4.5" fill="${QC[0]}"/>`));
+    else if(k==='k'||k==='v')A.forEach(s=>{const a=P[s[0]],b=P[s[1]],u=uni(sub(b,a)),w=[-u[1],u[0]],h=k==='v'?.62:.5,M=[a[0]+(b[0]-a[0])*h,a[1]+(b[1]-a[1])*h];
+      if(k==='v')o.push(`<path d="M${f(M[0]-u[0]*7+w[0]*7)} ${f(M[1]-u[1]*7+w[1]*7)}L${f(M[0]+u[0]*3)} ${f(M[1]+u[1]*3)}L${f(M[0]-u[0]*7-w[0]*7)} ${f(M[1]-u[1]*7-w[1]*7)}" class="mk"/>`);
+      else for(let i=0;i<N;i++){const d=(i-(N-1)/2)*6,x=M[0]+u[0]*d,y=M[1]+u[1]*d;o.push(`<path d="M${f(x+w[0]*8)} ${f(y+w[1]*8)}L${f(x-w[0]*8)} ${f(y-w[1]*8)}" class="mk"/>`)}});
+    else if(k==='q')A.forEach(s=>{const v=P[s[1]],a=uni(sub(P[s[0]],v)),b=uni(sub(P[s[2]],v)),z=13;o.push(`<path d="M${f(v[0]+a[0]*z)} ${f(v[1]+a[1]*z)}L${f(v[0]+(a[0]+b[0])*z)} ${f(v[1]+(a[1]+b[1])*z)}L${f(v[0]+b[0]*z)} ${f(v[1]+b[1]*z)}" class="mk"/>`)});
+    else if(k==='a'){const s=A[0],lb=A.slice(1).join(' '),v=P[s[1]],a=uni(sub(P[s[0]],v)),b=uni(sub(P[s[2]],v)),cr=a[0]*b[1]-a[1]*b[0],th=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]))),un=lb.includes('»')||lb.endsWith('!');
+      for(let i=0;i<N;i++){const R=20+i*5;o.push(`<path d="M${f(v[0]+a[0]*R)} ${f(v[1]+a[1]*R)}A${R} ${R} 0 0 ${cr>0?1:0} ${f(v[0]+b[0]*R)} ${f(v[1]+b[1]*R)}" class="${lb?un?(done&&lb.includes('»')?'ar sv':'ar un'):'ar':'mk'}"/>`)}
+      if(lb){let z=[a[0]+b[0],a[1]+b[1]];z=len(z)<.05?[a[1],-a[0]]:uni(z);const tl=lb.split('»')[done&&lb.includes('»')?1:0].replace('!','').length,g=Math.max(36,Math.min(88,14/Math.sin(th/2)+tl*1.6)),t=g+Math.abs(z[0])*tl*2.6;text(v[0]+z[0]*t,v[1]+z[1]*t,lb.replace('!',''),lb.endsWith('!')?'un':'gv')}}
+    else if(k==='s'){const s=A[0],lb=A.slice(1).join(' '),a=P[s[0]],b=P[s[1]],M=[(a[0]+b[0])/2,(a[1]+b[1])/2],u=uni(sub(b,a)),g=cen(s);let w=[-u[1],u[0]];const dt=(M[0]-g[0])*w[0]+(M[1]-g[1])*w[1];if(dt<-.5||(Math.abs(dt)<=.5&&w[1]>0))w=[-w[0],-w[1]];const tl=lb.split('»')[0].length,t=14+Math.abs(w[0])*tl*3.6;text(M[0]+w[0]*t,M[1]+w[1]*t,lb,'gv')}
+    else if(k==='t')text(+A[0],+A[1],A.slice(2).join(' ').replace('!',''),r.endsWith('!')?'un':'gv');
+    else if(k==='e'){const [x,y,rx,ry,i]=A.map(Number);add(x-rx,y-ry);add(x+rx,y+ry);bg.push(`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${i===1?'rgba(252,211,77,.16)':'rgba(56,189,248,.16)'}" stroke="${i===1?QC[1]:QC[0]}" stroke-width="2"/>`)}
+    else if(k==='x'){const [x,y,l,rr,u,d]=A.map(Number);bg.push(`<path d="M${x-l} ${y}H${x+rr}M${x} ${y+d}V${y-u}" class="ax" /><path d="M${x+rr-8} ${y-5}L${x+rr} ${y}L${x+rr-8} ${y+5}M${x-5} ${y-u+8}L${x} ${y-u}L${x+5} ${y-u+8}" class="ax"/>`);text(x+rr-4,y+15,'x','av');text(x+14,y-u+6,'y','av');add(x-l,y-u);add(x+rr,y+d)}}
+  // أسماء النقاط (الحروف الكبيرة بس)
+  const W={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]};
+  all.forEach(k=>{if(!/[A-Z]/.test(k)||D[k]==='-')return;const p=P[k],d=D[k];let w;if(d&&W[d[0]]){w=[...d].reduce((s,c)=>[s[0]+W[c][0],s[1]+W[c][1]],[0,0]);w=uni(w)}else{const g=cen(k);w=uni(sub(p,g))}text(p[0]+w[0]*15,p[1]+w[1]*15,k,'vx')});
+  const xs=box.map(p=>p[0]),ys=box.map(p=>p[1]),x0=Math.min(...xs)-8,x1=Math.max(...xs)+8,y0=Math.min(...ys)-8,y1=Math.max(...ys)+8;
+  return `<svg class="qf" viewBox="${f(x0)} ${f(y0)} ${f(x1-x0)} ${f(y1-y0)}" style="max-width:${Math.round((x1-x0)*1.25)}px" role="img" aria-label="رسم السؤال"><defs><marker id="qa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e2e8f0"/></marker></defs>${bg.join('')}<g class="ln">${o.join('')}</g>${top.join('')}</svg>`;
+}
 function account(){
   document.title='حسابي | '+D.name;const all=D.grades.flatMap(g=>g.subjects.flatMap(s=>files(s).map(f=>({f,s})))),fv=all.filter(x=>on('fav',x.f.id)),subs=HG()?.subjects||[];
   shell('account','حسابي','تقدمك في المذاكرة والملفات اللي فضّلتها.',`
