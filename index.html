@@ -170,6 +170,7 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;padding:6px 14px 16px}.cells button{padding:0;border:0;color:#cbd5e1;background:rgba(148,163,184,.16)}
 .qz .s1{background:#22c55e;color:#03130a}.qz .s2{background:#38bdf8;color:#030712}.qz .s0{background:#f87171;color:#1a0505}
 @media(max-width:600px){.qz h2{font-size:20px}}
+.qz .en{display:inline-block;text-align:left;white-space:pre-line}.qt .en{display:block}.psg{text-align:left;line-height:1.8;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(148,163,184,.08);overflow-wrap:anywhere}.qz summary b{flex:1;min-width:0}.qz summary bdi{display:inline-block}.qz summary>span{white-space:nowrap;flex:none}
 .qf{display:block;width:100%;margin:0 auto;direction:ltr}.fg{padding:12px;border-radius:15px;background:rgba(7,12,24,.6);border:1px solid var(--line)}
 .qf .pg0{fill:rgba(56,189,248,.07);stroke:#e2e8f0;stroke-width:2.2;stroke-linejoin:round}.qf .ln path{fill:none;stroke:#e2e8f0;stroke-width:2.2;stroke-linecap:round}.qf .ln .mk{stroke:#f472b6;stroke-width:2.2}.qf .ln .ar{stroke:#38bdf8}.qf .ln .un{stroke:#fcd34d}.qf .ln .sv{stroke:#4ade80}.qf .ln [stroke="#fcd34d"]{stroke:#fcd34d;stroke-width:4}.qf .ax{fill:none;stroke:#64748b;stroke-width:1.6}
 .qf text{font:700 15px Cairo,sans-serif;text-anchor:middle;dominant-baseline:central;fill:#e2e8f0;paint-order:stroke;stroke:#090f1d;stroke-width:4px;stroke-linejoin:round;unicode-bidi:plaintext}.qf .gv{fill:#7dd3fc}.qf text.un{fill:#fcd34d}.qf text.sv{fill:#4ade80}.qf .av{fill:#94a3b8;font-size:13px}
@@ -392,9 +393,9 @@ const prog=(s,n=files(s).length,d=ndone(s))=>ed()||!n?'':`<div class="pg"><p><b>
 root.addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const {fx:k,id}=b.dataset;marks[k][id]=on(k,id)?-Date.now():Date.now();jset('school-'+k,marks[k]);touch();render();root.querySelector(`[data-fx="${k}"][data-id="${CSS.escape(id)}"]`)?.focus({preventScroll:true})});
 // ---------- بنك أسئلة الاختبار النهائي ----------
 // لكل مادة: القسم اللي تظهر فيه الأسئلة، وعددها، وعدد فصولها، وملفها، ومصدرها. نتيجة كل سؤال تنحفظ مع تقدم الطالب: 1 من أول محاولة، 2 من الثانية، 0 غلط
-const QUIZ={a6:{sec:'exams',n:300,ch:5,url:'quiz-a6.json?1',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة'},a3:{sec:'exams',n:300,ch:4,url:'quiz-a3.json?1',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط'},a2:{sec:'exams',n:300,ch:4,url:'quiz-a2.json?1',src:'الاختبارات وبنوك الأسئلة والمراجعات والواجبات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',un:['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة'],ut:['','النحو','الإملاء','القراءة','الكتابة']}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس'],QL=['أ','ب','ج','د'];
+const QUIZ={a6:{sec:'exams',n:300,ch:5,url:'quiz-a6.json?1',src:'الملازم وبنك الأسئلة والواجبات والاختبارات السابقة'},a3:{sec:'exams',n:300,ch:4,url:'quiz-a3.json?1',src:'أوراق العمل واختبار الفترة والواجبات، وزدنا عليها أسئلة على نفس النمط'},a2:{sec:'exams',n:300,ch:4,url:'quiz-a2.json?1',src:'الاختبارات وبنوك الأسئلة والمراجعات والواجبات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',un:['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة'],ut:['','النحو','الإملاء','القراءة','الكتابة']},a4:{sec:'exams',n:300,ch:6,url:'quiz-a4.json?1',src:'اختبار الفترة والبوكليت والواجبات وورقة العمل وقوائم الكلمات، وزدنا عليها أسئلة على نفس النمط',u:'الوحدة',un:['','الوحدة الأولى','الوحدة الثانية','الوحدة الثالثة','الوحدة الرابعة','الوحدة الخامسة','الوحدة السادسة'],ut:['','Big Changes','Careers','What Will Be, Will Be','The Art of Advertising','Did You Hurt Yourself?','Take My Advice'],en:1}},QCH=['','الأول','الثاني','الثالث','الرابع','الخامس','السادس'],QL=['أ','ب','ج','د'];
 // اسم الجزء: الفصل الأول، أو الوحدة الأولى: النحو. والزر يكتفي بالاسم القصير
-const qu=()=>QUIZ[qz.id].u||'الفصل',qun=i=>(QUIZ[qz.id].un||QCH)[i],quf=i=>{const c=QUIZ[qz.id];return c.un?c.un[i]+': '+c.ut[i]:'الفصل '+QCH[i]};
+const qu=()=>QUIZ[qz.id].u||'الفصل',qun=i=>(QUIZ[qz.id].un||QCH)[i],quf=i=>{const c=QUIZ[qz.id];return c.un?c.un[i]+`: <bdi>${esc(c.ut[i])}</bdi>`:'الفصل '+QCH[i]};
 const qzOf=(s,c)=>c&&QUIZ[s.id]?.sec===c.id?QUIZ[s.id]:null;
 let qz={id:'',ch:0,list:null,k:0,sel:null,wrong:null,end:null,fix:false},qsc=null;
 const qall=()=>QUIZ[qz.id]?.q||[],qkey=q=>'q-'+qz.id+'-'+q.i,qres=q=>{const v=marks.done[qkey(q)];return v>0?v%10:undefined};
@@ -408,6 +409,8 @@ const qx=t=>String(t).split(/([^\u0600-\u0669\u066B-\u06FF«»]*[A-Za-z0-9₀-�
   if(b[0]==='('&&[-1,b.length-1].includes(b.indexOf(')'))){a+='(';b=b.slice(1)}
   if(b.endsWith(')')&&!b.includes('(')){c=')'+c;b=b.slice(0,-1)}
   return esc(a)+`<bdi dir="ltr"${b.length<19?' class="mth"':''}>${esc(b).replace(/_([A-Z]{2})_/g,'<span class="ov">$1</span>')}</bdi>`+esc(c)}).join('');
+// في مادة الإنجليزي: الكلام اللي كله إنجليزي ينكتب من اليسار، والحروف a b c d
+const qe=t=>QUIZ[qz.id].en&&!/[\u0621-\u064A]/.test(t)?`<span class="en" dir="ltr" lang="en">${esc(t).replace(/ B: /g,'\nB: ')}</span>`:qx(t);
 async function qload(id){const c=QUIZ[id];if(c.q||c.busy)return;c.busy=true;c.err=false;
   try{const r=await fetch(c.url);if(!r.ok)throw 0;c.q=(await r.json()).map(([i,c,n,q,o,a,h,w,m,f])=>({i,c,n,q,o:o||['صح','خطأ'],tf:!o,a,h,w,m,f}))}catch{c.err=true}
   c.busy=false;qdraw()}
@@ -442,10 +445,10 @@ function qzAsk(){
   return `<section class="panel qz" id="qz"><div class="qtop"><b>سؤال ${qz.k+1} من ${N}</b>${e||q.tf?'':`<div class="qa">المحاولات الباقية <u></u><u class="${w===null?'':'x'}"></u></div>`}</div>
   <div class="exbar"><span style="width:${(qz.k+(e?1:0))/N*100}%"></span></div>
   <div class="qtag"><span>${quf(q.c)}</span>${q.n>1?`<span class="hot">تكرر ${q.n===2?'مرتين':q.n+(q.n>10?' مرة':' مرات')} في الملفات والواجبات</span>`:''}</div>
-  <p class="qt" id="qt">${q.tf?'<small>صح أو خطأ؟</small>':''}${qx(q.q)}</p>
-  ${q.f?`<div class="fg">${qfig(q.f,e)}</div>`:''}
-  <div class="qo" role="group" aria-labelledby="qt">${q.o.map((o,i)=>`<button data-qo="${i}" class="${cls(i)}" aria-pressed="${i===sel}"${e||i===w?' disabled':''}><i aria-hidden="true">${q.tf?'✓✗'[i]:QL[i]}</i><span>${qx(o)}</span>${tag(i)?`<em>${tag(i)}</em>`:''}</button>`).join('')}</div>
-  <div aria-live="polite" class="two">${e?(end?`<div class="qm g"><b>${q.tf?'صح عليك!':end===1?'صح! من أول محاولة':'صح! من المحاولة الثانية'}</b></div>`:'<div class="qm r"><b>مو صحيح، شوف الشرح</b>حفظناه لك في «راجع أخطائي».</div>')+`<div class="qe"><div>${q.w.includes('¦')?`<b>الحل خطوة خطوة</b><ol>${q.w.split('¦').map(x=>`<li>${qx(x)}</li>`).join('')}</ol>`:`<b>الشرح</b>${qx(q.w)}`}</div>${q.m?`<div class="w"><b>انتبه</b>${qx(q.m)}</div>`:''}</div>`:w!==null?`<div class="qm r"><b>مو صحيح، باقي لك محاولة</b>تلميح: ${qx(q.h)}</div>`:''}</div>
+  <p class="qt" id="qt">${q.tf?'<small>صح أو خطأ؟</small>':''}${qe(q.q)}</p>
+  ${q.f?.startsWith('P:')?`<div class="psg" dir="ltr" lang="en">${esc(q.f.slice(2))}</div>`:q.f?`<div class="fg">${qfig(q.f,e)}</div>`:''}
+  <div class="qo" role="group" aria-labelledby="qt">${q.o.map((o,i)=>`<button data-qo="${i}" class="${cls(i)}" aria-pressed="${i===sel}"${e||i===w?' disabled':''}><i aria-hidden="true">${q.tf?'✓✗'[i]:QUIZ[qz.id].en?'abcd'[i]:QL[i]}</i><span>${qe(o)}</span>${tag(i)?`<em>${tag(i)}</em>`:''}</button>`).join('')}</div>
+  <div aria-live="polite" class="two">${e?(end?`<div class="qm g"><b>${q.tf?'صح عليك!':end===1?'صح! من أول محاولة':'صح! من المحاولة الثانية'}</b></div>`:'<div class="qm r"><b>مو صحيح، شوف الشرح</b>حفظناه لك في «راجع أخطائي».</div>')+`<div class="qe"><div>${q.w.includes('¦')?`<b>الحل خطوة خطوة</b><ol>${q.w.split('¦').map(x=>`<li>${qx(x)}</li>`).join('')}</ol>`:`<b>الشرح</b>${qe(q.w)}`}</div>${q.m?`<div class="w"><b>انتبه</b>${qx(q.m)}</div>`:''}</div>`:w!==null?`<div class="qm r"><b>مو صحيح، باقي لك محاولة</b>تلميح: ${qe(q.h)}</div>`:''}</div>
   <button class="main big" id="qn" data-z="${e?'next':'check'}"${!e&&sel===null?' disabled':''}>${e?(qnext()?'السؤال التالي':'رجوع لبنك الأسئلة'):sel===null?'اختر إجابة':'تحقق من الإجابة'}</button></section>`;
 }
 // يعيد رسم لوحة الأسئلة فقط. full يعيد رسم الصفحة لأن شكلها يتغير بين القائمة والسؤال
