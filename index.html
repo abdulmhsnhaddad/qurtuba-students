@@ -138,6 +138,10 @@ textarea{width:100%;font:inherit;color:#fff;background:var(--field);border:1px s
 .gcard .al{margin-top:14px}.gcard .al a,.hi a+a{color:var(--accent)}.hi a+a{margin-inline-start:10px}
 
 .hb{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));min-height:46px;background:#0c1a30;box-shadow:0 8px 24px rgba(0,0,0,.5)}.gate:has(+.hb){padding-bottom:70px}
+.fb{display:inline-flex;align-items:center;gap:8px;padding-inline:16px;border-radius:99px;border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:#fff}.fb svg.i{width:20px;height:20px;color:var(--accent)}.fb:hover svg.i{color:inherit}.fb .nb{position:absolute;top:-8px;left:-4px;margin:0;line-height:22px}.app:has(+.fb){margin-bottom:66px}.app.inq+.fb{position:static;margin:-52px 0 0}
+@media(max-width:880px){.app:has(main textarea:focus,main input[type=text]:focus,main input:not([type]):focus)+.fb{display:none}}
+.fbd fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}.fbd legend{padding:0;margin-bottom:6px}.fbd fieldset label{display:block;position:relative}.fbd fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}.fbd fieldset span{display:grid;place-items:center;min-height:46px;padding:4px 8px;border-radius:12px;border:1px solid var(--line);background:rgba(3,7,18,.45);text-align:center;font-weight:700;font-size:15px}.fbd fieldset :checked+span{background:var(--accent);border-color:var(--accent);color:#030712}.fbd fieldset :focus-visible+span{outline:3px solid #fff;outline-offset:2px}.fbd .hint{margin:0}.fbd .msg:empty{display:none}.fbd .tabs{margin:0}.fbd .tabs .main{flex:1}
+.fbr{display:grid;gap:10px}form+.fbr{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.fbr:has(+form){margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}.fbr h3{font-size:18px}.fbr div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(3,7,18,.45)}.fbr .new{border-color:#fbbf24}.fbr small{display:block;color:var(--mute);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fbr p{overflow-wrap:anywhere;white-space:pre-line}.fbok{display:grid;gap:12px;justify-items:start}.fbok .main{min-width:130px}
 .phone{display:block;font:800 28px/1.4 Cairo,Tahoma,sans-serif;direction:ltr;text-align:center;letter-spacing:.04em;color:#fff;user-select:all;margin:10px 0 16px}
 #sl .row small{display:block}
 #more{display:none}
@@ -313,9 +317,9 @@ const fileLi=(f,extra,o='')=>`<li>${svg(FILE)}<div><strong>${esc(f.title)}</stro
 const pubBar=()=>!admin()?'':`<div class="pub"><b id="st"></b><button data-a="mode">${edit?'معاينة كطالب':'رجوع للتعديل'}</button>${edit?'<button id="undo" data-a="undo">تراجع</button><button id="drop" data-a="drop">إلغاء الكل</button>':''}<button id="pub" class="main" data-a="pub">نشر التعديلات</button><button data-a="out">خروج</button><p id="msg" class="msg${bad?' bad':''}" role="status">${esc(note)}</p>${stale?'<p class="msg">توجد مسودة قديمة على هذا الجهاز، ونُشرت بعدها نسخة أحدث.</p><button data-a="useold">استخدام المسودة القديمة</button><button class="del" data-a="noold">حذفها</button>':''}</div>`;
 function shell(page,h,p,body,x={}){
   const s=D.site,g=HG();theme();
-  root.innerHTML=`<div class="app"><button class="mb" data-menu aria-label="فتح القائمة" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18h44M10 32h44M10 46h44"/></svg>${tixOn()?nb():''}</button><div class="scrim" data-menu></div><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}${x.top||''}${newsBar(page)}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${body}</main>
+  root.innerHTML=`<div class="app"><button class="mb" data-menu aria-label="فتح القائمة" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 18h44M10 32h44M10 46h44"/></svg>${tixOn()&&ed()?nb():''}</button><div class="scrim" data-menu></div><div class="topb"><a class="who" href="#home">${ava(s)}<span><b>${esc(D.name)}</b><span class="pill">${esc(g?.name||'')}</span></span></a>${s.by?`<p class="by"><span>BY</span><b>${esc(s.by)}</b></p>`:''}</div><main>${loadErr?`<p class="none">${esc(loadErr)}</p>`:''}${pubBar()}${page==='home'?'':newsBar(page)}<header class="hero">${x.tile||''}<div class="ht">${x.pre||''}<h1>${esc(h)}</h1>${p?`<p>${esc(p)}</p>`:''}</div>${s.clock?`<div class="stat"><span><i class="dot${navigator.onLine?'':' off'}"></i>${navigator.onLine?'متصل':'غير متصل'}</span><span aria-hidden="true">|</span><span id="clk" dir="ltr">${time()}</span></div>`:''}${x.ops||''}</header>${page==='home'?(x.top||'')+newsBar(page):''}${body}</main>
   <aside class="side" id="side"><div class="sh"><b>القائمة</b><button data-menu aria-label="إغلاق القائمة">×</button></div>
-  <nav aria-label="القائمة"><a class="wide" href="#home"${page==='home'?' aria-current="page"':''}>${svg(HOME)}${esc(s.home)}</a>${pexams(g).length?`<a class="wide" href="#plan"${page==='plan'?' aria-current="page"':''}>${svg(CAL)}خطة المذاكرة</a>`:''}${tixOn()?`<a class="wide" href="#tickets"${page==='tickets'?' aria-current="page"':''}>${svg(TIC)}${ed()?'تذاكر الطلاب':'افتح تذكرة'}${nb()}</a>`:''}${sb&&!ed()?`<a class="wide" href="#account"${page==='account'?' aria-current="page"':''}>${svg(USR)}حسابي</a>`:''}${ed()?`<a class="wide" href="#students"${page==='students'?' aria-current="page"':''}>${svg(USR)}قائمة الطلاب</a>`:''}${admin()?`<a href="#admin"${page==='admin'?' aria-current="page"':''}>${svg(SET)}إعدادات الموقع</a>`:''}${(g?.subjects||[]).map(z=>`<a class="wide" href="#subject-${esc(z.id)}"${page===z.id?' aria-current="page"':''}>${svg(icon(z))}${esc(z.name)}</a>`).join('')}</nav></aside></div>`;
+  <nav aria-label="القائمة"><a class="wide" href="#home"${page==='home'?' aria-current="page"':''}>${svg(HOME)}${esc(s.home)}</a>${pexams(g).length?`<a class="wide" href="#plan"${page==='plan'?' aria-current="page"':''}>${svg(CAL)}خطة المذاكرة</a>`:''}${tixOn()&&ed()?`<a class="wide" href="#tickets"${page==='tickets'?' aria-current="page"':''}>${svg(TIC)}تذاكر الطلاب${nb()}</a>`:''}${sb&&!ed()?`<a class="wide" href="#account"${page==='account'?' aria-current="page"':''}>${svg(USR)}حسابي</a>`:''}${ed()?`<a class="wide" href="#students"${page==='students'?' aria-current="page"':''}>${svg(USR)}قائمة الطلاب</a>`:''}${admin()?`<a href="#admin"${page==='admin'?' aria-current="page"':''}>${svg(SET)}إعدادات الموقع</a>`:''}${(g?.subjects||[]).map(z=>`<a class="wide" href="#subject-${esc(z.id)}"${page===z.id?' aria-current="page"':''}>${svg(icon(z))}${esc(z.name)}</a>`).join('')}</nav></aside></div>${fbBtn()}`;
   bar();
 }
 // الإعلانات أعلى الصفحات: الطالب يقدر يخفي الإعلان على جهازه
@@ -392,7 +396,6 @@ function home(){
   <input id="q" type="search" placeholder="${esc(sph(s.search))}" aria-label="${esc(sph(s.search))}" value="${esc(q)}">
   <section class="panel" id="subp"><div class="ptitle"><h2>${esc(s.subjects)}</h2><span class="tabs"><button id="lay"></button>${g?addBtn('s','إضافة مادة'):''}</span></div>${subs.length?'':'<p class="none">لا توجد مواد في هذا الصف بعد.</p>'}<div class="subs" id="subs">${subs.map((z,i)=>{const n=files(z).length;return `<div class="card">${tile(z)}<span class="ct"><a class="cover" href="#subject-${esc(z.id)}"><b>${esc(z.name)}</b></a><small>${n?'عدد الملفات: '+n+(!ed()&&ndone(z)?'، ذاكرت '+ndone(z):''):'لا توجد ملفات بعد'}</small></span>${ops('s',z.id,z.name,i,subs.length)}</div>`}).join('')}</div></section>
   ${examPanel(g)}
-  ${tixOn()&&!ed()?`<section class="panel help"><div><h2>عندك مشكلة أو سؤال؟</h2><p>افتح تذكرة ويوصلك الرد هنا في الموقع.</p></div><a class="btn" href="#tickets">افتح تذكرة</a></section>`:''}
   <section class="chl" id="lesp" hidden><h2>الدروس</h2><div class="les" id="lres"></div></section>
   <section class="panel" id="filep"><div class="ptitle"><h2 id="lh"></h2></div><div id="res"></div></section>`,{top:startCard(g),pre:me&&s.wel?`<p class="hi">مرحبًا ${esc(first(me))} <a href="#welcome">تغيير الاسم أو الصف</a>${sb&&!ed()?'<a href="#account">حسابي</a>':''}</p>`:'',ops:ed()?'<span class="ops"><button data-a="edit" data-k="hero">تعديل النص</button></span>':''});
   const lay=()=>{$('subs').classList.toggle('one',one);$('lay').textContent=one?'عرض عمودين':'عرض عمود واحد'};
@@ -741,9 +744,7 @@ const lesHit=x=>`<a class="le" href="#subject-${esc(x.s.id)}-${esc(x.c.id)}-${x.
 const CAL='<path d="M27 16h29M27 32h29M27 48h29M8 16l4 4 7-8M8 32l4 4 7-8M8 48l4 4 7-8"/>';
 const pexams=g=>(g?.exams||[]).filter(e=>/^\d{4}-\d\d-\d\d$/.test(e.date)&&!exDone(e)&&g.subjects.some(s=>s.id===e.sub)).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
 const psubs=g=>[...new Set(pexams(g).map(e=>e.sub))].map(id=>g.subjects.find(s=>s.id===id)).filter(s=>files(s).length||QUIZ[s.id]?.ln);
-const pimp=()=>jget('school-plan-m',0)===1,pgot=k=>marks.done[k]>0;
-// «أهم الدروس بس»: نص دروس كل باب، حسب تكرار أسئلتها ثم عددها
-const ptop=(id,n)=>{const Q=QUIZ[id],w=i=>Q.im[n-1][i]*100+Q.ln[n-1][i];return new Set(Q.ls[n-1].map((t,i)=>i).sort((a,b)=>w(b)-w(a)).slice(0,Math.ceil(Q.ls[n-1].length/2)))};
+const pgot=k=>marks.done[k]>0;
 const pfrow=(t,k,F,h)=>{const d=F.filter(f=>on('done',f.id)).length;return{t,ic:k,h,d:fword(F.length)+(d?`، ذاكرت ${d}`:''),ok:F.length>0&&d===F.length}};
 // مراحل المادة: لكل مرحلة L (الشرح) و F (اختياري) و Q (الأسئلة)
 function pstages(s){
@@ -752,7 +753,7 @@ function pstages(s){
     const F=files(s,c.id),h=`#subject-${id}-${c.id}`,by=k=>F.filter(f=>kindOf(f)===k),sh=by('sheets'),vi=by('video'),re=F.filter(f=>!sh.includes(f)&&!vi.includes(f)),rf=(c.refs||[]).length;
     const O=[sh.length&&pfrow('أوراق العمل','pen',sh,h+'-files-sheets'),vi.length&&pfrow('شروحات الفيديو','video',vi,h+'-files-video'),(re.length||rf)&&{...pfrow(sh.length||vi.length?'باقي الملفات':'الملازم والملفات','book',re,h+'-files-rest'),...(rf?{d:fword(re.length+rf)}:{})}].filter(Boolean),[a,b]=secT(c);
     if(c.fin)return{k:c.id,c,a:'قبل الاختبار',b:b,L:[],F:O,Q:Q.n?[{t:'بنك أسئلة الاختبار النهائي',d:'أهم '+qword(Q.n),h:h+'-bank',m:`p-${id}-fin`,ok:pgot(`p-${id}-fin`)}]:[]};
-    const top=pimp()?ptop(id,c.n):null,I=Q.ls[c.n-1].map((t,i)=>i).filter(i=>!top||top.has(i)),S=I.map(i=>lst(id,c.n,i+1)),qd=S.filter(x=>x.q).length,m=`p-${id}-${c.n}-q`;
+    const I=Q.ls[c.n-1].map((t,i)=>i),S=I.map(i=>lst(id,c.n,i+1)),qd=S.filter(x=>x.q).length,m=`p-${id}-${c.n}-q`;
     return{k:c.id,c,a,b,L:I.map((i,j)=>({t:Q.ls[c.n-1][i],d:Q.lw+' '+(i+1),h:`${h}-${i+1}`,m:lkey(id,c.n,i+1,'e'),ok:S[j].e})),F:O,
       Q:[{t:'أسئلة '+a,d:qword(Q.ln[c.n-1].reduce((x,y)=>x+y,0))+(qd?`، خلصت أسئلة ${qd} من ${I.length}`:''),h:h+'-bank',m,ok:pgot(m)||qd===I.length}]}});
   const X=s.secs.filter(c=>files(s,c.id).length).map(c=>{const F=files(s,c.id),m=`p-${id}-s-${c.id}`,n=norm(c.name);return{o:/فيديو|اوراق|أوراق/.test(n+c.name)?'F':/ملاز|ملخص|شرح|شروح/.test(n+c.name)?'L':'Q',x:{...pfrow(c.name,c.icon,F,`#subject-${id}-${c.id}`),m,ic:null,ok:F.every(f=>on('done',f.id))||pgot(m)},c}}),of=o=>X.filter(z=>z.o===o).map(z=>o==='F'?{...z.x,ic:/فيديو/.test(z.c.name)?'video':'pen'}:z.x);
@@ -777,12 +778,10 @@ function planPage(id){
   shell('plan','خطة المذاكرة','الشرح أول، بعده الملفات، وبعده الأسئلة',crumb+`
   <nav class="ptb" aria-label="المواد">${A.map(z=>`<a href="#plan-${esc(z.id)}"${z===s?' aria-current="page"':''}><b>${esc(z.name)}</b><small>${lf(z)}</small></a>`).join('')}</nav>
   <section class="panel pl">${card}<div class="gop"><div class="exbar"><span style="width:${R.length?d/R.length*100:0}%"></span></div><small>خلصت ${d} من ${R.length}</small></div></section>
-  <section class="chl"><h2>خطة ${esc(s.name)} بالترتيب</h2>${S.map(z=>pstage(s,z,popen.get(ps+z.k)??(nx?nx.z===z:false))).join('')}</section>
-  ${QUIZ[s.id]?.ln?`<section class="panel pl"><div class="opt"><span>وقتك قليل؟</span><div class="c2"><button data-pm="0" aria-pressed="${!pimp()}"><span>كل الدروس</span></button><button data-pm="1" aria-pressed="${pimp()}"><span>أهم الدروس بس</span></button></div></div><p class="lead">«أهم الدروس بس» يعرض نص الدروس من كل ${QUIZ[s.id].u==='الوحدة'?'وحدة':QUIZ[s.id].u==='الفصل'?'فصل':'باب'}: اللي تكررت أسئلتها أكثر في أوراقنا وواجباتنا واختباراتنا، أو عليها أسئلة أكثر.</p></section>`:''}`,{tile:tl});
+  <section class="chl"><h2>خطة ${esc(s.name)} بالترتيب</h2>${S.map(z=>pstage(s,z,popen.get(ps+z.k)??(nx?nx.z===z:false))).join('')}</section>`,{tile:tl});
 }
 root.addEventListener('click',e=>{const y=e.target.closest('[data-pd]>summary');if(y){const t=y.parentNode;popen.set(psub+'-'+t.dataset.pd,!t.open);return}
-  const b=e.target.closest('[data-pt],[data-pm]');if(!b)return;
-  if(b.dataset.pm!==undefined){jset('school-plan-m',+b.dataset.pm);render();return root.querySelector(`[data-pm="${b.dataset.pm}"]`)?.focus({preventScroll:true})}
+  const b=e.target.closest('[data-pt]');if(!b)return;
   const m=b.dataset.pt,x=preq(pstages(HG().subjects.find(z=>z.id===psub))).find(y=>y.x.m===m)?.x,n=Date.now();if(!x)return;if(x.ok&&!pgot(m))return say2(b);
   const t=b.closest('[data-pd]');if(t)popen.set(psub+'-'+t.dataset.pd,true);marks.done[m]=pgot(m)?-n:n;qsave();render();root.querySelector(`[data-pt="${m}"]`)?.focus({preventScroll:true})});
 const say2=b=>{b.animate?.([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],200)};
@@ -837,7 +836,7 @@ function account(){
   <section class="panel"><div class="ptitle"><h2>${me?esc(me):'اكتب اسمك'}</h2></div>${me?'<p>اسمك وتقدمك محفوظين في هذا الجهاز.</p><div class="tabs" style="margin-top:14px"><a class="btn" href="#welcome">تغيير الاسم أو الصف</a><button class="del" id="adl">حذف بياناتي</button></div>':'<p>اكتب اسمك من <a href="#welcome">صفحة الترحيب</a> عشان ينحفظ تقدمك.</p>'}</section>
   ${me?`<section class="panel"><div class="ptitle"><h2>تقدمي في المذاكرة</h2></div><div id="tl2" style="display:grid;gap:10px">${subs.map(s=>`<div class="pg"><p><a href="#subject-${esc(s.id)}"><b>${esc(s.name)}</b></a><span>${ndone(s)} من ${files(s).length}</span></p><div class="exbar"><span style="width:${files(s).length?ndone(s)/files(s).length*100:0}%"></span></div></div>`).join('')||'<p class="none">لا توجد مواد بعد.</p>'}</div></section>
   <section class="panel"><div class="ptitle"><h2>المفضلة</h2></div>${fv.length?`<ul class="files">${fv.map(x=>fileLi(x.f,x.s.name)).join('')}</ul>`:'<p class="none">اضغط «☆ مفضلة» على أي ملف ليظهر هنا.</p>'}</section>`:''}`,{tile:`<span class="tile" style="--c:#4ade80">${svg(USR)}</span>`});
-  if($('adl'))$('adl').onclick=()=>form('حذف بياناتي',[{type:'text0',label:'ينحذف اسمك وتقدمك ومفضلتك من هذا الجهاز ومن قائمة مالك الموقع، ولا يمكن استعادتها. تذاكرك السابقة تبقى عنده.'}],async()=>{clearTimeout(at);if(acc){const {error}=await sb.rpc('acc_drop',{p_code:acc});if(error)return 'تعذر الحذف، حاول مرة أخرى.'}
+  if($('adl'))$('adl').onclick=()=>form('حذف بياناتي',[{type:'text0',label:'ينحذف اسمك وتقدمك ومفضلتك من هذا الجهاز ومن قائمة مالك الموقع، ولا يمكن استعادتها. رسائلك السابقة له تبقى عنده.'}],async()=>{clearTimeout(at);if(acc){const {error}=await sb.rpc('acc_drop',{p_code:acc});if(error)return 'تعذر الحذف، حاول مرة أخرى.'}
     acc='';me='';for(const k of ['school-acc','school-new','school-guest','school-noauto','school-tseen'])jset(k,null);try{localStorage.removeItem('school-me')}catch{}aput({});tix=[];tnew=0;tsn={};location.hash='welcome'},'حذف');
 }
 // حساب تلقائي بمفتاح مخفي: يتولد في الجهاز وينحفظ قبل الإرسال، فلو انقطع النت ما يتكرر اسم الطالب
@@ -880,54 +879,60 @@ root.addEventListener('click',e=>{const b=e.target.closest('[data-ac]');if(!b||!
   if(b.dataset.ac==='edit')form('تعديل «'+x.name+'»',[{k:'name',label:'الاسم',value:x.name,max:60}],async v=>{for(const i of x.ids){const {error}=await sb.rpc('acc_edit',{p_id:i,p_name:v.name,p_code:'',p_wipe:false});if(error&&error.message!=='gone')return error.message==='name'?'اكتب الاسم.':'تعذر الحفظ، حاول مرة أخرى.'}loadS()});
   else form('حذف «'+x.name+'»',[{type:'text0',label:'ينحذف الاسم من القائمة، وتقدمه المحفوظ عندك. إذا كتب اسمه في الموقع مرة ثانية يرجع للقائمة. تذاكره تبقى عندك.'}],async()=>{for(const i of x.ids){const {error}=await sb.rpc('acc_del',{p_id:i});if(error)return 'تعذر الحذف، حاول مرة أخرى.'}loadS()},'حذف')});
 
-// ---------- التذاكر: تتبع اسم الطالب، فتطلع له من أي جهاز يدخل منه باسمه الكامل ----------
+// ---------- التذاكر: الطالب يكتب من زر «بلّغ عن مشكلة أو اقتراح»، والمالك يشوفها في صفحة التذاكر ----------
 const TIC='<path d="M8 18h48v9a5 5 0 0 0 0 10v9H8v-9a5 5 0 0 0 0-10zM38 18v5M38 29v6M38 41v5M17 28h12M17 36h9"/>';
-const TK=[['question','سؤال'],['link','ملف أو رابط ما يفتح'],['problem','مشكلة في الموقع'],['idea','اقتراح']],tkn=k=>TK.find(x=>x[0]===k)?.[1]||'';
+const TK=[['problem','مشكلة في الموقع'],['link','ملف ما يفتح'],['idea','اقتراح'],['question','سؤال']],tkn=k=>TK.find(x=>x[0]===k)?.[1]||'';
 const tixOn=()=>!!sb&&(D.site.tix||admin());
 const mytx={get(){try{return JSON.parse(localStorage.getItem('school-tix'))||[]}catch{return[]}},set(a){try{localStorage.setItem('school-tix',JSON.stringify(a.slice(-40)));touch();return true}catch{return false}}};
-let tsn=jget('school-tseen',{}),tix=[],tseen='',tnew=0,tview='open',tbusy=false;const topen=new Set(),tdraft={};let tform={k:'question',b:''};
+let tsn=jget('school-tseen',{}),tix=[],tseen='',tnew=0,tview='open',tbusy=false;const topen=new Set(),tdraft={};let tform={k:'problem',b:''};
 const tlast=t=>t.msgs.at(-1),tun=t=>ed()?t.status==='open'&&!tlast(t).own:tlast(t).own&&tlast(t).id>Math.max(mytx.get().find(x=>x.key===t.key)?.seen||0,tsn[t.key]||0);
 async function getTix(){
   const own=ed();let r;if(own)r=await sb.rpc('ticket_admin');else{const k=mytx.get().map(x=>x.key);r=k.length||me?await sb.rpc('ticket_list',{p_keys:k,p_name:me||null}):{data:[]}}
   if(r.error)throw r.error;if(own!==ed())return;tix=r.data;tnew=tix.filter(tun).length;tbadge();return true}
-function tbadge(){root.querySelectorAll('[data-nb]').forEach(e=>{e.textContent=tnew;e.hidden=!tnew});const b=root.querySelector('.mb');if(b&&!b.classList.contains('x'))b.setAttribute('aria-label','فتح القائمة'+(tnew?'، '+tnew+' تذكرة تنتظرك':''))}
+function tbadge(){root.querySelectorAll('[data-nb]').forEach(e=>{e.textContent=tnew;e.hidden=!tnew});const b=root.querySelector('.mb');if(b&&!b.classList.contains('x'))b.setAttribute('aria-label','فتح القائمة'+(tnew&&ed()?'، '+tnew+' تذكرة تنتظرك':''))}
 const nb=()=>`<span class="nb" data-nb${tnew?'':' hidden'}>${tnew}</span>`;
 function tickets(){
-  const own=ed();tseen='';document.title='التذاكر | '+D.name;
-  shell('tickets',own?'تذاكر الطلاب':'افتح تذكرة',own?'مشاكل الطلاب وأسئلتهم. ردك يوصل لصاحب التذكرة.':'عندك مشكلة أو سؤال؟ اكتبه هنا ويوصلك الرد. لا تكتب شيئًا خاصًا، لأن اللي يدخل باسمك يقدر يشوف تذاكرك.',`${own?'':`<section class="panel"><div class="ptitle"><h2>تذكرة جديدة</h2></div><form id="tf"><label>نوع التذكرة<select id="tk">${TK.map(([v,t])=>`<option value="${v}"${v===tform.k?' selected':''}>${t}</option>`).join('')}</select></label><label style="margin-top:14px">اكتب المشكلة أو السؤال<textarea id="tb" rows="4" maxlength="2000" placeholder="مثال: ملف بنك أسئلة الكيمياء ما يفتح عندي من الجوال">${esc(tform.b)}</textarea></label><div class="ptitle" style="margin:14px 0 0"><small class="hint">يصل اسمك «${esc(me)}» مع التذكرة.</small><button class="main" id="ts">إرسال التذكرة</button></div><p class="msg" id="tm" role="status"></p></form></section>`}
-  <section class="panel"><div class="ptitle"><h2>${own?'التذاكر':'تذاكري'}</h2>${own?`<div class="tabs">${[['open','مفتوحة'],['closed','مقفلة']].map(([v,t])=>`<button data-tv="${v}" aria-current="${v===tview}">${t}</button>`).join('')}</div>`:''}</div><div id="tl" aria-live="polite"><p class="none">جارٍ تحميل التذاكر…</p></div>${own?'':`<p class="hint" style="margin-top:14px">ادخل بنفس اسمك واسم العائلة من أي جهاز، وتطلع لك تذاكرك.</p>`}</section>`,{tile:`<span class="tile" style="--c:#fbbf24">${svg(TIC)}</span>`});
+  tseen='';document.title='التذاكر | '+D.name;
+  shell('tickets','تذاكر الطلاب','المشاكل والاقتراحات اللي يكتبها الطلاب من الزر. ردك يطلع لصاحبها في نفس الزر.',`<section class="panel"><div class="ptitle"><h2>التذاكر</h2><div class="tabs">${[['open','مفتوحة'],['closed','مقفلة']].map(([v,t])=>`<button data-tv="${v}" aria-current="${v===tview}">${t}</button>`).join('')}</div></div><div id="tl" aria-live="polite"><p class="none">جارٍ تحميل التذاكر…</p></div></section>`,{tile:`<span class="tile" style="--c:#fbbf24">${svg(TIC)}</span>`});
   root.querySelectorAll('[data-tv]').forEach(b=>b.onclick=()=>{tview=b.dataset.tv;render()});
-  if(!own){$('tk').onchange=e=>tform.k=e.target.value;$('tb').oninput=e=>tform.b=e.target.value;$('tf').onsubmit=e=>{e.preventDefault();openTix()}}
   if(tix.length)drawTix();loadTix();
 }
 const loadTix=()=>getTix().then(x=>x&&drawTix()).catch(()=>{const l=$('tl');if(l&&!tseen)l.innerHTML='<p class="none">تعذر تحميل التذاكر. سنحاول مرة أخرى.</p>'});
 function drawTix(){
-  const l=$('tl');if(!l)return;const own=ed(),a=own?tix.filter(t=>t.status===tview):tix,k=JSON.stringify([own,tview,a]);if(k===tseen)return;tseen=k;
+  const l=$('tl');if(!l||!ed())return;const a=tix.filter(t=>t.status===tview),k=JSON.stringify([tview,a]);if(k===tseen)return;tseen=k;
   const f=document.activeElement,fi=f?.dataset?.td,p=fi?[f.selectionStart,f.selectionEnd]:0;
-  l.innerHTML=a.length?a.map(t=>{const n=tun(t),id=t.id,o=t.status==='open',lm=tlast(t),st=!o?['tx','مقفلة']:lm.own?['tg',own?'بانتظار الطالب':'وصلك رد']:['ty',own?'ينتظر ردك':'بانتظار الرد'];
-    return `<details class="tk${n?' new':''}" data-tk="${id}"${topen.has(id)?' open':''}><summary><span class="tkh"><b>${esc(own?t.name:tkn(t.kind))}</b><span class="pill">#${id}</span>${own?`<span class="pill">${esc(tkn(t.kind))}</span>${t.grade&&D.grades.length>1?`<span class="pill">${esc(t.grade)}</span>`:''}`:''}<span class="pill ${st[0]}">${st[1]}</span><time>${esc(when(t.updated_at))}</time></span><span class="tkp">${esc(lm.body)}</span></summary>
-    <div class="tkb"><ul class="msgs">${t.msgs.map(m=>`<li class="${m.own?'own':''}${m.own===own?' mine':''}"><div class="mh"><b>${esc(m.own?first(D.site.by||'المالك'):own?t.name:'أنت')}</b>${m.own?'<span class="pill">مالك الموقع</span>':''}<time>${esc(when(m.at))}</time></div><p class="mt">${esc(m.body)}</p></li>`).join('')}</ul>
-    ${o||own?`<label>${own?'ردك':'أضف رسالة'}<textarea rows="3" maxlength="2000" data-td="${id}">${esc(tdraft[id]||'')}</textarea></label><p class="msg" data-te="${id}" role="status"></p>`:'<p class="hint">هذه التذكرة مقفلة. إذا بقيت المشكلة، افتح تذكرة جديدة.</p>'}
-    <div class="tabs">${o||own?`<button class="main" data-t="say" data-id="${id}">${own?'إرسال الرد':'إرسال'}</button>`:''}${own&&o?`<button data-t="sayc" data-id="${id}">إرسال وقفل التذكرة</button>`:''}${o?`<button data-t="close" data-id="${id}">${own?'قفل التذكرة':'انحلت المشكلة، اقفل التذكرة'}</button>`:own?`<button data-t="reopen" data-id="${id}">إعادة فتح</button>`:''}${own?`<button class="del" data-t="del" data-id="${id}">حذف</button>`:''}</div></div></details>`}).join(''):`<p class="none">${own?tview==='open'?'لا توجد تذاكر مفتوحة.':'لا توجد تذاكر مقفلة.':'ما فتحت أي تذكرة بعد.'}</p>`;
-  l.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{const id=+d.dataset.tk;d.open?topen.add(id):topen.delete(id);if(d.open)tread(id)});
+  l.innerHTML=a.length?a.map(t=>{const id=t.id,o=t.status==='open',lm=tlast(t),st=!o?['tx','مقفلة']:lm.own?['tg','رديت عليها']:['ty','ينتظر ردك'];
+    return `<details class="tk${tun(t)?' new':''}" data-tk="${id}"${topen.has(id)?' open':''}><summary><span class="tkh"><b>${esc(t.name)}</b><span class="pill">#${id}</span><span class="pill">${esc(tkn(t.kind))}</span>${t.grade&&D.grades.length>1?`<span class="pill">${esc(t.grade)}</span>`:''}<span class="pill ${st[0]}">${st[1]}</span><time>${esc(when(t.updated_at))}</time></span><span class="tkp">${esc(lm.body)}</span></summary>
+    <div class="tkb"><ul class="msgs">${t.msgs.map(m=>`<li class="${m.own?'own mine':''}"><div class="mh"><b>${esc(m.own?first(D.site.by||'المالك'):t.name)}</b>${m.own?'<span class="pill">مالك الموقع</span>':''}<time>${esc(when(m.at))}</time></div><p class="mt">${esc(m.body)}</p></li>`).join('')}</ul>
+    <label>ردك<textarea rows="3" maxlength="2000" data-td="${id}">${esc(tdraft[id]||'')}</textarea></label><p class="msg" data-te="${id}" role="status"></p>
+    <div class="tabs"><button class="main" data-t="say" data-id="${id}">إرسال الرد</button>${o?`<button data-t="sayc" data-id="${id}">إرسال وقفل التذكرة</button><button data-t="close" data-id="${id}">قفل التذكرة</button>`:`<button data-t="reopen" data-id="${id}">إعادة فتح</button>`}<button class="del" data-t="del" data-id="${id}">حذف</button></div></div></details>`}).join(''):`<p class="none">${tview==='open'?'لا توجد تذاكر مفتوحة.':'لا توجد تذاكر مقفلة.'}</p>`;
+  l.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{const id=+d.dataset.tk;d.open?topen.add(id):topen.delete(id)});
   l.querySelectorAll('[data-td]').forEach(e=>e.oninput=()=>tdraft[e.dataset.td]=e.value);
   if(fi){const e=l.querySelector(`[data-td="${+fi}"]`);if(e){e.focus({preventScroll:true});e.setSelectionRange(...p)}}
-  topen.forEach(tread);
 }
-function tread(id){const t=tix.find(x=>x.id===id);if(!t||ed()||!tun(t))return;tsn[t.key]=tlast(t).id;jset('school-tseen',tsn);mytx.set(mytx.get().map(x=>x.key===t.key?{...x,seen:tlast(t).id}:x));tnew=tix.filter(tun).length;tbadge();root.querySelector(`[data-tk="${id}"]`)?.classList.remove('new')}
-const TERR={taken:'هذا اسم مالك الموقع. غيّر اسمك من الصفحة الرئيسية.',many:'عندك 3 تذاكر مفتوحة. انتظر الرد أو اقفل واحدة منها.',slow:'أرسلت كثيرًا. حاول لاحقًا.',banned:'أوقفك مالك الموقع عن الإرسال.',off:'التذاكر متوقفة الآن.',closed:'هذه التذكرة مقفلة. افتح تذكرة جديدة.',gone:'هذه التذكرة لم تعد موجودة.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب تفاصيل أكثر قليلًا.'};
+const TERR={taken:'هذا اسم مالك الموقع. غيّر اسمك من الصفحة الرئيسية.',many:'عندك 3 رسائل ما تقفلت. انتظر لين يشوفها مالك الموقع.',slow:'أرسلت كثيرًا. حاول لاحقًا.',banned:'أوقفك مالك الموقع عن الإرسال.',off:'الإرسال متوقف الآن.',name:'اكتب اسمك في صفحة الترحيب أولًا.',body:'اكتب تفاصيل أكثر قليلًا.'};
 const terr=e=>TERR[e?.message]||'تعذر الإرسال. تأكد من الاتصال وحاول مرة أخرى.';
-async function openTix(){
-  const m=(t,b)=>{const x=$('tm');if(x){x.textContent=t;x.className='msg'+(b?' bad':'')}},b=tform.b.trim();if(tbusy)return;if(b.length<5)return m(TERR.body,1);
-  tbusy=true;$('ts').disabled=true;m('جارٍ الإرسال…');let r;try{r=await sb.rpc('ticket_open',{p_name:me,p_grade:HG()?.name||'',p_kind:tform.k,p_body:b,p_device:dev,p_code:acc||null})}catch(e){r={error:e}}
-  tbusy=false;if($('ts'))$('ts').disabled=false;if(r.error)return m(terr(r.error),1);
-  const kept=mytx.set([...mytx.get(),{key:r.data,seen:0}]);tform.b='';if($('tb'))$('tb').value='';m(kept?'وصلت التذكرة. تابع الرد من هنا، ويظهر لك رقم في القائمة لما يوصلك رد.':'وصلت التذكرة. ادخل بنفس اسمك عشان تشوف الرد.');loadTix();
-}
+// ---------- زر «بلّغ عن مشكلة أو اقتراح» ----------
+const FBI='<path d="M10 12h44v32H30L18 54V44h-8zM32 20v12M32 37v1"/>';
+const fbBtn=()=>tixOn()&&!ed()?`<button type="button" class="hb fb" data-fb>${svg(FBI)}بلّغ عن مشكلة أو اقتراح${nb()}</button>`:'';
+function fbSeen(){const u=tix.filter(tun);if(!u.length)return;const at=t=>tlast(t).id;u.forEach(t=>tsn[t.key]=at(t));jset('school-tseen',tsn);mytx.set(mytx.get().map(x=>{const t=u.find(y=>y.key===x.key);return t?{...x,seen:at(t)}:x}));tnew=0;tbadge()}
+function fbOpen(){
+  $('dlg')?.remove();const d=document.createElement('dialog'),by=first(D.site.by||'مالك الموقع'),nw=tix.some(tun),rs=tix.filter(t=>t.msgs.some(m=>m.own)).slice(0,5);d.id='dlg';d.className='fbd';
+  const rep=rs.length?`<section class="fbr"><h3>الردود على رسائلك</h3>${rs.map(t=>{const m=t.msgs.filter(m=>m.own).at(-1),q=t.msgs.filter(x=>!x.own&&x.id<m.id).at(-1);return `<div class="${tun(t)?'new':''}">${q?`<small>رسالتك: ${esc(q.body)}</small>`:''}<p><b>${esc(by)}:</b> ${esc(m.body)}</p></div>`}).join('')}</section>`:'';
+  d.innerHTML=`${nw?rep:''}<form id="tf"><h2>بلّغ عن مشكلة أو اقتراح</h2><fieldset><legend>نوع الرسالة</legend>${TK.map(([v,t])=>`<label><input type="radio" name="tk" value="${v}"${v===tform.k?' checked':''}><span>${t}</span></label>`).join('')}</fieldset><label>اكتب رسالتك<textarea id="tb" rows="4" maxlength="2000" placeholder="مثال: ملف بنك أسئلة الكيمياء ما يفتح عندي من الجوال">${esc(tform.b)}</textarea></label><p class="hint">توصل رسالتك إلى ${esc(by)} مع اسمك «${esc(me)}». لا تكتب شيئًا خاصًا.</p><p class="msg bad" id="tm" role="alert"></p><div class="tabs"><button class="main" id="ts">إرسال</button><button type="button" data-x>إغلاق</button></div></form>${nw?'':rep}`;
+  document.body.append(d);d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]'))d.close()};
+  d.onchange=e=>{if(e.target.name==='tk')tform.k=e.target.value};$('tb').oninput=e=>tform.b=e.target.value;
+  $('tf').onsubmit=async e=>{e.preventDefault();const b=tform.b.trim(),m=x=>{const p=$('tm');if(p)p.textContent=x},s=$('ts');if(tbusy)return;if(b.length<5)return m(TERR.body);
+    tbusy=true;s.disabled=true;s.textContent='جارٍ الإرسال…';m('');let r;try{r=await sb.rpc('ticket_open',{p_name:me,p_grade:HG()?.name||'',p_kind:tform.k,p_body:b,p_device:dev,p_code:acc||null})}catch(x){r={error:x}}
+    tbusy=false;s.disabled=false;s.textContent='إرسال';if(r.error)return m(terr(r.error));
+    mytx.set([...mytx.get(),{key:r.data,seen:0}]);tform={k:'problem',b:''};loadTix();if(d.isConnected){d.innerHTML=`<div class="fbok" role="status"><h2>وصلت رسالتك، شكرًا</h2><p>إذا رد عليك ${esc(by)}، يطلع لك رقم على نفس الزر.</p><button type="button" class="main" data-x>تمام</button></div>`;d.querySelector('[data-x]').focus()}};
+  d.showModal();fbSeen()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-fb]'))fbOpen()});
 root.addEventListener('click',async e=>{const b=e.target.closest('[data-t]');if(!b||tbusy)return;const id=+b.dataset.id,a=b.dataset.t,own=ed(),t=tix.find(x=>x.id===id);if(!t)return;
-  const er=x=>{const p=root.querySelector(`[data-te="${id}"]`);if(p){p.textContent=x;p.className='msg bad'}};
-  if(a==='del'){if(own)form('حذف التذكرة #'+id,[{type:'text0',label:'تُحذف التذكرة ورسائلها نهائيًا، ولا يمكن استعادتها.'}],async()=>{const {error}=await sb.rpc('ticket_set',{p_id:id,p_status:'delete'});if(error)return 'تعذر الحذف';topen.delete(id);loadTix()},'حذف');return}
-  let c;if(a==='say'||a==='sayc'){const x=(tdraft[id]||'').trim();if(!x)return er('اكتب الرد أولًا.');c=own?['ticket_reply',{p_id:id,p_body:x,p_close:a==='sayc'}]:['ticket_say',{p_key:t.key,p_body:x}]}
-  else c=own?['ticket_set',{p_id:id,p_status:a==='reopen'?'open':'closed'}]:['ticket_done',{p_key:t.key}];
+  if(!own)return;const er=x=>{const p=root.querySelector(`[data-te="${id}"]`);if(p){p.textContent=x;p.className='msg bad'}};
+  if(a==='del'){form('حذف التذكرة #'+id,[{type:'text0',label:'تُحذف التذكرة ورسائلها نهائيًا، ولا يمكن استعادتها.'}],async()=>{const {error}=await sb.rpc('ticket_set',{p_id:id,p_status:'delete'});if(error)return 'تعذر الحذف';topen.delete(id);loadTix()},'حذف');return}
+  let c;if(a==='say'||a==='sayc'){const x=(tdraft[id]||'').trim();if(!x)return er('اكتب الرد أولًا.');c=['ticket_reply',{p_id:id,p_body:x,p_close:a==='sayc'}]}
+  else c=['ticket_set',{p_id:id,p_status:a==='reopen'?'open':'closed'}];
   tbusy=true;b.disabled=true;let r;try{r=await sb.rpc(...c)}catch(x){r={error:x}}tbusy=false;b.disabled=false;
   if(r.error)return er(terr(r.error));if(a[0]==='s')delete tdraft[id];if(document.activeElement?.dataset?.td)document.activeElement.blur();tseen='';loadTix()});
 let tn=0;setInterval(()=>{if(document.hidden||!tixOn())return;tn++;if($('tl')?tn%2===0:tn%15===0)loadTix()},4000);
@@ -1080,7 +1085,7 @@ function settings(){
   <section><h2>الفصول الدراسية</h2>${t('terms','افصل بينها بفاصلة',s.terms.join('، '))}</section>
   <section><h2>الألوان</h2><div class="fg three">${t('accent','اللون المميز',color(s.accent),'color')}${t('accent2','اللون الثاني',color(s.accent2),'color')}${t('base','الخلفية',color(s.base),'color')}</div><p class="hint">يضبط الموقع درجة اللون تلقائيًا ليبقى النص واضحًا.</p><div class="tabs"><button id="defc">رجوع للألوان الأصلية</button></div></section>
   <section><h2>إظهار وإخفاء</h2><div class="fg">${c('stats','بطاقات الأرقام في الرئيسية')}${c('showLatest','قائمة أحدث الملفات')}${c('clock','الساعة وحالة الاتصال')}${c('dots','النقاط المتحركة في الخلفية')}</div></section>
-  <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}${c('tix','يقدر الطلاب يفتحون تذكرة')}</div><div id="cctl"></div><details><summary>الكلمات الممنوعة</summary><label for="cwt">كل كلمة أو عبارة في سطر</label><textarea id="cwt" rows="8"></textarea><p class="hint" id="cwm">الرسالة التي فيها كلمة منها لا تُرسل. يكشف الفلتر الكلمة حتى لو قُطّعت أو طُوّلت حروفها.</p><button type="button" class="main" id="cws">حفظ الكلمات</button></details><details><summary>الممنوعون من الكتابة</summary><div id="cbl"></div></details></section>
+  <section><h2>الشات</h2><div class="fg">${c('chat','شات في كل مادة')}${c('chatOk','لا تظهر رسائل الطلاب إلا بعد موافقتي')}${c('tix','زر «بلّغ عن مشكلة أو اقتراح» يظهر للطلاب')}</div><div id="cctl"></div><details><summary>الكلمات الممنوعة</summary><label for="cwt">كل كلمة أو عبارة في سطر</label><textarea id="cwt" rows="8"></textarea><p class="hint" id="cwm">الرسالة التي فيها كلمة منها لا تُرسل. يكشف الفلتر الكلمة حتى لو قُطّعت أو طُوّلت حروفها.</p><button type="button" class="main" id="cws">حفظ الكلمات</button></details><details><summary>الممنوعون من الكتابة</summary><div id="cbl"></div></details></section>
   <section><h2>الطلاب</h2><p class="hint">كل طالب يكتب اسمه ويدخل يطلع لك في القائمة.</p><div class="tabs"><a class="btn" href="#students">فتح قائمة الطلاب</a></div></section>
   <section><h2>الصفوف</h2>${D.grades.map((g,i)=>`<div class="row"><b>${esc(g.name)}</b>${ops('g',g.id,g.name,i,D.grades.length)}</div>`).join('')}<div class="tabs">${addBtn('g','إضافة صف')}</div></section>
   <section><h2>مساحة التخزين</h2><p id="use" class="hint">اضغط «فحص المساحة» لمعرفة المستخدم والملفات التي لم تعد في الموقع.</p><div class="tabs"><button id="chk">فحص المساحة</button><button class="del" id="clean" hidden>حذف الملفات غير المستخدمة نهائيًا</button></div></section></div>`);
@@ -1125,7 +1130,7 @@ function route(){
   if(h==='admin'&&admin()){edit=true;settings();page=h}
   else if(h==='admin'){shell('admin','إعدادات الموقع',ready?'هذه الصفحة لمالك الموقع فقط. اكتب admin بعد اسمك في صفحة الترحيب للدخول.':'جارٍ التحقق من صلاحيتك…','');page=h}
   else if(h==='students'&&ed()){students();page=h}
-  else if(h==='tickets'&&tixOn()){tickets();page=h}
+  else if(h==='tickets'&&tixOn()&&ed()){tickets();page=h}
   else if(/^plan(-|$)/.test(h)){planPage(h.slice(5));page='plan'}
   else{const [kind,id,sec,les,tab]=h.split('-');let hit;
     if(kind==='subject')for(const g of D.grades)for(const s of g.subjects)if(s.id===id)hit=[g,s];
